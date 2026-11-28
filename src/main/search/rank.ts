@@ -120,26 +120,33 @@ function scoreOne(passage: Passage, raw: number, options: RankOptions): Ranked {
   const now = options.now ?? Date.now()
   const timely = TIME_SENSITIVE.has(intent)
   const age = ageInDays(passage.published, now)
+  // Builds and the meta depend on recent patches and on how things work alike: official posts and
+  // wiki pages start even, and what they say about the topic decides.
+  const meta = intent === 'build_meta'
   let score: number
   if (passage.origin === 'official') {
-    score = timely ? 5 : intent === 'general' ? 1.5 : 0.5
+    score = meta ? 3 : timely ? 5 : intent === 'general' ? 1.5 : 0.5
     score += (3 - passage.priority) * 0.5
     if (timely) {
       // Recent posts first: a month-old post loses one point, a three-month-old one all three.
-      score += age === null ? 0 : Math.max(0, 3 - Math.min(3, age / 30))
+      const recency = age === null ? 0 : Math.max(0, 3 - Math.min(3, age / 30))
+      score += meta ? recency / 2 : recency
       if (intent === 'patch_notes' && passage.patchNotes) score += 2
+      // Patch notes name their version; a post about an update to come ("arrives in 2027")
+      // doesn't.
+      if (intent === 'patch_notes' && passage.version) score += 1.5
       if (intent !== 'patch_notes' && !passage.patchNotes) score += 0.5
       // The release players have beats a newer test version, unless the question asks for one.
       if (PREVIEW.test(passage.title)) score += options.wantsPreview ? 2 : -3
     }
   } else {
-    // The wiki for how things work; for builds, strategy pages count too.
-    score = intent === 'build_meta' ? 2.5 : timely ? 1.5 : 5
+    // The wiki for how things work; for builds, strategy pages count as much as the patch notes.
+    score = meta ? 3 : timely ? 1.5 : 5
   }
   // How much of the question's topic the passage covers.
   const relevance = raw / (raw + 1)
   score += RELEVANCE_WEIGHT * relevance
-  if (focus.length && raw === 0) score -= 1
+  if (focus.length && raw === 0) score -= meta ? 2 : 1
   // A title that names the topic: the page is about it ("Ender Dragon" for "ender dragon").
   const title = new Set(terms(passage.title))
   const wanted = [...new Set(focus.flatMap((f) => terms(f)))]
@@ -159,6 +166,12 @@ function scoreOne(passage: Passage, raw: number, options: RankOptions): Ranked {
   }
   score += options.trust?.(passage.url) ?? 0
   return { passage, score, relevance }
+}
+
+// Whether a title names any of the topic's words ("Battle Pass" doesn't name "season").
+export function titleNames(title: string, focus: string[]): boolean {
+  const named = new Set(terms(title))
+  return focus.flatMap((f) => terms(f)).some((w) => named.has(w))
 }
 
 export function scorePassages(passages: Passage[], options: RankOptions): Ranked[] {

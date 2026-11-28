@@ -1,0 +1,170 @@
+{
+  "key": "valorant",
+  "name": "VALORANT",
+  "origin": "synthetic",
+  "saved": { "id": "riot-valorant", "launcher": "riot" },
+  "wiki": {
+    "site": {
+      "name": "VALORANT Wiki",
+      "api": "https://valorant.fandom.com/api.php",
+      "articlePath": "https://valorant.fandom.com/wiki/$1",
+      "license": "CC BY-SA 3.0"
+    },
+    "pages": [
+      {
+        "title": "Jett",
+        "redirects": ["Sunwoo Han"],
+        "text": [
+          "Jett is a Duelist agent from South Korea. Her agile, evasive fighting style lets her take risks no one else can.",
+          "== Abilities ==",
+          "Cloudburst (C): throws a projectile that expands into a brief cloud that blocks vision.",
+          "Updraft (Q): propels Jett high into the air.",
+          "Tailwind (E): readies a dash for a short window; using it dashes Jett in the direction she is moving. Two kills recharge it.",
+          "Blade Storm (X): equips a set of accurate throwing knives that recharge on a kill.",
+          "== Playstyle ==",
+          "Jett creates space as an entry fragger: dash onto a site after the smokes land, take the first duel and escape with Tailwind. She is strong with the Operator because Tailwind lets her reposition after a shot.",
+          "== Lore ==",
+          "Jett, real name Sunwoo Han, joined the VALORANT Protocol as Agent 2."
+        ]
+      },
+      {
+        "title": "Reyna",
+        "redirects": ["Zyanya Mondragon"],
+        "text": [
+          "Reyna is a Duelist agent from Mexico who feeds on the souls of the enemies she kills.",
+          "== Abilities ==",
+          "Leer (C): an ethereal eye that blinds enemies who look at it.",
+          "Devour (Q): consumes a nearby soul orb to heal.",
+          "Dismiss (E): consumes a soul orb to become intangible for a moment.",
+          "Empress (X): enters a frenzy that raises firing, equip and reload speed.",
+          "== Lore ==",
+          "Reyna, born Zyanya Mondragón, is a radiant from a small village in Mexico. She grew up protecting her sister Lucía, and her powers come from the souls of the fallen. After the Kingdom corporation took Lucía, Reyna joined the Protocol to get her back; her backstory is told in the Duality cinematic.",
+          "== Playstyle ==",
+          "Reyna depends on getting kills: each kill drops a soul orb that she can use to heal or escape."
+        ]
+      },
+      {
+        "title": "Sage",
+        "text": [
+          "Sage is a Sentinel agent from China who heals her team and blocks paths.",
+          "== Abilities ==",
+          "Barrier Orb (C): places a wall of ice.",
+          "Slow Orb (Q): creates a field that slows enemies.",
+          "Healing Orb (E): heals an ally or herself over a few seconds.",
+          "Resurrection (X): brings a dead ally back to life.",
+          "== Playstyle ==",
+          "Sage holds a site with her wall and slow, and saves her ultimate for a key ally."
+        ]
+      },
+      {
+        "title": "Ascent",
+        "text": [
+          "Ascent is a map set in Venice, Italy, with two sites, A and B, and a large open middle.",
+          "== Layout ==",
+          "Control of the middle decides most rounds. Both sites have doors that can be closed from inside.",
+          "== Agent picks ==",
+          "Teams usually play a controller (Omen or Astra), an initiator (Sova or KAY/O), a sentinel (Killjoy or Cypher) and Jett as the duelist. Killjoy and Sova are the most picked agents on Ascent right now.",
+          "== Tips ==",
+          "Take mid early with a smoke on market, and use Sova's recon bolt to clear A main."
+        ]
+      },
+      {
+        "title": "Operator",
+        "redirects": ["Op", "OP"],
+        "text": [
+          "The Operator is a sniper rifle that costs 4,700 credits.",
+          "== Stats ==",
+          "It kills with one shot to the body or head: 150 damage to the body and 255 to the head. It fires 0.6 shots a second and slows the player while zoomed.",
+          "== Usage ==",
+          "Hold long angles and reposition after each shot. It is strongest on maps with long sightlines, such as Breeze.",
+          "== Economy ==",
+          "Buying it on an eco round hurts the team's economy: buy it only when the team can afford full gear."
+        ]
+      },
+      {
+        "title": "Vandal",
+        "text": [
+          "The Vandal is a rifle that costs 2,900 credits.",
+          "== Stats ==",
+          "It deals 160 damage to the head at any range and 40 to the body.",
+          "== Compared with the Phantom ==",
+          "The Vandal keeps its damage at range; the Phantom fires faster with less recoil."
+        ]
+      },
+      {
+        "title": "Competitive",
+        "redirects": ["Ranked", "Competitive mode", "Ranks"],
+        "text": [
+          "Competitive is VALORANT's ranked mode.",
+          "== Ranks ==",
+          "Iron, Bronze, Silver, Gold, Platinum, Diamond, Ascendant, Immortal and Radiant. Each rank has three tiers except Radiant.",
+          "== Placement ==",
+          "Players unlock Competitive at account level 20 and play five placement matches.",
+          "== Rank rating ==",
+          "Winning raises your rank rating (RR); 100 RR moves you up a tier. Each act ends with a soft reset."
+        ]
+      }
+    ]
+  },
+  "feeds": [
+    {
+      "type": "listing",
+      "url": "https://playvalorant.com/en-us/news/tags/patch-notes/",
+      "articleBase": "https://playvalorant.com/en-us/news/game-updates/",
+      "posts": [
+        {
+          "id": "11.10",
+          "slug": "valorant-patch-notes-11-10",
+          "title": "VALORANT Patch Notes 11.10",
+          "published": "2026-11-18T17:00:00Z",
+          "text": [
+            "Patch 11.10 brings agent updates for Jett and Clove, a Vandal change and the start of Episode 12 Act 3.",
+            "== Agent Updates ==",
+            "=== Jett ===",
+            "Tailwind dash window reduced from 12 seconds to 7.5 seconds.",
+            "Updraft cost increased from 150 to 200 credits.",
+            "=== Clove ===",
+            "Pick-Me-Up overheal now lasts 10 seconds, up from 6.",
+            "== Weapon Updates ==",
+            "Vandal first-shot spread increased slightly while running.",
+            "== Competitive Updates ==",
+            "Episode 12 Act 3 and its new season begin on December 2, 2026, with a rank reset of one tier.",
+            "== Bug Fixes ==",
+            "Fixed Sage's Barrier Orb sometimes floating above slopes."
+          ]
+        },
+        {
+          "id": "11.09",
+          "slug": "valorant-patch-notes-11-09",
+          "title": "VALORANT Patch Notes 11.09",
+          "published": "2026-11-04T17:00:00Z",
+          "text": [
+            "Patch 11.09 tunes Reyna and Sage and adds cover on Ascent.",
+            "== Agent Updates ==",
+            "=== Reyna ===",
+            "Leer now has 80 health, down from 100.",
+            "=== Sage ===",
+            "Healing Orb now heals 70 health over 4 seconds.",
+            "== Map Updates ==",
+            "Ascent: A Main has more cover near the doors.",
+            "== Bug Fixes ==",
+            "Fixed the spike timer sound playing twice."
+          ]
+        },
+        {
+          "id": "11.08",
+          "slug": "valorant-patch-notes-11-08",
+          "title": "VALORANT Patch Notes 11.08",
+          "published": "2026-10-21T17:00:00Z",
+          "text": [
+            "== Agent Updates ==",
+            "=== Jett ===",
+            "Blade Storm knives deal more damage at long range.",
+            "== Weapon Updates ==",
+            "Operator: price lowered from 4,700 to 4,500 credits."
+          ]
+        }
+      ]
+    }
+  ]
+}

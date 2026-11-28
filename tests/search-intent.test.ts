@@ -20,7 +20,8 @@ describe('what kind of question it is', () => {
     ['explain the ending', 'lore'],
     ['tier list for supports', 'build_meta'],
     ['best loadout for a sniper', 'build_meta'],
-    ['which legends are overpowered right now', 'build_meta']
+    ['which legends are overpowered right now', 'build_meta'],
+    ['which guns are the strongest at the moment', 'build_meta']
   ])('English: "%s" is %s', (question, intent) => {
     expect(classifyIntent(question).intent).toBe(intent)
   })
@@ -33,6 +34,7 @@ describe('what kind of question it is', () => {
     ['Wo finde ich den Schmied?', 'how_to'],
     ['Wer ist der König?', 'lore'],
     ['Was ist die beste Ausrüstung für Magier?', 'build_meta'],
+    ['Welche Helden sind gerade am stärksten?', 'build_meta'],
     ['Wie geht es dir?', 'general']
   ])('German: "%s" is %s', (question, intent) => {
     expect(classifyIntent(question).intent).toBe(intent)
@@ -95,6 +97,11 @@ describe('what kind of question it is', () => {
     expect(classifyIntent('hey, how do I unlock the second act?').intent).toBe('how_to')
     expect(classifyIntent('how are you supposed to beat this boss').intent).toBe('how_to')
     expect(classifyIntent('hi how are you').intent).toBe('general')
+  })
+
+  it('skips over a few words inside a phrase', () => {
+    expect(intentScores('when does the winter event start').latest_update).toBeGreaterThan(0.79)
+    expect(intentScores('Was hat sich für Jett geändert?').patch_notes).toBe(1)
   })
 
   it('matches whole words only', () => {

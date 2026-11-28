@@ -1,0 +1,131 @@
+{
+  "key": "apex",
+  "name": "Apex Legends",
+  "origin": "synthetic",
+  "saved": { "id": "steam-1172470", "launcher": "steam" },
+  "wiki": {
+    "site": {
+      "name": "Apex Legends Wiki",
+      "api": "https://apexlegends.fandom.com/api.php",
+      "articlePath": "https://apexlegends.fandom.com/wiki/$1",
+      "license": "CC BY-SA 3.0"
+    },
+    "pages": [
+      {
+        "title": "Wraith",
+        "redirects": ["Renee Blasey"],
+        "text": [
+          "Wraith is an Assault legend who moves through the void.",
+          "== Abilities ==",
+          "Voices from the Void (passive): a voice warns her when enemies aim at her.",
+          "Into the Void (tactical): she slips into the void for a few seconds, immune to damage, to reposition.",
+          "Dimensional Rift (ultimate): links two portals that the whole squad can use.",
+          "== Lore ==",
+          "Renee Blasey woke in an IMC research facility with no memory, and hears voices from other timelines.",
+          "== Tips ==",
+          "Use Into the Void to escape a lost fight, and place a portal before a risky push."
+        ]
+      },
+      {
+        "title": "Pathfinder",
+        "text": [
+          "Pathfinder is a Skirmisher legend, a friendly MRVN robot.",
+          "== Abilities ==",
+          "Insider Knowledge (passive), Grappling Hook (tactical) and Zipline Gun (ultimate).",
+          "== Lore ==",
+          "Pathfinder searches the Outlands for the person who built him."
+        ]
+      },
+      {
+        "title": "R-301 Carbine",
+        "redirects": ["R-301", "R301"],
+        "text": [
+          "The R-301 Carbine is an assault rifle that uses light ammo.",
+          "== Stats ==",
+          "14 damage per body shot and 13 rounds per second, with low recoil.",
+          "== Tips ==",
+          "Accurate at every range; it pairs well with a shotgun such as the Peacekeeper."
+        ]
+      },
+      {
+        "title": "Peacekeeper",
+        "redirects": ["PK"],
+        "text": [
+          "The Peacekeeper is a shotgun that uses shotgun ammo.",
+          "== Stats ==",
+          "Fires 11 pellets of 10 damage each; holding fire charges a tighter spread.",
+          "== Tips ==",
+          "Best at close range; follow a shot by switching to your second weapon."
+        ]
+      },
+      {
+        "title": "Ranked",
+        "redirects": ["Ranked Leagues", "Ranked mode"],
+        "text": [
+          "Ranked is Apex Legends' competitive mode.",
+          "== Tiers ==",
+          "Rookie, Bronze, Silver, Gold, Platinum, Diamond, Master and Apex Predator.",
+          "== Ranked points ==",
+          "You earn ranked points (RP) for your placement and kills; each match has an entry cost that rises with your tier.",
+          "== Splits ==",
+          "Each season has two splits, and ranks reset partly at each split."
+        ]
+      }
+    ]
+  },
+  "feeds": [
+    {
+      "type": "steam",
+      "appId": 1172470,
+      "posts": [
+        {
+          "id": "winter-express",
+          "title": "Apex Legends™: Winter Express Collection Event",
+          "published": "2026-11-26T17:00:00Z",
+          "text": [
+            "The Winter Express collection event starts on December 2, 2026 and runs until December 23. The Winter Express mode returns on the train map, with new cosmetics to collect."
+          ]
+        },
+        {
+          "id": "mid-season",
+          "title": "Apex Legends™: Mid-Season Patch Notes",
+          "published": "2026-11-25T17:00:00Z",
+          "text": [
+            "== Legends ==",
+            "Wraith: Into the Void cooldown increased from 25 to 28 seconds.",
+            "Pathfinder: Grappling Hook cooldown reduced from 30 to 25 seconds.",
+            "== Weapons ==",
+            "Peacekeeper: pellet damage reduced from 10 to 9.",
+            "R-301 Carbine: recoil reduced slightly.",
+            "== Bug Fixes ==",
+            "Fixed the ring sometimes closing early."
+          ]
+        },
+        {
+          "id": "season-27",
+          "title": "Apex Legends™: Season 27 Patch Notes",
+          "published": "2026-11-04T17:00:00Z",
+          "text": [
+            "Season 27, Firestorm, is here.",
+            "== Legends ==",
+            "Pathfinder: Zipline Gun cooldown reduced from 90 to 75 seconds.",
+            "Wraith: Dimensional Rift portals last longer.",
+            "== Weapons ==",
+            "R-301 Carbine: damage reduced from 14 to 13.",
+            "Peacekeeper: now in floor loot again.",
+            "== Ranked ==",
+            "Entry costs lowered for Gold and Platinum."
+          ]
+        },
+        {
+          "id": "season-27-trailer",
+          "title": "Apex Legends™: Season 27 Gameplay Trailer",
+          "published": "2026-10-30T17:00:00Z",
+          "text": [
+            "Watch the gameplay trailer for Season 27, Firestorm, with the new legend Ember."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -37,7 +37,8 @@ const ARABIC_PREFIX = '(?:[وف]?(?:[بكل]|لل)?(?:ال)?)'
 
 // One pattern for a list of phrases, each a lower-case regular expression, matched as whole words
 // in any script (JavaScript's \b only knows Latin letters) on folded text. Arabic phrases may
-// carry the usual prefixes.
+// carry the usual prefixes. The phrases are folded too, so they must not use escapes whose case
+// matters: write "[^ ]+" for a word, never \S, \W or \D.
 export function wholePhrases(list: string[], flags = 'u'): RegExp {
   const alternatives = list.map((phrase) => {
     const folded = fold(phrase)

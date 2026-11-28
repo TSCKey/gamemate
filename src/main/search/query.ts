@@ -25,6 +25,8 @@ export interface BuiltQuery {
   version: string | null
   // The question is about a test version (snapshot, PTR, beta), which isn't ranked down then.
   wantsPreview: boolean
+  // Topic words in another language that the word list doesn't know, as written.
+  untranslated: string[]
 }
 
 const list = (text: string): Set<string> => new Set(fold(text).split(/\s+/).filter(Boolean))
@@ -322,7 +324,8 @@ export function buildQuery(
     focus: [...focus],
     hints: [...hints],
     version,
-    wantsPreview: PREVIEW.test(fold(question))
+    wantsPreview: PREVIEW.test(fold(question)),
+    untranslated: native
   }
 }
 

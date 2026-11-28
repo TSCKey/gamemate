@@ -1,0 +1,149 @@
+{
+  "key": "silksong",
+  "name": "Hollow Knight: Silksong",
+  "origin": "synthetic",
+  "saved": { "id": "steam-1030300", "launcher": "steam" },
+  "wiki": {
+    "site": {
+      "name": "Hollow Knight Wiki",
+      "api": "https://hollowknight.wiki.gg/api.php",
+      "articlePath": "https://hollowknight.wiki.gg/wiki/$1",
+      "license": "CC BY-SA 4.0"
+    },
+    "pages": [
+      {
+        "title": "Last Judge",
+        "redirects": ["The Last Judge"],
+        "text": [
+          "The Last Judge is a boss in Hollow Knight: Silksong who guards the gate to the Citadel at the top of the Blasted Steps.",
+          "== Location ==",
+          "The Last Judge waits at the end of the Blasted Steps, past the Marrow and Bone Bottom.",
+          "== Strategy ==",
+          "Stay close and to the side: its censer swings cover the area in front of it. In phase two, jump over the ground waves and heal only right after the bell slam. Tools such as the Silk Spear deal good damage while it recovers.",
+          "== Rewards ==",
+          "Defeating the Last Judge opens the way into the Citadel."
+        ]
+      },
+      {
+        "title": "Moss Mother",
+        "text": [
+          "The Moss Mother is the first boss of Hollow Knight: Silksong, fought in Moss Grotto.",
+          "== Location ==",
+          "Moss Grotto, the area where Hornet wakes at the start of the game.",
+          "== Strategy ==",
+          "Strike its sides after each dive: it curls up just before it dives. Pogo off its back with a downward strike when it rises.",
+          "== Rewards ==",
+          "Opens the path to the Marrow."
+        ]
+      },
+      {
+        "title": "Hornet",
+        "redirects": ["Princess Hornet"],
+        "text": [
+          "Hornet is the protagonist of Hollow Knight: Silksong, and the protector of Hallownest in Hollow Knight.",
+          "== Lore ==",
+          "Hornet is the daughter of the Pale King and Herrah the Beast, and was raised by the Weavers. In Silksong she is captured and taken to the kingdom of Pharloom, and climbs toward its Citadel to find out why she was brought there.",
+          "== Abilities ==",
+          "She fights with a needle and silk, and uses tools and crests to change how she fights."
+        ]
+      },
+      {
+        "title": "Pharloom",
+        "text": [
+          "Pharloom is the kingdom where Hollow Knight: Silksong takes place, ruled from the Citadel at its peak.",
+          "== History ==",
+          "Silk and song draw Pharloom's bugs toward the Citadel. Pilgrims climb its many levels hoping to reach the top, and few return.",
+          "== Regions ==",
+          "Moss Grotto, the Marrow, Bone Bottom, Bellhart, the Blasted Steps and the Citadel."
+        ]
+      },
+      {
+        "title": "Mask Shard",
+        "redirects": ["Mask Shards", "Mask", "Masks"],
+        "text": [
+          "Mask Shards raise Hornet's health: four shards make one more mask.",
+          "== Locations ==",
+          "Shards are found behind hidden walls, sold by vendors and given as quest rewards. One is in Bellhart after its bell is rung.",
+          "== Tips ==",
+          "Explore side paths in each area; the map marks found shards once you buy the area's map."
+        ]
+      },
+      {
+        "title": "Rosary",
+        "redirects": ["Rosaries"],
+        "text": [
+          "Rosaries are the currency of Pharloom.",
+          "== Obtaining ==",
+          "Enemies drop rosaries; rosary strings can be bought and broken for more.",
+          "== Usage ==",
+          "Rosaries buy maps, tools and Mask Shards from vendors."
+        ]
+      },
+      {
+        "title": "Bellhart",
+        "text": [
+          "Bellhart is a town in the middle of Pharloom.",
+          "== Location ==",
+          "Bellhart lies east of the Marrow and is reached by climbing from the Marrow's upper caves.",
+          "== Features ==",
+          "It has a bench, vendors and a great bell that calls the Bellbeast when rung."
+        ]
+      }
+    ]
+  },
+  "feeds": [
+    {
+      "type": "steam",
+      "appId": 1030300,
+      "posts": [
+        {
+          "id": "bell-choir",
+          "title": "The Bell Choir, a free update, arrives in 2027",
+          "published": "2026-11-20T09:00:00Z",
+          "text": [
+            "Team Cherry is working on The Bell Choir, a free update for Hollow Knight: Silksong with new areas around Bellhart, new bosses and a new crest. It arrives in early 2027; more news soon."
+          ]
+        },
+        {
+          "id": "patch-1.0.31502",
+          "title": "Hollow Knight: Silksong - Patch 1.0.31502",
+          "published": "2026-11-12T09:00:00Z",
+          "text": [
+            "Patch 1.0.31502 is now live on all platforms.",
+            "== Balance ==",
+            "Last Judge: the bell slam in phase two deals one mask less damage.",
+            "Moss Mother: its dive now has a longer warning.",
+            "== Fixes ==",
+            "Fixed the map not marking Mask Shards in Bellhart.",
+            "Fixed a crash when resting at the Bellhart bench."
+          ]
+        },
+        {
+          "id": "patch-1.0.30984",
+          "title": "Hollow Knight: Silksong - Patch 1.0.30984",
+          "published": "2026-10-02T09:00:00Z",
+          "text": [
+            "== Balance ==",
+            "Silk Spear damage increased by 10%.",
+            "== Fixes ==",
+            "Fixed Hornet getting stuck on the Blasted Steps."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "rss",
+      "url": "https://www.teamcherry.com.au/blog?format=rss",
+      "posts": [
+        {
+          "id": "one-year-on",
+          "title": "Silksong, one year on",
+          "published": "2026-09-04T03:00:00Z",
+          "text": [
+            "It has been a year since Silksong came out. Thank you for climbing Pharloom with Hornet. We are still fixing bugs and working on more for the game."
+          ]
+        }
+      ]
+    }
+  ]
+}

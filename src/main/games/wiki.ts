@@ -552,6 +552,13 @@ export async function findPages(
   return read.filter((page): page is WikiLookup => page !== null && page.source !== null)
 }
 
+// Forgets every wiki page and lookup read so far (for measurements that start cold).
+export function clearWikiCaches(): void {
+  cache.clear()
+  pages.clear()
+  prefetched.clear()
+}
+
 // A wiki that may cover a game, with how big and lively it is.
 export interface WikiCandidate {
   site: WikiSite

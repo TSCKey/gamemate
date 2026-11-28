@@ -1,0 +1,232 @@
+{
+  "key": "minecraft",
+  "name": "Minecraft",
+  "origin": "synthetic",
+  "saved": { "id": "minecraft" },
+  "wiki": {
+    "site": {
+      "name": "Minecraft Wiki",
+      "api": "https://minecraft.wiki/api.php",
+      "articlePath": "https://minecraft.wiki/w/$1",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    "pages": [
+      {
+        "title": "Diamond",
+        "redirects": ["Diamonds"],
+        "text": [
+          "Diamonds are rare minerals obtained from diamond ore or found in loot chests. They are used to craft diamond tools and armor, enchanting tables and jukeboxes.",
+          "== Obtaining ==",
+          "=== Mining ===",
+          "Diamonds drop from diamond ore and deepslate diamond ore mined with an iron pickaxe or better. Fortune raises the number of diamonds dropped.",
+          "=== Natural generation ===",
+          "Diamond ore generates below Y level 16 and is most common around Y -59, just above the bedrock layer. Ore exposed to air is less likely to generate, so both strip mining and exploring caves work.",
+          "=== Chest loot ===",
+          "Diamonds can be found in chests in villages, buried treasure, shipwrecks, desert pyramids, jungle temples, end cities and ancient cities.",
+          "== Usage ==",
+          "Diamonds craft diamond tools, diamond armor, enchanting tables, jukeboxes and firework stars. A diamond tool is also the base for netherite gear at a smithing table.",
+          "== Trivia ==",
+          "Diamonds cannot be smelted from anything but diamond ore."
+        ]
+      },
+      {
+        "title": "Diamond Ore",
+        "redirects": ["Diamond ore", "Deepslate Diamond Ore"],
+        "text": [
+          "Diamond ore is a rare ore that drops diamonds. Deepslate diamond ore is the variant found in the deepslate layer.",
+          "== Natural generation ==",
+          "Diamond ore generates from Y 16 down to the bottom of the world, with the most ore at Y -59. Larger veins form away from caves and other air.",
+          "== Breaking ==",
+          "Diamond ore needs an iron pickaxe or better; with anything else it drops nothing. It drops one diamond, or more with Fortune. Silk Touch drops the ore block itself.",
+          "== Usage ==",
+          "Smelting diamond ore in a furnace gives one diamond and some experience."
+        ]
+      },
+      {
+        "title": "Nether portal",
+        "redirects": ["Nether Portal", "Portal"],
+        "text": [
+          "A nether portal is a structure that teleports players between the Overworld and the Nether.",
+          "== Construction ==",
+          "To build a nether portal, place obsidian in a rectangular frame at least 4 blocks wide and 5 blocks tall. The corners are optional, so 10 obsidian is enough. Light the inside of the frame with flint and steel or a fire charge.",
+          "=== Obtaining obsidian ===",
+          "Obsidian forms where flowing water meets a lava source block, and needs a diamond pickaxe to mine. Without one, the frame can be cast in place with a water bucket and lava.",
+          "== Behavior ==",
+          "Standing in an active portal for 4 seconds teleports the player. One block in the Nether is eight blocks in the Overworld.",
+          "== Ruined portals ==",
+          "Ruined portals are broken portal frames found in both dimensions, with a loot chest nearby."
+        ]
+      },
+      {
+        "title": "Creeper",
+        "redirects": ["Creepers", "Charged Creeper"],
+        "text": [
+          "The creeper is a common hostile mob that silently approaches players and explodes.",
+          "== Spawning ==",
+          "Creepers spawn in the Overworld at a light level of 0, in groups of up to four.",
+          "== Behavior ==",
+          "A creeper starts to hiss and swell within 3 blocks of a player and explodes 1.5 seconds later; moving away cancels it. Creepers are afraid of cats and ocelots.",
+          "=== Charged creeper ===",
+          "A creeper struck by lightning becomes charged: its explosion is stronger, and mobs it kills drop their heads.",
+          "== Drops ==",
+          "A creeper drops 0 to 2 gunpowder when killed, and a music disc when a skeleton's arrow kills it. A creeper killed by a charged creeper drops a creeper head."
+        ]
+      },
+      {
+        "title": "Ender Dragon",
+        "redirects": ["Ender dragon", "Dragon", "The Ender Dragon"],
+        "text": [
+          "The Ender Dragon is a boss mob found in the End. Defeating it is the main goal of the game and ends the story with the End Poem.",
+          "== Spawning ==",
+          "The dragon appears when a player first enters the End through an end portal in a stronghold.",
+          "== Behavior ==",
+          "The dragon circles the exit portal and heals from end crystals on top of the obsidian pillars. It charges players, shoots ender charges and breathes dragon's breath.",
+          "== Strategy ==",
+          "Destroy the end crystals first: shoot them with a bow, or climb the pillars to break the caged ones. Bring a water bucket, food, ender pearls and a bow. When the dragon perches on the exit portal, hit its head with a sword. Beds explode in the End and deal heavy damage.",
+          "== Story ==",
+          "The dragon rules the End, a dark dimension of floating islands. Its defeat frees the End's outer islands and is followed by the End Poem, a conversation between two voices about the player.",
+          "== Drops ==",
+          "Defeating the dragon gives 12,000 experience the first time, spawns the exit portal and the dragon egg, and opens an end gateway."
+        ]
+      },
+      {
+        "title": "Elytra",
+        "redirects": ["Wings"],
+        "text": [
+          "Elytra are wings that let the player glide. They are found only in end ships.",
+          "== Obtaining ==",
+          "Elytra hang in item frames inside end ships, which generate next to some end cities on the outer End islands. Reach the outer islands through an end gateway after defeating the Ender Dragon.",
+          "== Usage ==",
+          "Wear elytra in the chest armor slot and jump while falling to glide. Firework rockets boost the flight.",
+          "== Repair ==",
+          "Elytra lose durability while gliding. Repair them with phantom membranes at an anvil, or with the Mending enchantment."
+        ]
+      },
+      {
+        "title": "Enchanting",
+        "redirects": ["Enchanting Table", "Enchanting table", "Enchantment", "Enchantments"],
+        "text": [
+          "Enchanting adds enchantments to tools, weapons, armor and books.",
+          "== Enchanting table ==",
+          "An enchanting table is crafted from a book, two diamonds and four obsidian. Up to 15 bookshelves around it, with one block of air between, unlock level 30 enchantments.",
+          "== How enchanting works ==",
+          "Put an item and lapis lazuli into the table and pick one of three offers. Each costs experience levels and 1 to 3 lapis lazuli. Higher offers need more bookshelves.",
+          "== Anvil ==",
+          "Enchanted books can be combined with items at an anvil, which costs experience."
+        ]
+      },
+      {
+        "title": "Villager",
+        "redirects": ["Villagers", "Trading"],
+        "text": [
+          "Villagers are passive mobs that live in villages and trade with players.",
+          "== Professions ==",
+          "A villager's job depends on the workstation it claims: a lectern makes a librarian, a smithing table a toolsmith and a grindstone a weaponsmith.",
+          "== Trading ==",
+          "Villagers trade items for emeralds. Librarians can sell enchanted books such as Mending. Curing a zombie villager lowers its prices.",
+          "== Breeding ==",
+          "Villagers breed when they have enough food and free beds nearby."
+        ]
+      },
+      {
+        "title": "Warden",
+        "redirects": ["The Warden"],
+        "text": [
+          "The warden is a powerful hostile mob of the deep dark.",
+          "== Spawning ==",
+          "A warden emerges from the ground when a sculk shrieker is set off three times. Shriekers are found in the deep dark biome and ancient cities, below Y 0.",
+          "== Behavior ==",
+          "The warden is blind and finds players by vibrations and smell. Its melee attack and sonic boom go through shields.",
+          "== Strategy ==",
+          "Avoiding it is usually best: sneak, walk on wool to muffle steps, and throw snowballs to distract it. Fighting it takes full netherite armor and strength potions."
+        ]
+      }
+    ]
+  },
+  "feeds": [
+    {
+      "type": "minecraft-java",
+      "url": "https://launchercontent.mojang.com/v2/javaPatchNotes.json",
+      "posts": [
+        {
+          "id": "26.4-pre-2",
+          "title": "Minecraft 26.4 Pre-Release 2",
+          "version": "26.4-pre2",
+          "release": false,
+          "published": "2026-11-26T14:00:00Z",
+          "summary": "The second pre-release for 26.4 fixes bugs and tunes the firefly lantern.",
+          "text": [
+            "Minecraft 26.4 Pre-Release 2 is out for Java Edition.",
+            "== Changes ==",
+            "The firefly lantern now lights a 3-block radius.",
+            "== Fixed bugs ==",
+            "Fixed a crash when loading old worlds with copper golems.",
+            "Fixed villagers forgetting their workstation after a restart."
+          ]
+        },
+        {
+          "id": "26.4-snapshot-10",
+          "title": "Minecraft 26.4 Snapshot 10",
+          "version": "26.4-snap10",
+          "release": false,
+          "published": "2026-11-17T14:00:00Z",
+          "summary": "Snapshot 10 adds moss carpet trims and changes how often villagers restock.",
+          "text": [
+            "== New features ==",
+            "Added the moss carpet trim for armor.",
+            "== Changes ==",
+            "Villagers now restock twice a day instead of once.",
+            "== Technical changes ==",
+            "The data pack version is now 120."
+          ]
+        },
+        {
+          "id": "26.3.1",
+          "title": "Minecraft: Java Edition 26.3.1",
+          "version": "26.3.1",
+          "release": true,
+          "published": "2026-09-30T13:00:00Z",
+          "summary": "26.3.1 fixes fireflies and a copper golem crash.",
+          "text": [
+            "26.3.1 is a hotfix for Java Edition 26.3.",
+            "== Fixed bugs ==",
+            "Fixed fireflies not spawning in mangrove swamps.",
+            "Fixed a crash when a copper golem sorted items into a full chest."
+          ]
+        },
+        {
+          "id": "26.3",
+          "title": "Minecraft: Java Edition 26.3",
+          "version": "26.3",
+          "release": true,
+          "published": "2026-09-16T13:00:00Z",
+          "summary": "The Lantern Drop brings fireflies, lantern trees and firefly lanterns to swamps, and makes diamond ore a little more common deep down.",
+          "text": [
+            "The Lantern Drop is here!",
+            "== New features ==",
+            "Fireflies glow over swamps at night and can be caught in a glass bottle.",
+            "Lantern trees grow in swamps and drop lantern fruit.",
+            "== Changes ==",
+            "Copper golems now sort up to 16 items at once.",
+            "Diamond ore is slightly more common below Y -50.",
+            "== Fixed bugs ==",
+            "Over 100 bugs fixed."
+          ]
+        },
+        {
+          "id": "26.2",
+          "title": "Minecraft: Java Edition 26.2",
+          "version": "26.2",
+          "release": true,
+          "published": "2026-06-10T13:00:00Z",
+          "summary": "The Summer Drop adds sea glass, coral reefs and dolphins that lead players to shipwrecks.",
+          "text": [
+            "== New features ==",
+            "Added sea glass and new coral reefs in warm oceans.",
+            "Dolphins now lead players to shipwrecks."
+          ]
+        }
+      ]
+    }
+  ]
+}

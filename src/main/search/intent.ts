@@ -101,7 +101,7 @@ const ENGLISH: Cue[] = [
       'dlc',
       'expansion',
       'season \\d+',
-      'when (is|does|will|do)( \\S+){0,6} (start|end|come|release|begin|launch|drop|out)'
+      'when (is|does|will|do)( [^ ]+){0,6} (start|end|come|release|begin|launch|drop|out)'
     ]
   ],
   [
@@ -175,6 +175,7 @@ const ENGLISH: Cue[] = [
       'tier ?lists?',
       'best (builds?|loadouts?|teams?|comps?|compositions?|heroes|hero|characters?|weapons?|guns?|decks?|class(es)?|agents?|legends?|picks?|champions?|setups?|perks?|talents?|armou?r|gear|mage|melee|ranged|summoner)',
       'team comps?',
+      '(weapons?|guns?|heroes|characters?|agents?|legends?|champions?|classes|builds?|decks?)( [^ ]+){0,5} (the )?(strongest|best)',
       'counters?',
       'counter ?picks?'
     ]
@@ -239,8 +240,8 @@ const GERMAN: Cue[] = [
       'gebufft',
       'nerfs?',
       'buffs?',
-      'was hat sich( \\S+){0,4} geandert',
-      'was (wurde|ist)( \\S+){0,4} geandert',
+      'was hat sich( [^ ]+){0,4} geandert',
+      'was (wurde|ist)( [^ ]+){0,4} geandert',
       'anderungen',
       'balance-?anderungen',
       'fehlerbehebungen'
@@ -318,6 +319,7 @@ const GERMAN: Cue[] = [
       'meta',
       'tier ?liste?',
       'beste[nmrs]? (build|builds|ausrustung|waffen?|helden?|agenten|legenden|klasse|skillung|loadout)',
+      '(waffen?|helden?|agenten|legenden|klassen?|builds?)( [^ ]+){0,5} am (starksten|besten)',
       'skillung',
       'konter'
     ]

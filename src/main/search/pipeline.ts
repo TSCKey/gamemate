@@ -10,7 +10,7 @@ import type { PageQuery, WikiLookup, WikiSite } from '../games/wiki'
 import { resolveGame, type GameResolution, type KnownGame } from './games'
 import { classifyIntent, type IntentResult } from './intent'
 import { buildQuery, type BuiltQuery } from './query'
-import { rank, type Passage, type Ranked } from './rank'
+import { rank, titleNames, type Passage, type Ranked } from './rank'
 import { planSources, type SourceKind, type SourcePlan } from './route'
 import { fold, wholePhrases } from './text'
 
@@ -317,10 +317,15 @@ export async function search(
     version: query.version,
     wantsPreview: query.wantsPreview,
     now: request.now
-  }).filter(
-    // For how things work, lore or a general question, official posts count only when they are
-    // about the thing asked about.
-    (r) => r.passage.origin !== 'official' || !plan.officialAboutTopic || r.relevance > 0
+  }).filter((r) =>
+    r.passage.origin === 'official'
+      ? // For how things work, lore or a general question, official posts count only when they
+        // are about the thing asked about.
+        !plan.officialAboutTopic || r.relevance > 0
+      : // For patch notes and news, a wiki page counts only when it is about the thing asked
+        // about ("Jett" for "Jett changes"), not for sharing a word ("season").
+        !['patch_notes', 'latest_update'].includes(intent.intent) ||
+        titleNames(r.passage.title, query.focus)
   )
 
   // Offline: every source that was asked couldn't be reached, and nothing was saved from before.
