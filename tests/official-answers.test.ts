@@ -158,13 +158,14 @@ describe('answers about the latest patch', () => {
     expect(vi.mocked(fetch)).not.toHaveBeenCalled()
   })
 
-  it("don't wait for a web search when the official notes answer", async () => {
+  it('still search the web next to the official notes', async () => {
     steam()
-    await ask(
+    const reply = await ask(
       { engine, game, webLookup: true, search: { apiKey: 'k', model: 'm' } },
       question('What changed in the latest patch?')
     )
-    expect(searches.count).toBe(0)
+    expect(searches.count).toBe(1)
+    expect(reply.sources?.some((s) => s.official)).toBe(true)
   })
 
   it('still search the web for the meta', async () => {
@@ -176,10 +177,20 @@ describe('answers about the latest patch', () => {
     expect(searches.count).toBe(1)
   })
 
-  it('read nothing official for a how-to question', async () => {
+  it('read the official posts for any question, but give the AI only those about it', async () => {
     steam()
-    await ask({ engine, game, webLookup: true }, question('How do I beat the boss?'))
-    expect(vi.mocked(fetch)).not.toHaveBeenCalled()
+    const unrelated = await ask(
+      { engine, game, webLookup: true },
+      question('How do I beat the boss?')
+    )
+    expect(vi.mocked(fetch)).toHaveBeenCalled()
+    expect(unrelated.sources ?? []).toEqual([])
+    const about = await ask(
+      { engine, game, webLookup: true },
+      question("How does Nova's dash work?")
+    )
+    expect(about.sources?.[0]).toMatchObject({ official: true, version: '2.5' })
+    expect(sourceMessage()).toContain('Nova: Dash cooldown reduced from 12s to 10s')
   })
 
   it('read nothing when lookups or official lookups are off', async () => {

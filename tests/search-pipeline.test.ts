@@ -5,6 +5,7 @@ import {
   briefing,
   detectIntent,
   digest,
+  fitsQuestion,
   focusTerms,
   freshnessNotes,
   rankPassages,
@@ -93,6 +94,14 @@ describe('what a question is about', () => {
 })
 
 describe('ranking and merging', () => {
+  it('keeps official posts as an extra source: all for what is current, else only those about it', () => {
+    expect(fitsQuestion(official(), 'patch_notes', [])).toBe(true)
+    expect(fitsQuestion(official(), 'how_to', ['nova'])).toBe(true)
+    expect(fitsQuestion(official(), 'how_to', ['brick'])).toBe(false)
+    expect(fitsQuestion(official(), 'lore', [])).toBe(false)
+    expect(fitsQuestion(wiki(), 'how_to', ['brick'])).toBe(true)
+  })
+
   it('puts recent official patch notes first for what is current', () => {
     const ranked = rankPassages([wiki(), official()], 'patch_notes', [], NOW)
     expect(ranked[0].origin).toBe('official')

@@ -28,6 +28,7 @@ import { officialGameNamed, officialSourcesFor, type OfficialGame } from '../gam
 import {
   briefing,
   detectIntent,
+  fitsQuestion,
   focusTerms,
   longDate,
   officialPassage,
@@ -480,8 +481,10 @@ interface OfficialPrefetch {
   result: OfficialResult | null
 }
 
-// For questions about what's current, reads the game's official posts before asking the AI. A
-// slow site is skipped; the AI can still call official_news.
+// Reads the game's official posts before asking the AI, for every question, like its wiki page:
+// one more source next to the wiki and the web search, never instead of them. A slow site is
+// skipped (for questions that aren't about what's current, as soon as a slow wiki would be); the
+// AI can still call official_news.
 async function prefetchOfficial(
   ctx: AssistantContext,
   question: string,
@@ -489,10 +492,9 @@ async function prefetchOfficial(
 ): Promise<OfficialPrefetch> {
   const target = officialTarget(ctx, question)
   // A game without official sources (named in the question) has nothing to read.
-  if (!target?.game.sources.length || !TIME_SENSITIVE.has(intent)) return { target, result: null }
-  const timeout = new Promise<null>((resolve) =>
-    setTimeout(() => resolve(null), PREFETCH_OFFICIAL_MS)
-  )
+  if (!target?.game.sources.length || !question.trim()) return { target, result: null }
+  const wait = TIME_SENSITIVE.has(intent) ? PREFETCH_OFFICIAL_MS : PREFETCH_WIKI_MS
+  const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), wait))
   return { target, result: await Promise.race([readOfficialFor(ctx, target.game), timeout]) }
 }
 
@@ -541,7 +543,7 @@ function sourceMaterial(
   const passages = [
     ...(official.result?.posts ?? []).map(officialPassage),
     ...wikiPages.map(wikiPassage).filter((p): p is Passage => p !== null)
-  ]
+  ].filter((p) => fitsQuestion(p, intent, focus))
   const selection = selectPassages(rankPassages(passages, intent, focus), focus)
   const site = ctx.game.wiki
   for (const passage of selection.passages) {
@@ -802,23 +804,16 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
     recipeArt: [],
     asked: []
   }
-  // Recipes, or the wiki page the question is about; the game's official posts when the
-  // question is about what's current; and a web search for what's current. A question about
-  // the latest patch that the official notes answer needs no web search.
+  // Recipes, or the wiki page the question is about, plus the game's official posts; and a web
+  // search for what's current. Official posts are one more source, never instead of the others.
   const intent = detectIntent(question)
   const recipes = prefetchRecipes(ctx, question, out)
-  const officialTask = prefetchOfficial(ctx, question, intent)
-  const webTask = (async (): Promise<string | null> => {
-    if (intent === 'patch_notes' || intent === 'latest_update') {
-      const official = await officialTask
-      if (official.result?.posts.length && !official.result.stale) return null
-    }
-    return prefetchSearch(ctx, question, out)
-  })()
   const [pages, official, web] = await Promise.all([
     recipes ? Promise.resolve([]) : prefetchPages(ctx, question),
-    officialTask,
-    webTask
+    recipes
+      ? Promise.resolve<OfficialPrefetch>({ target: null, result: null })
+      : prefetchOfficial(ctx, question, intent),
+    prefetchSearch(ctx, question, out)
   ])
   throwIfStopped(ctx.signal)
   const material = recipes ? null : sourceMaterial(ctx, question, intent, pages, official, out)

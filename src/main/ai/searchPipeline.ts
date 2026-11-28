@@ -311,6 +311,14 @@ export function scorePassage(
   return score
 }
 
+// Whether a passage belongs with the question at all. Official posts are read for every question,
+// like the wiki, but for how things work, lore or a general question only the posts about the
+// thing asked about ("Nova") are worth the AI's attention.
+export function fitsQuestion(passage: Passage, intent: SearchIntent, focus: string[]): boolean {
+  if (passage.origin !== 'official' || TIME_SENSITIVE.has(intent)) return true
+  return focus.length > 0 && mentions(`${passage.title}\n${passage.text}`, focus) > 0
+}
+
 const normalTitle = (title: string): string =>
   title
     .toLowerCase()
