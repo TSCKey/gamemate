@@ -16,7 +16,7 @@ vi.mock('electron', () => ({
 
 const { search, clearSearchCache } = await import('../src/main/search/pipeline')
 const { knownGames, nameKey } = await import('../src/main/search/games')
-const { findPages, findWikiForGame, clearWikiCaches } = await import('../src/main/games/wiki')
+const { findPages, clearWikiCaches } = await import('../src/main/games/wiki')
 const { readOfficial } = await import('../src/main/games/official')
 const { officialSourcesFor } = await import('../src/main/games/officialSources')
 const { selectPassages } = await import('../src/main/ai/searchPipeline')
@@ -50,9 +50,7 @@ async function run(questions: Question[]): Promise<ReturnType<typeof summarize>>
       { question: q.question, current, games, wikiLookups: true, officialLookups: true, now: NOW },
       {
         wikiOf: (g) =>
-          g.id
-            ? (corpus.find((c) => c.saved?.id === g.id)?.wiki?.site ?? null)
-            : findWikiForGame(g.name).catch(() => null),
+          g.id ? (corpus.find((c) => c.saved?.id === g.id)?.wiki?.site ?? null) : null,
         pages: findPages,
         officialOf: (g) => officialSourcesFor({ id: g.id ?? undefined, name: g.name }),
         readOfficial: (g, signal) => readOfficial(g, { signal })

@@ -71,7 +71,7 @@ const { gameContext } = await import('../../src/main/games/current')
 const settings = await import('../../src/main/system/settings')
 const { resetFetcher, timing } = await import('../../src/main/net/fetcher')
 const { clearOfficialCache } = await import('../../src/main/games/officialCache')
-const { clearWikiCaches, findPages, findWikiForGame } = await import('../../src/main/games/wiki')
+const { clearWikiCaches, findPages } = await import('../../src/main/games/wiki')
 const { readOfficial } = await import('../../src/main/games/official')
 const { officialSourcesFor } = await import('../../src/main/games/officialSources')
 const { search, clearSearchCache } = await import('../../src/main/search/pipeline')
@@ -197,22 +197,9 @@ async function runA(q: Question): Promise<Observed> {
 
 // ── Variant B (and C): the rules-first pipeline ────────────────────────────────────────────────
 
-const otherWikis = new Map<string, Promise<Awaited<ReturnType<typeof findWikiForGame>>>>()
 const sources = (refine?: Sources['refine']): Sources => ({
-  wikiOf: (g) => {
-    if (g.id) {
-      const own = corpus.find((c) => c.saved?.id === g.id)
-      return own?.wiki?.site ?? null
-    }
-    // A game the player doesn't have: its wiki is found by name, once.
-    const key = nameKey(g.name)
-    if (!otherWikis.has(key))
-      otherWikis.set(
-        key,
-        findWikiForGame(g.name).catch(() => null)
-      )
-    return otherWikis.get(key)!
-  },
+  // As GameMate does it: a game the player doesn't have gets only its official posts up front.
+  wikiOf: (g) => (g.id ? (corpus.find((c) => c.saved?.id === g.id)?.wiki?.site ?? null) : null),
   pages: (site, query, name, signal) => findPages(site, query, name, signal),
   officialOf: (g) => officialSourcesFor({ id: g.id ?? undefined, name: g.name }),
   readOfficial: (g, signal) => readOfficial(g, { signal }),
@@ -221,7 +208,6 @@ const sources = (refine?: Sources['refine']): Sources => ({
 
 async function runB(q: Question, refine?: Sources['refine']): Promise<Observed> {
   cold()
-  otherWikis.clear()
   const before = web.requests.length
   const started = performance.now()
   // The model counts its own calls: a refinement that decides it isn't needed asks nothing.

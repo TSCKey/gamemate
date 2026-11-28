@@ -35,6 +35,7 @@ const { ask } = await import('../src/main/ai/assistant')
 const { resetFetcher, timing } = await import('../src/main/net/fetcher')
 const { clearOfficialCache, flushOfficialCache, officialCacheSize } =
   await import('../src/main/games/officialCache')
+const { clearSearchCache } = await import('../src/main/search/pipeline')
 
 const steamFeed = readFileSync(join(__dirname, 'fixtures', 'official', 'steam-news.xml'), 'utf8')
 const FEED = 'https://store.steampowered.com/feeds/news/app/4242/'
@@ -70,6 +71,7 @@ beforeEach(() => {
   searches.count = 0
   resetFetcher()
   clearOfficialCache()
+  clearSearchCache()
   timing.hostGapMs = 0
   timing.backoffMs = 1
 })

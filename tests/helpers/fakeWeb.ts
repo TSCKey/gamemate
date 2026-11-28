@@ -354,8 +354,11 @@ export function fakeWeb(corpus: CorpusGame[], options: FakeWebOptions = {}): Fak
   }
 
   const requests: string[] = []
+  // GameMate's own engine on this PC (a benchmark's model) is reached for real.
+  const real = globalThis.fetch
   const fetch = async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+    if (new URL(url).hostname === '127.0.0.1') return real(input, init)
     requests.push(url)
     const signal = init?.signal ?? undefined
     if (signal?.aborted) throw signal.reason

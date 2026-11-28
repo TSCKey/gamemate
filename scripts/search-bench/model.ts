@@ -137,7 +137,10 @@ async function startServer(engine: string, model: string, cpu: boolean): Promise
       .then((r) => r.ok)
       .catch(() => false)
     if (ok) break
-    if (performance.now() - started > 180_000) throw new Error('llama-server did not start')
+    if (performance.now() - started > 180_000) {
+      proc.kill()
+      throw new Error('llama-server did not start')
+    }
     await new Promise((r) => setTimeout(r, 100))
   }
   return { proc, server, readyMs: performance.now() - started }

@@ -15,9 +15,10 @@ for variant C, `model-*.json` (memory and timings of the model).
 
 ## Variants
 
-- **A**: GameMate's search before the rules-first pipeline: `ask()` in `src/main/ai/assistant.ts`
-  up to its first call to the AI, whose input is read to see what search found. Only runs on a
-  checkout where `assistant.ts` still has its old search (before the integration commit).
+- **A**: GameMate's search as the app runs it: `ask()` in `src/main/ai/assistant.ts` up to its
+  first call to the AI, whose input is read to see what search found. Before the integration
+  commit this was the old search (its numbers are in `docs/search-pipeline.md`); since then it is
+  the rules-first pipeline end to end, so A and B should give the same results.
 - **B**: the rules-first pipeline (`src/main/search`).
 - **C**: B, plus a small model asked only when the rules are unsure (`model.ts`, `needsModel`).
   Needs `BENCH_MODEL` (a GGUF file) and GameMate's engine (llama-server).

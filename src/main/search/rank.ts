@@ -133,11 +133,14 @@ function scoreOne(passage: Passage, raw: number, options: RankOptions): Ranked {
       score += meta ? recency / 2 : recency
       if (intent === 'patch_notes' && passage.patchNotes) score += 2
       // Patch notes name their version; a post about an update to come ("arrives in 2027")
-      // doesn't.
-      if (intent === 'patch_notes' && passage.version) score += 1.5
+      // doesn't. Only for recent posts: an old patch doesn't beat this week's news.
+      const preview = PREVIEW.test(passage.title)
+      if (intent === 'patch_notes' && passage.version && (!preview || options.wantsPreview)) {
+        score += recency / 2
+      }
       if (intent !== 'patch_notes' && !passage.patchNotes) score += 0.5
       // The release players have beats a newer test version, unless the question asks for one.
-      if (PREVIEW.test(passage.title)) score += options.wantsPreview ? 2 : -3
+      if (preview) score += options.wantsPreview ? 2 : -3
     }
   } else {
     // The wiki for how things work; for builds, strategy pages count as much as the patch notes.
