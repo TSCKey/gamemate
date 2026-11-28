@@ -1,0 +1,332 @@
+{
+  "about": "A second set, written 2026-11-28 after the rules were tuned on questions.json, and run once without changing the rules afterwards: an estimate of how the rules do on wording they weren't written for. Same fields as questions.json.",
+  "questions": [
+    {
+      "id": "h-mc-en-1",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "best enchantments for a sword",
+      "intent": "build_meta",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Enchanting"]
+    },
+    {
+      "id": "h-mc-en-2",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "how many obsidian do i need for a portal",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Nether portal"]
+    },
+    {
+      "id": "h-mc-en-3",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "villager trading tips",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Villager"]
+    },
+    {
+      "id": "h-mc-en-4",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "elytra repair",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Elytra"]
+    },
+    {
+      "id": "h-mc-en-5",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "did mojang add anything new recently",
+      "intent": "latest_update",
+      "game": "minecraft",
+      "sources": ["minecraft:official:26.3.1", "minecraft:official:26.3"]
+    },
+    {
+      "id": "h-val-en-1",
+      "lang": "en",
+      "current": "valorant",
+      "question": "is jett still good after 11.10",
+      "intent": "patch_notes",
+      "game": "valorant",
+      "sources": ["valorant:official:11.10"]
+    },
+    {
+      "id": "h-val-en-2",
+      "lang": "en",
+      "current": "valorant",
+      "question": "how does rr work in ranked",
+      "intent": "how_to",
+      "game": "valorant",
+      "sources": ["valorant:wiki:Competitive"]
+    },
+    {
+      "id": "h-val-en-3",
+      "lang": "en",
+      "current": "valorant",
+      "question": "vandal or phantom",
+      "intent": "build_meta",
+      "game": "valorant",
+      "sources": ["valorant:wiki:Vandal"]
+    },
+    {
+      "id": "h-val-en-4",
+      "lang": "en",
+      "current": "valorant",
+      "question": "who is reyna's sister",
+      "intent": "lore",
+      "game": "valorant",
+      "sources": ["valorant:wiki:Reyna"]
+    },
+    {
+      "id": "h-ss-en-1",
+      "lang": "en",
+      "current": "silksong",
+      "question": "tips for the moss mother fight",
+      "intent": "how_to",
+      "game": "silksong",
+      "sources": ["silksong:wiki:Moss Mother"]
+    },
+    {
+      "id": "h-ss-en-2",
+      "lang": "en",
+      "current": "silksong",
+      "question": "where can i buy mask shards",
+      "intent": "how_to",
+      "game": "silksong",
+      "sources": ["silksong:wiki:Mask Shard"]
+    },
+    {
+      "id": "h-ss-en-3",
+      "lang": "en",
+      "current": "silksong",
+      "question": "what are rosaries used for",
+      "intent": "how_to",
+      "game": "silksong",
+      "sources": ["silksong:wiki:Rosary"]
+    },
+    {
+      "id": "h-ss-en-4",
+      "lang": "en",
+      "current": "terraria",
+      "question": "any silksong dlc news",
+      "intent": "latest_update",
+      "game": "silksong",
+      "sources": ["silksong:official:bell-choir"]
+    },
+    {
+      "id": "h-ow-en-1",
+      "lang": "en",
+      "current": "overwatch",
+      "question": "mercy guardian angel cooldown change",
+      "intent": "patch_notes",
+      "game": "overwatch",
+      "sources": ["overwatch:official:2026-11-25", "overwatch:official:steam-2026-11-25"]
+    },
+    {
+      "id": "h-ow-en-2",
+      "lang": "en",
+      "current": "overwatch",
+      "question": "who is ana's daughter",
+      "intent": "lore",
+      "game": "overwatch",
+      "sources": ["overwatch:wiki:Ana"]
+    },
+    {
+      "id": "h-ow-en-3",
+      "lang": "en",
+      "current": "overwatch",
+      "question": "tracer pulse bomb nerf",
+      "intent": "patch_notes",
+      "game": "overwatch",
+      "sources": ["overwatch:official:2026-11-11"]
+    },
+    {
+      "id": "h-apex-en-1",
+      "lang": "en",
+      "current": "apex",
+      "question": "r301 damage",
+      "intent": "how_to",
+      "game": "apex",
+      "sources": ["apex:wiki:R-301 Carbine"]
+    },
+    {
+      "id": "h-apex-en-2",
+      "lang": "en",
+      "current": "apex",
+      "question": "what changed in the mid season update",
+      "intent": "patch_notes",
+      "game": "apex",
+      "sources": ["apex:official:mid-season"]
+    },
+    {
+      "id": "h-apex-en-3",
+      "lang": "en",
+      "current": "apex",
+      "question": "pathfinder lore",
+      "intent": "lore",
+      "game": "apex",
+      "sources": ["apex:wiki:Pathfinder"]
+    },
+    {
+      "id": "h-ter-en-1",
+      "lang": "en",
+      "current": "terraria",
+      "question": "how do i start hardmode",
+      "intent": "how_to",
+      "game": "terraria",
+      "sources": ["terraria:wiki:Hardmode", "terraria:wiki:Wall of Flesh"]
+    },
+    {
+      "id": "h-ter-en-2",
+      "lang": "en",
+      "current": "terraria",
+      "question": "eye of cthulhu drops",
+      "intent": "how_to",
+      "game": "terraria",
+      "sources": ["terraria:wiki:Eye of Cthulhu"]
+    },
+    {
+      "id": "h-ter-en-3",
+      "lang": "en",
+      "current": "terraria",
+      "question": "latest terraria hotfix",
+      "intent": "patch_notes",
+      "game": "terraria",
+      "sources": ["terraria:official:1.4.5.2"]
+    },
+    {
+      "id": "h-gen-en-1",
+      "lang": "en",
+      "current": "apex",
+      "question": "good morning",
+      "intent": "general",
+      "game": "apex",
+      "sources": []
+    },
+
+    {
+      "id": "h-mc-de-1",
+      "lang": "de",
+      "current": "minecraft",
+      "question": "Wie repariere ich Elytren?",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Elytra"]
+    },
+    {
+      "id": "h-ow-de-1",
+      "lang": "de",
+      "current": "overwatch",
+      "question": "Welche Änderungen gab es bei Mercy?",
+      "intent": "patch_notes",
+      "game": "overwatch",
+      "sources": ["overwatch:official:2026-11-25", "overwatch:official:steam-2026-11-25"]
+    },
+    {
+      "id": "h-ow-de-2",
+      "lang": "de",
+      "current": "overwatch",
+      "question": "Was ist die Geschichte von Tracer?",
+      "intent": "lore",
+      "game": "overwatch",
+      "sources": ["overwatch:wiki:Tracer"]
+    },
+    {
+      "id": "h-mc-de-2",
+      "lang": "de",
+      "current": "minecraft",
+      "question": "Wo spawnt der Warden?",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Warden"]
+    },
+
+    {
+      "id": "h-mc-ar-1",
+      "lang": "ar",
+      "current": "minecraft",
+      "question": "كيف أصلح الإليترا؟",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Elytra"]
+    },
+    {
+      "id": "h-ow-ar-1",
+      "lang": "ar",
+      "current": "overwatch",
+      "question": "ما هي التغييرات على ميرسي؟",
+      "intent": "patch_notes",
+      "game": "overwatch",
+      "sources": ["overwatch:official:2026-11-25", "overwatch:official:steam-2026-11-25"]
+    },
+    {
+      "id": "h-ow-ar-2",
+      "lang": "ar",
+      "current": "overwatch",
+      "question": "قصة تريسر",
+      "intent": "lore",
+      "game": "overwatch",
+      "sources": ["overwatch:wiki:Tracer"]
+    },
+    {
+      "id": "h-ter-ar-1",
+      "lang": "ar",
+      "current": "terraria",
+      "question": "كيف أهزم عين كثولو؟",
+      "intent": "how_to",
+      "game": "terraria",
+      "sources": ["terraria:wiki:Eye of Cthulhu"]
+    },
+    {
+      "id": "h-gen-ar-1",
+      "lang": "ar",
+      "current": "minecraft",
+      "question": "شكرا جزيلا",
+      "intent": "general",
+      "game": "minecraft",
+      "sources": []
+    },
+
+    {
+      "id": "h-mc-fr-1",
+      "lang": "fr",
+      "current": "minecraft",
+      "question": "Comment obtenir des élytres ?",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Elytra"]
+    },
+    {
+      "id": "h-mc-es-1",
+      "lang": "es",
+      "current": "minecraft",
+      "question": "¿Dónde encuentro diamantes?",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Diamond", "minecraft:wiki:Diamond Ore"]
+    },
+    {
+      "id": "h-ow-es-1",
+      "lang": "es",
+      "current": "apex",
+      "question": "notas del parche de overwatch",
+      "intent": "patch_notes",
+      "game": "overwatch",
+      "sources": ["overwatch:official:2026-11-25", "overwatch:official:steam-2026-11-25"]
+    },
+    {
+      "id": "h-mc-hi-1",
+      "lang": "hi",
+      "current": "minecraft",
+      "question": "एंडर ड्रैगन को कैसे हराएं?",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Ender Dragon"]
+    }
+  ]
+}

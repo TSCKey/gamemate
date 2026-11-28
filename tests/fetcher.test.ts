@@ -190,6 +190,24 @@ describe('stored copies', () => {
     const result = await politeFetch('https://site.test/a', { store: pages, freshMs: 60_000 })
     expect(result).toMatchObject({ text: 'yesterday', stale: true, fromCache: true })
   })
+
+  it('uses the older copy offline even when robots.txt cannot be read either', async () => {
+    // After a restart nothing about the site is remembered but the saved copy.
+    const pages = store()
+    pages.set('https://site.test/a', { text: 'last week', at: Date.now() - 7 * 86_400_000 })
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new TypeError('fetch failed')
+      })
+    )
+    const result = await politeFetch('https://site.test/a', { store: pages, freshMs: 60_000 })
+    expect(result).toMatchObject({ text: 'last week', stale: true })
+    // Without a copy it says the site couldn't be reached, not that robots.txt refused.
+    await expect(politeFetch('https://site.test/b', { store: pages })).rejects.toThrow(
+      /couldn't be reached/
+    )
+  })
 })
 
 describe('stopping', () => {

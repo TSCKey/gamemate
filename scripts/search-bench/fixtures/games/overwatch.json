@@ -1,0 +1,161 @@
+{
+  "key": "overwatch",
+  "name": "Overwatch 2",
+  "origin": "synthetic",
+  "saved": { "id": "steam-2357570", "launcher": "steam" },
+  "wiki": {
+    "site": {
+      "name": "Overwatch Wiki",
+      "api": "https://overwatch.fandom.com/api.php",
+      "articlePath": "https://overwatch.fandom.com/wiki/$1",
+      "license": "CC BY-SA 3.0"
+    },
+    "pages": [
+      {
+        "title": "Widowmaker",
+        "redirects": ["Widow", "Amélie Lacroix"],
+        "text": [
+          "Widowmaker is a damage hero: a sniper from France.",
+          "== Abilities ==",
+          "Widow's Kiss: her rifle. Scoped shots deal up to 120 damage, and a charged headshot defeats most heroes.",
+          "Grappling Hook: pulls her to a ledge.",
+          "Venom Mine: poisons enemies who walk past it.",
+          "Infra-Sight (ultimate): shows enemies through walls to her whole team.",
+          "== Counters ==",
+          "Winston, Tracer, Genji and D.Va can dive onto Widowmaker before she lines up a shot. Reinhardt's barrier and Sigma's block her sightlines, and Sombra can find her while invisible.",
+          "== Lore ==",
+          "Amélie Lacroix was captured and reconditioned by Talon, who turned her into the assassin Widowmaker."
+        ]
+      },
+      {
+        "title": "Reinhardt",
+        "text": [
+          "Reinhardt is a tank hero from Germany who fights with a rocket hammer behind a large barrier.",
+          "== Abilities ==",
+          "Rocket Hammer, Barrier Field, Charge and Fire Strike. Earthshatter (ultimate) knocks down every enemy in front of him.",
+          "== Tips ==",
+          "Keep the barrier up while the team moves, and drop it to swing when enemies come close."
+        ]
+      },
+      {
+        "title": "Ana",
+        "redirects": ["Ana Amari"],
+        "text": [
+          "Ana is a support hero from Egypt, a sniper who heals allies from range.",
+          "== Abilities ==",
+          "Biotic Rifle, Sleep Dart, Biotic Grenade and Nano Boost (ultimate).",
+          "== Lore ==",
+          "Ana Amari was a founding member of Overwatch and is Pharah's mother. She was believed dead after a mission against Widowmaker, and returned years later to fight Talon on her own terms."
+        ]
+      },
+      {
+        "title": "Tracer",
+        "redirects": ["Lena Oxton"],
+        "text": [
+          "Tracer is a damage hero from the United Kingdom who blinks through the battlefield.",
+          "== Abilities ==",
+          "Pulse Pistols, Blink, Recall and Pulse Bomb (ultimate).",
+          "== Lore ==",
+          "Lena Oxton was a pilot in the Slipstream program. A teleportation accident left her out of sync with time until Winston built her chronal accelerator, which keeps her in the present."
+        ]
+      },
+      {
+        "title": "Mercy",
+        "redirects": ["Angela Ziegler"],
+        "text": [
+          "Mercy is a support hero from Switzerland who heals and boosts her allies.",
+          "== Abilities ==",
+          "Caduceus Staff, Caduceus Blaster, Guardian Angel, Resurrect and Valkyrie (ultimate).",
+          "== Lore ==",
+          "Dr. Angela Ziegler led Overwatch's medical research and created its healing technology."
+        ]
+      }
+    ]
+  },
+  "feeds": [
+    {
+      "type": "entries",
+      "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/",
+      "posts": [
+        {
+          "id": "2026-11-25",
+          "anchor": "patch-2026-11-25",
+          "title": "Overwatch 2 Retail Patch Notes – November 25, 2026",
+          "published": "2026-11-25T18:00:00Z",
+          "text": [
+            "== Hero Updates ==",
+            "=== Widowmaker ===",
+            "Widow's Kiss scoped damage reduced from 120 to 110.",
+            "=== Reinhardt ===",
+            "Charge cooldown reduced from 7 to 6 seconds.",
+            "=== Mercy ===",
+            "Guardian Angel cooldown reduced from 2.5 to 2 seconds.",
+            "== Bug Fixes ==",
+            "Fixed Ana's Sleep Dart passing through barriers."
+          ]
+        },
+        {
+          "id": "2026-11-11",
+          "anchor": "patch-2026-11-11",
+          "title": "Overwatch 2 Retail Patch Notes – November 11, 2026",
+          "published": "2026-11-11T18:00:00Z",
+          "text": [
+            "== Hero Updates ==",
+            "=== Ana ===",
+            "Biotic Grenade healing boost increased from 50% to 60%.",
+            "=== Tracer ===",
+            "Pulse Bomb damage reduced from 350 to 300.",
+            "== Bug Fixes ==",
+            "Fixed the scoreboard showing the wrong round."
+          ]
+        },
+        {
+          "id": "2026-10-21",
+          "anchor": "patch-2026-10-21",
+          "title": "Overwatch 2 Retail Patch Notes – October 21, 2026",
+          "published": "2026-10-21T18:00:00Z",
+          "text": [
+            "Season 24 starts today.",
+            "== New Hero: Vesper ==",
+            "Vesper is a new support hero who links allies with light.",
+            "== Hero Updates ==",
+            "=== Widowmaker ===",
+            "Venom Mine damage increased from 75 to 90.",
+            "== Map Updates ==",
+            "Added a new Stadium map, Aurora Station."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steam",
+      "appId": 2357570,
+      "posts": [
+        {
+          "id": "steam-2026-11-25",
+          "title": "Overwatch 2 Retail Patch Notes – November 25, 2026",
+          "published": "2026-11-25T18:30:00Z",
+          "text": [
+            "== Hero Updates ==",
+            "=== Widowmaker ===",
+            "Widow's Kiss scoped damage reduced from 120 to 110.",
+            "=== Reinhardt ===",
+            "Charge cooldown reduced from 7 to 6 seconds.",
+            "=== Mercy ===",
+            "Guardian Angel cooldown reduced from 2.5 to 2 seconds.",
+            "== Bug Fixes ==",
+            "Fixed Ana's Sleep Dart passing through barriers."
+          ]
+        },
+        {
+          "id": "season-24",
+          "title": "Season 24 is live: meet Vesper, the new support hero",
+          "published": "2026-10-21T19:00:00Z",
+          "text": [
+            "Season 24 brings Vesper, a support hero who links allies with light, a new Stadium map called Aurora Station, and the return of the Halloween Terror event on October 28."
+          ]
+        }
+      ]
+    }
+  ]
+}

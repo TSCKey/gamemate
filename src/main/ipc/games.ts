@@ -10,6 +10,7 @@ import { discoverWiki, findWikiCandidates, findWikiForGame } from '../games/wiki
 import { t } from '../system/i18n'
 import { officialSourcesFor } from '../games/officialSources'
 import { clearOfficialCache } from '../games/officialCache'
+import { clearSearchCache } from '../search/pipeline'
 
 // What the game menus and settings need to know about each game.
 function gamesState(): GamesState {
@@ -136,7 +137,11 @@ export function registerGameHandlers(): void {
     }))
   })
   // "Clear saved patch notes" in Settings.
-  handle('official:clear-cache', () => clearOfficialCache())
+  // Search results hold what was read from those pages too.
+  handle('official:clear-cache', () => {
+    clearOfficialCache()
+    clearSearchCache()
+  })
   handle('modpacks:list', () => (getSettings().deviceConsent ? cachedModpackList() : []))
   handle('modpacks:current', async (): Promise<ModpackSummary | null> => {
     const pack = await currentModpack()

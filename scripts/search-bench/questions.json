@@ -1,0 +1,764 @@
+{
+  "about": "Labeled questions for the search benchmark. intent: patch_notes, latest_update, how_to, lore, build_meta or general. game and current: corpus game keys (fixtures/games/*.json). sources: ids of the fixture pages that belong in the top results (any one counts as a hit); [] means nothing should be found. Written 2026-11-28, before the rules-first classifier, so the rules were not tuned to them; the same person wrote both, so treat the rules' scores as optimistic.",
+  "questions": [
+    {
+      "id": "mc-en-1",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "how do i find diamonds",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Diamond", "minecraft:wiki:Diamond Ore"]
+    },
+    {
+      "id": "mc-en-2",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "What Y level are diamonds at in 26.3?",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Diamond", "minecraft:wiki:Diamond Ore", "minecraft:official:26.3"]
+    },
+    {
+      "id": "mc-en-3",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "how to build a nether portal",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Nether portal"]
+    },
+    {
+      "id": "mc-en-4",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "what does a creeper drop",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Creeper"]
+    },
+    {
+      "id": "mc-en-5",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "best way to beat the ender dragon",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Ender Dragon"]
+    },
+    {
+      "id": "mc-en-6",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "What's new in the latest Minecraft update?",
+      "intent": "latest_update",
+      "game": "minecraft",
+      "sources": ["minecraft:official:26.3.1", "minecraft:official:26.3"]
+    },
+    {
+      "id": "mc-en-7",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "minecraft snapshot changes this week",
+      "intent": "patch_notes",
+      "game": "minecraft",
+      "sources": ["minecraft:official:26.4-snapshot-10", "minecraft:official:26.4-pre-2"]
+    },
+    {
+      "id": "mc-en-8",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "how do I get an elytra",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Elytra"]
+    },
+    {
+      "id": "mc-en-9",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "how does enchanting work",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Enchanting"]
+    },
+    {
+      "id": "mc-en-10",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "where does the warden spawn",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Warden"]
+    },
+    {
+      "id": "mc-en-11",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "tell me about villagers",
+      "intent": "general",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Villager"]
+    },
+    {
+      "id": "val-en-1",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "what changed for Jett in the latest valorant patch",
+      "intent": "patch_notes",
+      "game": "valorant",
+      "sources": ["valorant:official:11.10"]
+    },
+    {
+      "id": "val-en-2",
+      "lang": "en",
+      "current": "valorant",
+      "question": "jett nerf?",
+      "intent": "patch_notes",
+      "game": "valorant",
+      "sources": ["valorant:official:11.10"]
+    },
+    {
+      "id": "val-en-3",
+      "lang": "en",
+      "current": "valorant",
+      "question": "valorant patch notes",
+      "intent": "patch_notes",
+      "game": "valorant",
+      "sources": ["valorant:official:11.10"]
+    },
+    {
+      "id": "val-en-4",
+      "lang": "en",
+      "current": "valorant",
+      "question": "best agents for ascent right now",
+      "intent": "build_meta",
+      "game": "valorant",
+      "sources": ["valorant:wiki:Ascent"]
+    },
+    {
+      "id": "val-en-5",
+      "lang": "en",
+      "current": "valorant",
+      "question": "how do I play Jett",
+      "intent": "how_to",
+      "game": "valorant",
+      "sources": ["valorant:wiki:Jett"]
+    },
+    {
+      "id": "val-en-6",
+      "lang": "en",
+      "current": "valorant",
+      "question": "Reyna backstory",
+      "intent": "lore",
+      "game": "valorant",
+      "sources": ["valorant:wiki:Reyna"]
+    },
+    {
+      "id": "val-en-7",
+      "lang": "en",
+      "current": "valorant",
+      "question": "operator price and damage",
+      "intent": "how_to",
+      "game": "valorant",
+      "sources": ["valorant:wiki:Operator"]
+    },
+    {
+      "id": "val-en-8",
+      "lang": "en",
+      "current": "terraria",
+      "question": "wht changd in the newest valorent patch",
+      "intent": "patch_notes",
+      "game": "valorant",
+      "sources": ["valorant:official:11.10"]
+    },
+    {
+      "id": "val-en-9",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "val patch notes",
+      "intent": "patch_notes",
+      "game": "valorant",
+      "sources": ["valorant:official:11.10"]
+    },
+    {
+      "id": "ss-en-1",
+      "lang": "en",
+      "current": "silksong",
+      "question": "how do I beat the last judge",
+      "intent": "how_to",
+      "game": "silksong",
+      "sources": ["silksong:wiki:Last Judge"]
+    },
+    {
+      "id": "ss-en-2",
+      "lang": "en",
+      "current": "silksong",
+      "question": "where is bellhart",
+      "intent": "how_to",
+      "game": "silksong",
+      "sources": ["silksong:wiki:Bellhart"]
+    },
+    {
+      "id": "ss-en-3",
+      "lang": "en",
+      "current": "silksong",
+      "question": "who is hornet",
+      "intent": "lore",
+      "game": "silksong",
+      "sources": ["silksong:wiki:Hornet"]
+    },
+    {
+      "id": "ss-en-4",
+      "lang": "en",
+      "current": "silksong",
+      "question": "what is pharloom",
+      "intent": "lore",
+      "game": "silksong",
+      "sources": ["silksong:wiki:Pharloom"]
+    },
+    {
+      "id": "ss-en-5",
+      "lang": "en",
+      "current": "silksong",
+      "question": "silksong latest patch",
+      "intent": "patch_notes",
+      "game": "silksong",
+      "sources": ["silksong:official:patch-1.0.31502"]
+    },
+    {
+      "id": "ss-en-6",
+      "lang": "en",
+      "current": "silksong",
+      "question": "is there a new silksong update coming",
+      "intent": "latest_update",
+      "game": "silksong",
+      "sources": ["silksong:official:bell-choir"]
+    },
+    {
+      "id": "ss-en-7",
+      "lang": "en",
+      "current": "silksong",
+      "question": "how to get more masks",
+      "intent": "how_to",
+      "game": "silksong",
+      "sources": ["silksong:wiki:Mask Shard"]
+    },
+    {
+      "id": "ss-en-8",
+      "lang": "en",
+      "current": "silksong",
+      "question": "how do i beat the moss mother",
+      "intent": "how_to",
+      "game": "silksong",
+      "sources": ["silksong:wiki:Moss Mother"]
+    },
+    {
+      "id": "ow-en-1",
+      "lang": "en",
+      "current": "overwatch",
+      "question": "widowmaker counters",
+      "intent": "build_meta",
+      "game": "overwatch",
+      "sources": ["overwatch:wiki:Widowmaker"]
+    },
+    {
+      "id": "ow-en-2",
+      "lang": "en",
+      "current": "overwatch",
+      "question": "was widow nerfed",
+      "intent": "patch_notes",
+      "game": "overwatch",
+      "sources": ["overwatch:official:2026-11-25", "overwatch:official:steam-2026-11-25"]
+    },
+    {
+      "id": "ow-en-3",
+      "lang": "en",
+      "current": "overwatch",
+      "question": "overwatch patch notes today",
+      "intent": "patch_notes",
+      "game": "overwatch",
+      "sources": ["overwatch:official:2026-11-25", "overwatch:official:steam-2026-11-25"]
+    },
+    {
+      "id": "ow-en-4",
+      "lang": "en",
+      "current": "overwatch",
+      "question": "what's new in season 24",
+      "intent": "latest_update",
+      "game": "overwatch",
+      "sources": ["overwatch:official:season-24", "overwatch:official:2026-10-21"]
+    },
+    {
+      "id": "ow-en-5",
+      "lang": "en",
+      "current": "overwatch",
+      "question": "tracer lore",
+      "intent": "lore",
+      "game": "overwatch",
+      "sources": ["overwatch:wiki:Tracer"]
+    },
+    {
+      "id": "ow-en-6",
+      "lang": "en",
+      "current": "overwatch",
+      "question": "ana lore and backstory",
+      "intent": "lore",
+      "game": "overwatch",
+      "sources": ["overwatch:wiki:Ana"]
+    },
+    {
+      "id": "ow-en-7",
+      "lang": "en",
+      "current": "apex",
+      "question": "ow2 mercy changes",
+      "intent": "patch_notes",
+      "game": "overwatch",
+      "sources": ["overwatch:official:2026-11-25", "overwatch:official:steam-2026-11-25"]
+    },
+    {
+      "id": "ow-en-8",
+      "lang": "en",
+      "current": "overwatch",
+      "question": "reinhardt",
+      "intent": "general",
+      "game": "overwatch",
+      "sources": ["overwatch:wiki:Reinhardt"]
+    },
+    {
+      "id": "apex-en-1",
+      "lang": "en",
+      "current": "apex",
+      "question": "is the peacekeeper still good after the patch",
+      "intent": "patch_notes",
+      "game": "apex",
+      "sources": ["apex:official:mid-season"]
+    },
+    {
+      "id": "apex-en-2",
+      "lang": "en",
+      "current": "apex",
+      "question": "wraith abilities",
+      "intent": "how_to",
+      "game": "apex",
+      "sources": ["apex:wiki:Wraith"]
+    },
+    {
+      "id": "apex-en-3",
+      "lang": "en",
+      "current": "apex",
+      "question": "when does the winter express event start",
+      "intent": "latest_update",
+      "game": "apex",
+      "sources": ["apex:official:winter-express"]
+    },
+    {
+      "id": "apex-en-4",
+      "lang": "en",
+      "current": "apex",
+      "question": "how does ranked work in apex",
+      "intent": "how_to",
+      "game": "apex",
+      "sources": ["apex:wiki:Ranked"]
+    },
+    {
+      "id": "apex-en-5",
+      "lang": "en",
+      "current": "apex",
+      "question": "apex legends season 27 patch notes pathfinder changes",
+      "intent": "patch_notes",
+      "game": "apex",
+      "sources": ["apex:official:season-27"]
+    },
+    {
+      "id": "ter-en-1",
+      "lang": "en",
+      "current": "terraria",
+      "question": "how to summon moon lord",
+      "intent": "how_to",
+      "game": "terraria",
+      "sources": ["terraria:wiki:Moon Lord"]
+    },
+    {
+      "id": "ter-en-2",
+      "lang": "en",
+      "current": "terraria",
+      "question": "zenith recipe",
+      "intent": "how_to",
+      "game": "terraria",
+      "sources": ["terraria:wiki:Zenith"]
+    },
+    {
+      "id": "ter-en-3",
+      "lang": "en",
+      "current": "terraria",
+      "question": "terraria 1.4.5 patch notes",
+      "intent": "patch_notes",
+      "game": "terraria",
+      "sources": ["terraria:official:1.4.5"]
+    },
+    {
+      "id": "ter-en-4",
+      "lang": "en",
+      "current": "terraria",
+      "question": "best mage build for wall of flesh",
+      "intent": "build_meta",
+      "game": "terraria",
+      "sources": ["terraria:wiki:Wall of Flesh"]
+    },
+    {
+      "id": "fn-en-1",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "fortnite season patch notes",
+      "intent": "patch_notes",
+      "game": "fortnite",
+      "sources": []
+    },
+    {
+      "id": "cs2-en-1",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "cs2 latest update",
+      "intent": "latest_update",
+      "game": "cs2",
+      "sources": ["cs2:official:2026-11-21"]
+    },
+    {
+      "id": "cs2-en-2",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "counter strike 2 patch notes mirage",
+      "intent": "patch_notes",
+      "game": "cs2",
+      "sources": ["cs2:official:2026-11-21"]
+    },
+    {
+      "id": "gen-en-1",
+      "lang": "en",
+      "current": "silksong",
+      "question": "thanks!",
+      "intent": "general",
+      "game": "silksong",
+      "sources": []
+    },
+    {
+      "id": "gen-en-2",
+      "lang": "en",
+      "current": "minecraft",
+      "question": "tell me a joke",
+      "intent": "general",
+      "game": "minecraft",
+      "sources": []
+    },
+    {
+      "id": "gen-en-3",
+      "lang": "en",
+      "current": "terraria",
+      "question": "is terraria worth buying",
+      "intent": "general",
+      "game": "terraria",
+      "sources": []
+    },
+
+    {
+      "id": "mc-de-1",
+      "lang": "de",
+      "current": "minecraft",
+      "question": "Wo finde ich Diamanten?",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Diamond", "minecraft:wiki:Diamond Ore"]
+    },
+    {
+      "id": "mc-de-2",
+      "lang": "de",
+      "current": "minecraft",
+      "question": "Wie baue ich ein Netherportal?",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Nether portal"]
+    },
+    {
+      "id": "mc-de-3",
+      "lang": "de",
+      "current": "minecraft",
+      "question": "Was ist neu im letzten Minecraft Update?",
+      "intent": "latest_update",
+      "game": "minecraft",
+      "sources": ["minecraft:official:26.3.1", "minecraft:official:26.3"]
+    },
+    {
+      "id": "mc-de-4",
+      "lang": "de",
+      "current": "minecraft",
+      "question": "Was droppt ein Creeper?",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Creeper"]
+    },
+    {
+      "id": "val-de-1",
+      "lang": "de",
+      "current": "minecraft",
+      "question": "Wurde Jett im neuesten Valorant Patch generft?",
+      "intent": "patch_notes",
+      "game": "valorant",
+      "sources": ["valorant:official:11.10"]
+    },
+    {
+      "id": "val-de-2",
+      "lang": "de",
+      "current": "valorant",
+      "question": "Was hat sich im letzten Patch geändert?",
+      "intent": "patch_notes",
+      "game": "valorant",
+      "sources": ["valorant:official:11.10"]
+    },
+    {
+      "id": "ss-de-1",
+      "lang": "de",
+      "current": "silksong",
+      "question": "Wie besiege ich den Letzten Richter?",
+      "intent": "how_to",
+      "game": "silksong",
+      "sources": ["silksong:wiki:Last Judge"]
+    },
+    {
+      "id": "ss-de-2",
+      "lang": "de",
+      "current": "silksong",
+      "question": "Wer ist Hornet?",
+      "intent": "lore",
+      "game": "silksong",
+      "sources": ["silksong:wiki:Hornet"]
+    },
+    {
+      "id": "ow-de-1",
+      "lang": "de",
+      "current": "overwatch",
+      "question": "Welche Helden sind in der aktuellen Meta am besten?",
+      "intent": "build_meta",
+      "game": "overwatch",
+      "sources": ["overwatch:official:2026-11-25", "overwatch:official:steam-2026-11-25"]
+    },
+    {
+      "id": "apex-de-1",
+      "lang": "de",
+      "current": "apex",
+      "question": "Wann startet das Winter Express Event?",
+      "intent": "latest_update",
+      "game": "apex",
+      "sources": ["apex:official:winter-express"]
+    },
+    {
+      "id": "apex-de-2",
+      "lang": "de",
+      "current": "minecraft",
+      "question": "Welche Waffen sind gerade in Apex am stärksten?",
+      "intent": "build_meta",
+      "game": "apex",
+      "sources": ["apex:official:mid-season", "apex:official:season-27"]
+    },
+    {
+      "id": "ter-de-1",
+      "lang": "de",
+      "current": "terraria",
+      "question": "Wie beschwöre ich den Mondherren?",
+      "intent": "how_to",
+      "game": "terraria",
+      "sources": ["terraria:wiki:Moon Lord"]
+    },
+    {
+      "id": "gen-de-1",
+      "lang": "de",
+      "current": "minecraft",
+      "question": "Hallo, wie geht's?",
+      "intent": "general",
+      "game": "minecraft",
+      "sources": []
+    },
+
+    {
+      "id": "mc-ar-1",
+      "lang": "ar",
+      "current": "minecraft",
+      "question": "كيف أجد الألماس في ماين كرافت؟",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Diamond", "minecraft:wiki:Diamond Ore"]
+    },
+    {
+      "id": "mc-ar-2",
+      "lang": "ar",
+      "current": "minecraft",
+      "question": "كيف اصنع بوابة النذر؟",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Nether portal"]
+    },
+    {
+      "id": "mc-ar-3",
+      "lang": "ar",
+      "current": "terraria",
+      "question": "شو قصة التنين في ماينكرافت",
+      "intent": "lore",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Ender Dragon"]
+    },
+    {
+      "id": "val-ar-1",
+      "lang": "ar",
+      "current": "minecraft",
+      "question": "ما الجديد في آخر تحديث فالورانت؟",
+      "intent": "latest_update",
+      "game": "valorant",
+      "sources": ["valorant:official:11.10"]
+    },
+    {
+      "id": "val-ar-2",
+      "lang": "ar",
+      "current": "valorant",
+      "question": "هل تم إضعاف جيت في الباتش الجديد؟",
+      "intent": "patch_notes",
+      "game": "valorant",
+      "sources": ["valorant:official:11.10"]
+    },
+    {
+      "id": "val-ar-3",
+      "lang": "ar",
+      "current": "valorant",
+      "question": "متى يبدأ الموسم الجديد في فالورانت؟",
+      "intent": "latest_update",
+      "game": "valorant",
+      "sources": ["valorant:official:11.10"]
+    },
+    {
+      "id": "ss-ar-1",
+      "lang": "ar",
+      "current": "silksong",
+      "question": "كيف أهزم Last Judge؟",
+      "intent": "how_to",
+      "game": "silksong",
+      "sources": ["silksong:wiki:Last Judge"]
+    },
+    {
+      "id": "ss-ar-2",
+      "lang": "ar",
+      "current": "silksong",
+      "question": "من هي هورنت؟",
+      "intent": "lore",
+      "game": "silksong",
+      "sources": ["silksong:wiki:Hornet"]
+    },
+    {
+      "id": "ow-ar-1",
+      "lang": "ar",
+      "current": "minecraft",
+      "question": "ما هي ملاحظات التحديث الأخيرة لأوفرواتش؟",
+      "intent": "patch_notes",
+      "game": "overwatch",
+      "sources": ["overwatch:official:2026-11-25", "overwatch:official:steam-2026-11-25"]
+    },
+    {
+      "id": "apex-ar-1",
+      "lang": "ar",
+      "current": "apex",
+      "question": "أفضل سلاح في ابيكس حاليا",
+      "intent": "build_meta",
+      "game": "apex",
+      "sources": ["apex:official:mid-season", "apex:official:season-27"]
+    },
+    {
+      "id": "ter-ar-1",
+      "lang": "ar",
+      "current": "terraria",
+      "question": "كيف أستدعي Moon Lord في تيراريا؟",
+      "intent": "how_to",
+      "game": "terraria",
+      "sources": ["terraria:wiki:Moon Lord"]
+    },
+    {
+      "id": "gen-ar-1",
+      "lang": "ar",
+      "current": "apex",
+      "question": "مرحبا كيف حالك",
+      "intent": "general",
+      "game": "apex",
+      "sources": []
+    },
+
+    {
+      "id": "mc-fr-1",
+      "lang": "fr",
+      "current": "minecraft",
+      "question": "Comment trouver des diamants ?",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Diamond", "minecraft:wiki:Diamond Ore"]
+    },
+    {
+      "id": "val-fr-1",
+      "lang": "fr",
+      "current": "minecraft",
+      "question": "Quelles sont les notes de patch de Valorant ?",
+      "intent": "patch_notes",
+      "game": "valorant",
+      "sources": ["valorant:official:11.10"]
+    },
+    {
+      "id": "ow-es-1",
+      "lang": "es",
+      "current": "overwatch",
+      "question": "¿Cuál es la historia de Tracer?",
+      "intent": "lore",
+      "game": "overwatch",
+      "sources": ["overwatch:wiki:Tracer"]
+    },
+    {
+      "id": "apex-es-1",
+      "lang": "es",
+      "current": "apex",
+      "question": "mejores armas apex temporada 27",
+      "intent": "build_meta",
+      "game": "apex",
+      "sources": ["apex:official:season-27", "apex:official:mid-season"]
+    },
+    {
+      "id": "ter-pt-1",
+      "lang": "pt",
+      "current": "terraria",
+      "question": "como derrotar o olho de cthulhu",
+      "intent": "how_to",
+      "game": "terraria",
+      "sources": ["terraria:wiki:Eye of Cthulhu"]
+    },
+    {
+      "id": "ss-it-1",
+      "lang": "it",
+      "current": "silksong",
+      "question": "quali sono le novità dell'ultima patch di silksong?",
+      "intent": "patch_notes",
+      "game": "silksong",
+      "sources": ["silksong:official:patch-1.0.31502"]
+    },
+    {
+      "id": "mc-hi-1",
+      "lang": "hi",
+      "current": "minecraft",
+      "question": "माइनक्राफ्ट में हीरे कैसे ढूंढें?",
+      "intent": "how_to",
+      "game": "minecraft",
+      "sources": ["minecraft:wiki:Diamond", "minecraft:wiki:Diamond Ore"]
+    },
+    {
+      "id": "val-hi-1",
+      "lang": "hi",
+      "current": "minecraft",
+      "question": "वैलोरेंट का नया पैच क्या है?",
+      "intent": "patch_notes",
+      "game": "valorant",
+      "sources": ["valorant:official:11.10"]
+    }
+  ]
+}

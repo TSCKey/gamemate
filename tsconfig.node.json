@@ -6,7 +6,8 @@
     "src/preload/**/*",
     "src/shared/**/*",
     "src/types/*.d.ts",
-    "tests/**/*"
+    "tests/**/*",
+    "scripts/search-bench/**/*"
   ],
   "compilerOptions": {
     "composite": true,

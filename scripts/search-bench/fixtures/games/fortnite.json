@@ -1,0 +1,36 @@
+{
+  "key": "fortnite",
+  "name": "Fortnite",
+  "origin": "synthetic",
+  "saved": null,
+  "wiki": {
+    "site": {
+      "name": "Fortnite Wiki",
+      "api": "https://fortnite.fandom.com/api.php",
+      "articlePath": "https://fortnite.fandom.com/wiki/$1",
+      "license": "CC BY-SA 3.0"
+    },
+    "discoverable": true,
+    "pages": [
+      {
+        "title": "Battle Pass",
+        "text": [
+          "The Battle Pass is Fortnite's reward track for each season.",
+          "== Rewards ==",
+          "Outfits, emotes and V-Bucks unlock as you level up during the season.",
+          "== Price ==",
+          "It costs 950 V-Bucks."
+        ]
+      },
+      {
+        "title": "Storm",
+        "text": [
+          "The Storm closes in on the island during every match.",
+          "== Phases ==",
+          "Each phase shrinks the safe zone and makes the storm deal more damage."
+        ]
+      }
+    ]
+  },
+  "feeds": []
+}

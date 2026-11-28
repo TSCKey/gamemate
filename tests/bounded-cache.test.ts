@@ -28,6 +28,32 @@ describe('what GameMate remembers from the web', () => {
     expect(cache.size).toBe(2)
   })
 
+  it('gives each entry its own lifetime when asked to', () => {
+    const cache = new BoundedCache<string>(10, 60_000)
+    cache.set('news', 'feed', 1000)
+    cache.set('page', 'wiki text')
+    vi.advanceTimersByTime(1001)
+    expect(cache.has('news')).toBe(false)
+    expect(cache.get('page')).toBe('wiki text')
+  })
+
+  it('keeps the total size within its limit, dropping the one unused the longest', () => {
+    const cache = new BoundedCache<string>(10, Infinity, { maxSize: 10, sizeOf: (v) => v.length })
+    cache.set('a', 'xxxx')
+    cache.set('b', 'yyyy')
+    cache.get('a')
+    cache.set('c', 'zzzz')
+    expect(cache.has('b')).toBe(false)
+    expect(cache.has('a')).toBe(true)
+    expect(cache.totalSize).toBe(8)
+    // Too big to keep at all.
+    cache.set('huge', 'x'.repeat(11))
+    expect(cache.has('huge')).toBe(false)
+    cache.delete('a')
+    cache.clear()
+    expect(cache.totalSize).toBe(0)
+  })
+
   it('remembers that something was not found', () => {
     const cache = new BoundedCache<string | null>(2)
     cache.set('a', null)

@@ -1,0 +1,39 @@
+{
+  "key": "cs2",
+  "name": "Counter-Strike 2",
+  "origin": "synthetic",
+  "saved": null,
+  "wiki": null,
+  "feeds": [
+    {
+      "type": "steam",
+      "appId": 730,
+      "posts": [
+        {
+          "id": "2026-11-21",
+          "title": "Counter-Strike 2 Update",
+          "published": "2026-11-21T00:30:00Z",
+          "text": [
+            "== Gameplay ==",
+            "Smoke grenades now clear a little faster after an HE grenade.",
+            "== Maps ==",
+            "Mirage: widened the window in mid and fixed a pixel boost on A site.",
+            "== Misc ==",
+            "Fixed a crash when leaving a match during a vote."
+          ]
+        },
+        {
+          "id": "2026-11-07",
+          "title": "Counter-Strike 2 Update",
+          "published": "2026-11-07T00:30:00Z",
+          "text": [
+            "== Maps ==",
+            "Overpass is back in the Premier map pool.",
+            "== Misc ==",
+            "Improved the in-game demo viewer."
+          ]
+        }
+      ]
+    }
+  ]
+}

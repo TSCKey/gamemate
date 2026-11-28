@@ -10,6 +10,7 @@ import { listVersions } from './minecraft'
 import { gameDirOfProcess, readModpack, type Modpack } from './modpacks'
 import { BoundedCache } from '../../shared/boundedCache'
 import { officialSourcesFor, type OfficialGame } from './officialSources'
+import { knownGames, resolveGame } from '../search/games'
 
 const MODPACK_CACHE_MS = 60_000
 
@@ -124,22 +125,15 @@ export interface GameContext {
   }
 }
 
-const phrase = (text: string): string =>
-  ` ${text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()} `
-
-// A known game (other than the current one) that the question names, e.g. "valorant".
+// One of the player's games (other than the current one) that the question names: by name, a
+// short form ("cs2"), in another script, or with a typo (search/games.ts).
 export function mentionedGame(question: string): GameProfile | null {
-  const asked = phrase(question)
+  const games = allGames()
+  const known = knownGames(games.map((g) => ({ id: g.id, name: g.name })))
   const current = getSettings().currentGame
-  return (
-    allGames().find((g) => {
-      const name = phrase(g.name)
-      return g.id !== current && name.trim().length >= 4 && asked.includes(name)
-    }) ?? null
-  )
+  const found = resolveGame(question, known.find((g) => g.id === current) ?? null, known)
+  if (!found.other || !found.game?.id) return null
+  return games.find((g) => g.id === found.game!.id) ?? null
 }
 
 // What the assistant needs to know about the game a question is about: the one the question

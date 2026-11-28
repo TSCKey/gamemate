@@ -1,0 +1,114 @@
+{
+  "key": "terraria",
+  "name": "Terraria",
+  "origin": "synthetic",
+  "saved": { "id": "steam-105600", "launcher": "steam" },
+  "wiki": {
+    "site": {
+      "name": "Terraria Wiki",
+      "api": "https://terraria.wiki.gg/api.php",
+      "articlePath": "https://terraria.wiki.gg/wiki/$1",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    "pages": [
+      {
+        "title": "Moon Lord",
+        "redirects": ["The Moon Lord"],
+        "text": [
+          "The Moon Lord is the final boss of Terraria.",
+          "== Summoning ==",
+          "The Moon Lord appears one minute after the four Celestial Pillars are destroyed, which follow the defeat of the Lunatic Cultist. A Celestial Sigil summons it again later.",
+          "== Strategy ==",
+          "Build a long arena of platforms with campfires and heart lanterns. Keep moving, and destroy its hands before the head and core.",
+          "== Drops ==",
+          "Luminite, the Portal Gun and one of its weapons, such as the Meowmere."
+        ]
+      },
+      {
+        "title": "Eye of Cthulhu",
+        "redirects": ["Eye Of Cthulhu", "EoC"],
+        "text": [
+          "The Eye of Cthulhu is an early boss fought before Hardmode.",
+          "== Summoning ==",
+          "Use a Suspicious Looking Eye at night. It may also appear on its own at night once the player has 200 health and some defense.",
+          "== Strategy ==",
+          "Build a row of wooden platforms and fight it with a bow and many arrows. In its second phase it charges faster: keep running.",
+          "== Drops ==",
+          "Demonite or Crimtane ore, and Corrupt or Crimson seeds."
+        ]
+      },
+      {
+        "title": "Wall of Flesh",
+        "redirects": ["WoF"],
+        "text": [
+          "The Wall of Flesh guards the Underworld. Defeating it starts Hardmode.",
+          "== Summoning ==",
+          "Throw a Guide Voodoo Doll into the lava of the Underworld.",
+          "== Recommended gear ==",
+          "Molten armor with a strong bow such as the Molten Fury. For a mage, Meteor armor with the Water Bolt or the Demon Scythe works well.",
+          "== Strategy ==",
+          "Build a long bridge across the Underworld before the fight and keep retreating while you shoot."
+        ]
+      },
+      {
+        "title": "Zenith",
+        "text": [
+          "The Zenith is the strongest melee weapon in Terraria.",
+          "== Crafting ==",
+          "It is crafted at a Mythril or Orichalcum Anvil from the Terra Blade, Meowmere, Star Wrath, Influx Waver, The Horseman's Blade, Seedler, Starfury, Bee Keeper, Enchanted Sword and Copper Shortsword.",
+          "== Usage ==",
+          "Swinging it sends copies of every sword in its recipe flying at enemies."
+        ]
+      },
+      {
+        "title": "Hardmode",
+        "redirects": ["Hard mode"],
+        "text": [
+          "Hardmode is the second half of a Terraria world, started by defeating the Wall of Flesh.",
+          "== Changes ==",
+          "New ores generate when altars are smashed, the Hallow spreads, and stronger enemies appear.",
+          "== Progression ==",
+          "The mechanical bosses come next, then Plantera, Golem and the Moon Lord."
+        ]
+      }
+    ]
+  },
+  "feeds": [
+    {
+      "type": "steam",
+      "appId": 105600,
+      "posts": [
+        {
+          "id": "1.4.5.2",
+          "title": "Terraria 1.4.5.2 Hotfix",
+          "published": "2026-11-10T20:00:00Z",
+          "text": [
+            "== Fixes ==",
+            "Fixed the Zenith not hitting some flying enemies.",
+            "Fixed boulder traps triggering through walls."
+          ]
+        },
+        {
+          "id": "1.4.5",
+          "title": "Terraria 1.4.5: Bigger and Boulder is out now!",
+          "published": "2026-10-15T20:00:00Z",
+          "text": [
+            "Terraria 1.4.5, Bigger and Boulder, is here!",
+            "== New content ==",
+            "Over 300 new items, new kinds of boulders and a new underground biome.",
+            "== Balance ==",
+            "The Moon Lord has more health in Master Mode.",
+            "== Fixes ==",
+            "Hundreds of bugs fixed."
+          ]
+        },
+        {
+          "id": "merch",
+          "title": "The official Terraria merch store is open",
+          "published": "2026-08-20T20:00:00Z",
+          "text": ["Plushies, shirts and posters are now in the official store."]
+        }
+      ]
+    }
+  ]
+}

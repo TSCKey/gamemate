@@ -6,14 +6,15 @@ import { findMentionedItems, lookupRecipe, searchItems, type RecipeView } from '
 import type { GameContext } from '../games/current'
 import { modInfo, searchMods } from '../games/modpacks'
 import {
+  findPages,
   findWikiForGame,
   lookupWiki,
-  prefetchWiki,
   searchTerms,
-  type WikiLookup,
   type WikiSite,
   type WikiSource
 } from '../games/wiki'
+import { search, type SearchResult, type SearchSources } from '../search/pipeline'
+import { knownGames, type KnownGame } from '../search/games'
 import { minecraftIcons, pagePicture } from '../games/pictures'
 import { searchWeb, webSearchPaused, type WebSearchResult } from './gemini'
 import { allowWiki } from '../system/links'
@@ -28,7 +29,6 @@ import { officialGameNamed, officialSourcesFor, type OfficialGame } from '../gam
 import {
   briefing,
   detectIntent,
-  fitsQuestion,
   focusTerms,
   longDate,
   officialPassage,
@@ -44,16 +44,12 @@ export type { AnsweredBy }
 const MAX_TOOL_ROUNDS = 4
 // Recent messages sent along with a question: older ones only slow every answer down.
 const MAX_HISTORY = 12
-// How long a wiki page found up-front may hold up the answer; past that the AI looks it up.
-const PREFETCH_WIKI_MS = 2500
 // Questions about what's current or what players think, which wikis rarely keep up with: with
 // web search on, GameMate searches before asking the AI (small models often don't call the tool).
 const WEB_INTENT =
   /\b(meta|tier ?lists?|current(ly)?|right now|nowadays|latest|newest|recent(ly)?|this (season|patch|update)|seasons? \d+|patch(es)?|updates?|nerf(s|ed)?|buff(s|ed)?|reddit|community|trending|popular|pros?|news|release date|best (builds?|loadouts?|teams?|comps?|heroes|hero|characters?|weapons?|decks?|class(es)?|agents?|legends?|picks?))\b/i
 // How long that search may hold up the answer.
 const PREFETCH_SEARCH_MS = 15_000
-// How long reading the game's official news and patch notes may hold up the answer.
-const PREFETCH_OFFICIAL_MS = 6_000
 const CRAFTING_INTENT = /\b(craft\w*|recipes?|make|made|build|create|need for)\b/i
 // Questions that want a map rather than a picture of the place.
 const MAP_INTENT = /\b(maps?|where (?:is|are)|location of|how (?:do i|to) get to)\b/i
@@ -94,6 +90,8 @@ export interface AssistantContext {
   language?: LanguageCode
   // Aborted when the player stops the answer (■).
   signal?: AbortSignal
+  // The player's games, with their wikis, for questions that name one of them.
+  library?: { id: string; name: string; wiki?: WikiSite }[]
 }
 
 let asking = 0
@@ -424,15 +422,6 @@ function prefetchRecipes(ctx: AssistantContext, question: string, out: Collected
   return texts.length ? `Recipe data for this question:\n\n${texts.join('\n\n')}` : null
 }
 
-// Reads the wiki page the question is clearly about before asking the AI, saving it a whole
-// lookup round. Slow wikis are skipped; the AI can still call wiki_lookup itself.
-async function prefetchPages(ctx: AssistantContext, question: string): Promise<WikiLookup[]> {
-  const site = ctx.game.wiki
-  if (!ctx.webLookup || !site || !question.trim()) return []
-  const timeout = new Promise<[]>((resolve) => setTimeout(() => resolve([]), PREFETCH_WIKI_MS))
-  return Promise.race([prefetchWiki(site, question, ctx.game.name).catch(() => []), timeout])
-}
-
 interface OfficialTarget {
   game: OfficialGame
   name: string
@@ -476,42 +465,72 @@ async function readOfficialFor(
   }
 }
 
-interface OfficialPrefetch {
-  target: OfficialTarget | null
-  result: OfficialResult | null
+// Stands for the current game when GameContext has no id (tests, or a game picked by name).
+const CURRENT = 'current'
+
+// The games a question can be about: the player's (with the current one) and well-known ones.
+function gamesFor(ctx: AssistantContext): { current: KnownGame; games: KnownGame[] } {
+  const id = ctx.game.id ?? CURRENT
+  const own = (ctx.library ?? []).map((g) => ({ id: g.id, name: g.name }))
+  if (!own.some((g) => g.id === id)) own.unshift({ id, name: ctx.game.name })
+  const games = knownGames(own)
+  return { current: games.find((g) => g.id === id)!, games }
 }
 
-// Reads the game's official posts before asking the AI, for every question, like its wiki page:
-// one more source next to the wiki and the web search, never instead of them. A slow site is
-// skipped (for questions that aren't about what's current, as soon as a slow wiki would be); the
-// AI can still call official_news.
-async function prefetchOfficial(
-  ctx: AssistantContext,
-  question: string,
-  intent: SearchIntent
-): Promise<OfficialPrefetch> {
-  const target = officialTarget(ctx, question)
-  // A game without official sources (named in the question) has nothing to read.
-  if (!target?.game.sources.length || !question.trim()) return { target, result: null }
-  const wait = TIME_SENSITIVE.has(intent) ? PREFETCH_OFFICIAL_MS : PREFETCH_WIKI_MS
-  const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), wait))
-  return { target, result: await Promise.race([readOfficialFor(ctx, target.game), timeout]) }
+interface Found {
+  result: SearchResult
+  // The wiki read for each game, by name (for pictures of the pages used).
+  sites: Map<string, WikiSite>
 }
 
-function wikiPassage(page: WikiLookup): Passage | null {
-  if (!page.source) return null
-  return {
-    origin: 'wiki',
-    title: page.source.title,
-    url: page.source.url,
-    site: page.source.wiki,
-    published: null,
-    version: null,
-    patchNotes: false,
-    priority: 3,
-    // Without the "From the … page" line: the source is named separately.
-    text: page.text.replace(/^From the .*? page ".*?":\n\n/, '')
+// Searches before asking the AI (search/pipeline.ts): which game, what kind of question, the
+// game's official posts and wiki pages read at the same time within time limits, ranked. The AI
+// can still look up more itself. Logs what was found, never the question.
+async function searchFor(ctx: AssistantContext, question: string): Promise<Found | null> {
+  if (!ctx.webLookup || !question.trim()) return null
+  const { current, games } = gamesFor(ctx)
+  const sites = new Map<string, WikiSite>()
+  const sources: SearchSources = {
+    wikiOf: (game) => {
+      const site =
+        game.id === current.id
+          ? ctx.game.wiki
+          : // Another of the player's games has its wiki in their list. For a game they don't
+            // have, only the official posts are read up front; its wiki is left to the AI
+            // (game_wiki), as before.
+            ctx.library?.find((g) => g.id === game.id)?.wiki
+      if (site) sites.set(game.name, site)
+      return site ?? null
+    },
+    pages: (site, query, name, signal) => findPages(site, query, name, signal),
+    officialOf: (game) =>
+      game.id === current.id && ctx.game.official !== undefined
+        ? ctx.game.official
+        : officialSourcesFor({ id: game.id ?? undefined, name: game.name }),
+    readOfficial: async (game, signal) => {
+      const result = await readOfficial(game, { signal, store: officialStore })
+      const failed = result.failed.length ? `; failed: ${result.failed.join('; ')}` : ''
+      console.info(
+        `Official sources read (${result.posts.length} posts${result.stale ? ', saved copies' : ''}${failed})`
+      )
+      return result
+    }
   }
+  const result = await search(
+    {
+      question,
+      current,
+      games,
+      wikiLookups: true,
+      officialLookups: officialAllowed(ctx),
+      signal: ctx.signal
+    },
+    sources
+  )
+  console.info(
+    `Search: ${result.intent.intent}, ${result.status}, ${result.ranked.length} results in ${result.ms} ms${result.failed.length ? ` (${result.failed.join('; ')})` : ''}`
+  )
+  return { result, sites }
 }
 
 // Records an official post the answer used, with its date and version for the player.
@@ -527,43 +546,37 @@ function addOfficialSource(out: Collected, passage: Passage): void {
   })
 }
 
-// Ranks what was read for the question (official posts and wiki pages), keeps the best few
-// passages, and writes them up for the AI with their dates.
-function sourceMaterial(
-  ctx: AssistantContext,
-  question: string,
-  intent: SearchIntent,
-  pages: WikiLookup[],
-  official: OfficialPrefetch,
-  out: Collected
-): string | null {
-  const focus = focusTerms(question, official.target?.name ?? ctx.game.name)
-  // A question about another game doesn't need the current game's wiki.
-  const wikiPages = official.target?.other ? [] : pages
-  const passages = [
-    ...(official.result?.posts ?? []).map(officialPassage),
-    ...wikiPages.map(wikiPassage).filter((p): p is Passage => p !== null)
-  ].filter((p) => fitsQuestion(p, intent, focus))
-  const selection = selectPassages(rankPassages(passages, intent, focus), focus)
-  const site = ctx.game.wiki
+// The best few passages search found, written up for the AI with their dates, and recorded as
+// the answer's sources.
+function sourceMaterial(ctx: AssistantContext, found: Found, out: Collected): string | null {
+  const { result, sites } = found
+  const name = result.game.game?.name ?? ctx.game.name
+  const selection = selectPassages(
+    result.ranked.map((r) => r.passage),
+    result.query.focus
+  )
+  // An answer about another game doesn't need the current game's sources and pictures.
+  if (result.game.other) out.otherGame = true
   for (const passage of selection.passages) {
     if (passage.origin === 'official') {
       addOfficialSource(out, passage)
     } else {
-      addSource(out, pages.find((p) => p.source?.url === passage.url)?.source ?? null)
+      addSource(out, result.pages.find((p) => p.source?.url === passage.url)?.source ?? null)
+      const site = sites.get(name)
       if (site) addPagePicture(ctx, out, site, passage.title)
     }
   }
   const text = briefing({
-    gameName: official.target?.name ?? ctx.game.name,
-    intent,
+    gameName: name,
+    intent: result.intent.intent,
     selection,
     official:
-      official.target && official.result
-        ? { game: official.target.game, result: official.result }
+      result.officialGame && result.official
+        ? { game: result.officialGame, result: result.official }
         : null,
     // Only said when official lookups could have run.
-    noOfficialSources: officialAllowed(ctx) && !official.target?.game.sources.length
+    noOfficialSources: officialAllowed(ctx) && !result.officialGame?.sources.length,
+    offline: result.status === 'offline'
   })
   if (!text) return null
   const more = [
@@ -571,7 +584,11 @@ function sourceMaterial(
     officialAllowed(ctx) ? 'official_news for other official posts' : '',
     ctx.search ? 'web_search for current or community information' : ''
   ].filter(Boolean)
-  return more.length ? `${text}\n\nIf these don't answer it, call ${more.join(', or ')}.` : text
+  return more.length
+    ? `${text}
+
+If these don't answer it, call ${more.join(', or ')}.`
+    : text
 }
 
 // The official_news tool: the newest official posts for the game, or the one named.
@@ -806,17 +823,13 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
   }
   // Recipes, or the wiki page the question is about, plus the game's official posts; and a web
   // search for what's current. Official posts are one more source, never instead of the others.
-  const intent = detectIntent(question)
   const recipes = prefetchRecipes(ctx, question, out)
-  const [pages, official, web] = await Promise.all([
-    recipes ? Promise.resolve([]) : prefetchPages(ctx, question),
-    recipes
-      ? Promise.resolve<OfficialPrefetch>({ target: null, result: null })
-      : prefetchOfficial(ctx, question, intent),
+  const [found, web] = await Promise.all([
+    recipes ? Promise.resolve(null) : searchFor(ctx, question),
     prefetchSearch(ctx, question, out)
   ])
   throwIfStopped(ctx.signal)
-  const material = recipes ? null : sourceMaterial(ctx, question, intent, pages, official, out)
+  const material = recipes || !found ? null : sourceMaterial(ctx, found, out)
   for (const known of [recipes ?? material, web]) {
     if (known) messages.splice(messages.length - 1, 0, { role: 'system', content: known })
   }

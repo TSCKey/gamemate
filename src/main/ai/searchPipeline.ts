@@ -7,196 +7,16 @@ import { parsePatchNotes, type OfficialPost, type OfficialResult } from '../game
 import type { OfficialGame } from '../games/officialSources'
 import { searchTerms } from '../games/wiki'
 import { quoteSources, type QuotedSource } from './untrusted'
+import { classifyIntent, TIME_SENSITIVE, type SearchIntent } from '../search/intent'
+import { ageInDays, rank, scorePassages, type Passage } from '../search/rank'
 
-export type SearchIntent = 'patch_notes' | 'latest_update' | 'meta' | 'how_to' | 'lore' | 'general'
+export { TIME_SENSITIVE, type SearchIntent } from '../search/intent'
+export type { Passage } from '../search/rank'
+export { ageInDays } from '../search/rank'
 
-// Questions about what's current: official posts first, and their dates matter.
-export const TIME_SENSITIVE: ReadonlySet<SearchIntent> = new Set([
-  'patch_notes',
-  'latest_update',
-  'meta'
-])
-
-// Whole words or phrases, in any script (JavaScript's \b only knows Latin letters).
-const phrases = (list: string): RegExp =>
-  new RegExp(`(?<![\\p{L}\\p{N}])(${list})(?![\\p{L}\\p{N}])`, 'iu')
-
-// In each of GameMate's languages: English, German, French, Spanish, Portuguese, Italian,
-// Arabic and Hindi. Official notes are mostly English, but the question can be in any of them.
-const INTENTS: [SearchIntent, RegExp][] = [
-  [
-    'patch_notes',
-    phrases(
-      [
-        'patch(es)?',
-        'patch ?notes?',
-        'hot ?fix(es)?',
-        'changelogs?',
-        'release notes',
-        'nerf(s|ed)?',
-        'buff(s|ed)?',
-        'balance changes?',
-        'what (has )?changed',
-        'changes (to|for)',
-        'patchnotes',
-        'änderungen',
-        'generft',
-        'gebufft',
-        'was hat sich geändert',
-        'notes de (mise à jour|patch)',
-        'correctifs?',
-        'changements?',
-        "qu'est-ce qui a changé",
-        'notas del parche',
-        'parches?',
-        'cambios',
-        'notas (de atualização|do patch)',
-        'mudanças',
-        'note della patch',
-        'modifiche',
-        'cambiamenti',
-        'باتش',
-        'ملاحظات التحديث',
-        'تغييرات',
-        'تعديلات',
-        'نيرف',
-        'पैच',
-        'बदलाव'
-      ].join('|')
-    )
-  ],
-  [
-    'latest_update',
-    phrases(
-      [
-        'updates?',
-        'latest',
-        'newest',
-        'recent(ly)?',
-        "what'?s new",
-        'new (season|version|content)',
-        'this (season|update|week)',
-        'current (version|season)',
-        'news',
-        'release date',
-        'come out',
-        'neueste[ns]?',
-        'aktuelle[ns]?',
-        'neuigkeiten',
-        'saison',
-        'mises? à jour',
-        'dernières?',
-        'nouveautés?',
-        'actualizaci(ón|ones)',
-        'últim[oa]s?',
-        'novedades',
-        'temporada',
-        'atualizaç(ão|ões)',
-        'novidades',
-        'aggiornament[oi]',
-        'ultim[oa]',
-        'novità',
-        'stagione',
-        'تحديث(ات)?',
-        'آخر',
-        'الجديد',
-        'الموسم',
-        'अपडेट',
-        'नवीनतम',
-        'नया',
-        'सीज़न'
-      ].join('|')
-    )
-  ],
-  [
-    'meta',
-    phrases(
-      [
-        'meta',
-        'tier ?lists?',
-        'best (builds?|loadouts?|teams?|comps?|heroes|hero|characters?|weapons?|decks?|class(es)?|agents?|legends?|picks?|champions?)',
-        'strongest',
-        'overpowered',
-        'op right now',
-        'stärkste[nr]?',
-        'beste[nr]?',
-        'meilleur(e)?s?',
-        'plus forts?',
-        'mejor(es)?',
-        'más fuertes?',
-        'melhor(es)?',
-        'mais fortes?',
-        'miglior[ei]?',
-        'più forti?',
-        'ميتا',
-        'أفضل',
-        'الأقوى',
-        'मेटा',
-        'सबसे अच्छा'
-      ].join('|')
-    )
-  ],
-  [
-    'lore',
-    phrases(
-      [
-        'lore',
-        'story',
-        'backstory',
-        'who (is|was|are)',
-        'ending',
-        'history of',
-        'geschichte',
-        'hintergrund',
-        'wer ist',
-        'histoire',
-        'qui est',
-        'historia',
-        'quién es',
-        'história',
-        'quem é',
-        'storia',
-        'chi è',
-        'قصة',
-        'من هو',
-        'من هي',
-        'कहानी',
-        'कौन है'
-      ].join('|')
-    )
-  ],
-  [
-    'how_to',
-    phrases(
-      [
-        'how (do|to|can|does)',
-        'where (is|are|do|can|to)',
-        'craft\\w*',
-        'beat',
-        'defeat',
-        'unlock',
-        'find',
-        'wie',
-        'wo',
-        'comment',
-        'où',
-        'cómo',
-        'dónde',
-        'como',
-        'onde',
-        'come',
-        'dove',
-        'كيف',
-        'أين',
-        'कैसे',
-        'कहाँ'
-      ].join('|')
-    )
-  ]
-]
-
+// The kind of question, from the rules-first classifier (search/intent.ts): 'general' when unsure.
 export function detectIntent(question: string): SearchIntent {
-  return INTENTS.find(([, pattern]) => pattern.test(question))?.[0] ?? 'general'
+  return classifyIntent(question).intent
 }
 
 // Words that only say what kind of question it is, not what it's about.
@@ -233,25 +53,6 @@ export function focusTerms(question: string, gameName: string): string[] {
 
 // ── Passages ─────────────────────────────────────────────────────────────────────────────────
 
-export interface Passage {
-  origin: 'official' | 'wiki'
-  title: string
-  url: string
-  // e.g. "VALORANT patch notes" or "Minecraft Wiki"
-  site: string
-  published: string | null
-  version: string | null
-  // Official posts: whether it is patch notes, news or a dev blog.
-  patchNotes: boolean
-  // 1 = the studio's own patch notes.
-  priority: number
-  text: string
-}
-
-// A test version most players don't have: a snapshot, pre-release, beta or test server.
-const PREVIEW =
-  /\b(snapshot|pre-?release|release candidate|beta|ptr|public test|experimental|test server)\b/i
-
 export function officialPassage(post: OfficialPost): Passage {
   return {
     origin: 'official',
@@ -266,49 +67,20 @@ export function officialPassage(post: OfficialPost): Passage {
   }
 }
 
-const DAY_MS = 24 * 60 * 60_000
-
-export function ageInDays(iso: string | null, now: number): number | null {
-  if (!iso) return null
-  const at = Date.parse(iso)
-  return Number.isNaN(at) ? null : Math.max(0, Math.floor((now - at) / DAY_MS))
-}
-
 // How many of the focus words a text has, as whole words ("jett", not "that" for "hat").
 const mentions = (text: string, focus: string[]): number => {
   const words = new Set(text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
   return focus.filter((f) => words.has(f) || words.has(`${f}s`) || words.has(`${f}'s`)).length
 }
 
-// How well a passage fits the question. For what's current, official and recent beats old and
-// third-party; for how things work and lore, the wiki stays first.
+// How well a passage fits the question (search/rank.ts), scored on its own.
 export function scorePassage(
   passage: Passage,
   intent: SearchIntent,
   focus: string[],
   now: number
 ): number {
-  const timely = TIME_SENSITIVE.has(intent)
-  const age = ageInDays(passage.published, now)
-  let score: number
-  if (passage.origin === 'official') {
-    score = timely ? 6 : intent === 'general' ? 2 : 0.5
-    score += (3 - passage.priority) * 0.5
-    if (timely) {
-      // Recent posts first: a month-old post loses one point, a year-old one all three.
-      score += age === null ? 0 : Math.max(0, 3 - Math.min(3, age / 30))
-      if (intent === 'patch_notes' && passage.patchNotes) score += 2
-      if (intent !== 'patch_notes' && !passage.patchNotes) score += 0.5
-      // The release players have beats a newer test version.
-      if (PREVIEW.test(passage.title)) score -= 3
-    }
-  } else {
-    score = timely ? 2 : 5
-  }
-  // A passage about the thing asked about ("Jett") beats one that only matches the kind.
-  const hits = mentions(`${passage.title}\n${passage.text}`, focus)
-  if (focus.length) score += hits ? 2 + Math.min(2, hits - 1) : -1
-  return score
+  return scorePassages([passage], { intent, focus, now })[0].score
 }
 
 // Whether a passage belongs with the question at all. Official posts are read for every question,
@@ -319,39 +91,15 @@ export function fitsQuestion(passage: Passage, intent: SearchIntent, focus: stri
   return focus.length > 0 && mentions(`${passage.title}\n${passage.text}`, focus) > 0
 }
 
-const normalTitle = (title: string): string =>
-  title
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}.]+/gu, ' ')
-    .trim()
-
-// Ranks passages for a question and drops duplicates: the same page, the same title, or the same
-// patch from two official sources (a studio's site and its Steam post), keeping the better one.
+// Ranks passages for a question and drops duplicates: the same page, the same title on the
+// same day, or the same patch from two official sources, keeping the better one.
 export function rankPassages(
   passages: Passage[],
   intent: SearchIntent,
   focus: string[],
   now = Date.now()
 ): Passage[] {
-  const scored = passages
-    .map((p) => ({ p, score: scorePassage(p, intent, focus, now) }))
-    .sort((a, b) => b.score - a.score || (b.p.published ?? '').localeCompare(a.p.published ?? ''))
-  const kept: Passage[] = []
-  for (const { p } of scored) {
-    const duplicate = kept.some(
-      (k) =>
-        k.url === p.url ||
-        normalTitle(k.title) === normalTitle(p.title) ||
-        (k.origin === 'official' &&
-          p.origin === 'official' &&
-          k.version !== null &&
-          k.version === p.version &&
-          k.patchNotes &&
-          p.patchNotes)
-    )
-    if (!duplicate) kept.push(p)
-  }
-  return kept
+  return rank(passages, { intent, focus, now }).map((r) => r.passage)
 }
 
 // The part of a passage worth sending: for patch notes about something specific, the lines
@@ -455,6 +203,8 @@ export interface SourceBriefing {
   official?: { game: OfficialGame; result: OfficialResult } | null
   // The game has no official sources (only its wiki was read).
   noOfficialSources?: boolean
+  // No source could be reached just now, and nothing was saved from before.
+  offline?: boolean
   now?: number
 }
 
@@ -469,6 +219,11 @@ export function freshnessNotes(briefing: SourceBriefing): string[] {
   const notes: string[] = []
   const timely = TIME_SENSITIVE.has(briefing.intent)
   const { official } = briefing
+  if (briefing.offline) {
+    notes.push(
+      `GameMate couldn't reach ${briefing.gameName}'s wiki or official sites just now (the PC may be offline). If the answer depends on them, say so, and only give what you know, saying it may be out of date.`
+    )
+  }
   if (timely && briefing.noOfficialSources) {
     notes.push(
       `GameMate has no official news source for ${briefing.gameName}. Say that you couldn't check the official patch notes, and only give what the sources below or your knowledge support, saying it may be out of date.`

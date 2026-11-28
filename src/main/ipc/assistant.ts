@@ -1,7 +1,7 @@
 // Questions to GameMate's AI.
 import { ask, type AssistantReply } from '../ai/assistant'
 import { isUnreachable, routeQuestion } from '../ai/engines'
-import { gameContext } from '../games/current'
+import { allGames, gameContext } from '../games/current'
 import type { LlmEngine } from '../ai/llm'
 import { listModels, type ChatMessage } from '../ai/ollamaClient'
 import { recentObservations } from '../companion/observer'
@@ -106,6 +106,7 @@ async function answerQuestion(
         detailed: detailedAnswers,
         search,
         observations: recentObservations(),
+        library: allGames().map((g) => ({ id: g.id, name: g.name, wiki: g.wiki })),
         onText,
         signal
       },

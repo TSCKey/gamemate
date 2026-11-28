@@ -27,6 +27,7 @@ import { checkForUpdates, installUpdate, updateState } from '../system/updater'
 import { removeSpeechModel, speechModelStatuses } from '../voice/voiceModels'
 import { systemLanguage } from '../system/language'
 import { clearOfficialCache } from '../games/officialCache'
+import { clearSearchCache } from '../search/pipeline'
 
 function senderWindow(event: IpcMainInvokeEvent): BrowserWindow {
   const win = BrowserWindow.fromWebContents(event.sender)
@@ -60,6 +61,7 @@ export function registerAppHandlers(
   handle('app:delete-data', async () => {
     deleteLogs()
     clearOfficialCache()
+    clearSearchCache()
     clearGeminiKey()
     clearEvents()
     clearSession()

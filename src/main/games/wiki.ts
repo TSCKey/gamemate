@@ -25,12 +25,17 @@ export interface WikiLookup {
 
 const cache = new BoundedCache<WikiLookup>(100, CACHE_MS)
 
-// Calls a wiki's MediaWiki API (JSON, format version 2).
-export async function queryWiki<T>(apiUrl: string, params: Record<string, string>): Promise<T> {
+// Calls a wiki's MediaWiki API (JSON, format version 2). `signal` is the player's stop.
+export async function queryWiki<T>(
+  apiUrl: string,
+  params: Record<string, string>,
+  signal?: AbortSignal
+): Promise<T> {
   const url = `${apiUrl}?${new URLSearchParams({ format: 'json', formatversion: '2', ...params })}`
+  const timeout = AbortSignal.timeout(TIMEOUT_MS)
   const res = await fetch(url, {
     headers: { 'User-Agent': USER_AGENT },
-    signal: AbortSignal.timeout(TIMEOUT_MS)
+    signal: signal ? AbortSignal.any([timeout, signal]) : timeout
   })
   if (!res.ok) throw new Error(`the wiki returned ${res.status}`)
   return (await res.json()) as T
@@ -436,6 +441,122 @@ export async function prefetchWiki(
   const result = read.filter((page) => page.source)
   prefetched.set(key, result)
   return result
+}
+
+// Waits for a page that may be shared with other questions, but stops waiting (not the
+// download, which others may still use) when the player stops.
+function untilStopped<T>(work: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return work
+  if (signal.aborted) return Promise.reject(signal.reason)
+  return new Promise((resolve, reject) => {
+    const stop = (): void => reject(signal.reason)
+    signal.addEventListener('abort', stop, { once: true })
+    work.then(resolve, reject).finally(() => signal.removeEventListener('abort', stop))
+  })
+}
+
+// What a search for a question asks the wiki for (see search/query.ts).
+export interface PageQuery {
+  // Page titles to try, best first.
+  titles: string[]
+  // What the question is about, for the wiki's own search when no title fits.
+  topic: string
+  // Words and section-name beginnings that pick the parts of a page to keep.
+  focus: string[]
+}
+
+const network = (error: unknown): boolean =>
+  error instanceof TypeError ||
+  (error instanceof Error && /fetch failed|ENOTFOUND|ECONN/i.test(error.message))
+
+// The pages of a game's wiki a question is about, at most two: first the likely titles, all in
+// one request (following redirects, also to a section), else the wiki's own search for the topic.
+// Only the titles and the topic are sent. Throws when the wiki can't be reached (offline); a wiki
+// that answers with an error just has no pages.
+export async function findPages(
+  site: WikiSite,
+  query: PageQuery,
+  gameName: string,
+  signal?: AbortSignal
+): Promise<WikiLookup[]> {
+  const game = new Set(words(gameName))
+  const ask = <T>(params: Record<string, string>): Promise<T | null> =>
+    queryWiki<T>(site.api, params, signal).catch((error: unknown) => {
+      if (signal?.aborted || network(error)) throw error
+      return null
+    })
+  const titles = query.titles.slice(0, 50)
+  const chosen: { title: string; section?: string }[] = []
+  if (titles.length) {
+    const data = await ask<{
+      query?: {
+        normalized?: { from: string; to: string }[]
+        redirects?: { from: string; to: string; tofragment?: string }[]
+        pages?: { title: string; missing?: boolean; invalid?: boolean }[]
+      }
+    }>({ action: 'query', titles: titles.join('|'), redirects: '1' })
+    const q = data?.query
+    const normal = (t: string): string => q?.normalized?.find((n) => n.from === t)?.to ?? t
+    const redirect = (t: string): { to: string; tofragment?: string } | undefined =>
+      q?.redirects?.find((r) => r.from === normal(t))
+    const existing = new Set(
+      (q?.pages ?? []).filter((p) => !p.missing && !p.invalid).map((p) => p.title)
+    )
+    // Longer phrases first; a page named exactly like the phrase beats one reached by a redirect.
+    // Two equally good pages ("creeper" and "damage") are both read.
+    const scored = new Map<string, { score: number; section?: string }>()
+    titles.forEach((tried, i) => {
+      const r = redirect(tried)
+      const page = r?.to ?? normal(tried)
+      if (
+        !existing.has(page) ||
+        page.includes('/') ||
+        /\(disambiguation\)/i.test(page) ||
+        words(page).every((w) => game.has(w))
+      ) {
+        return
+      }
+      const score = words(tried).length * 2 + (r ? 0 : 1) - i * 0.001
+      if (score > (scored.get(page)?.score ?? -1)) {
+        scored.set(page, { score, section: r?.tofragment })
+      }
+    })
+    const top = Math.max(-1, ...[...scored.values()].map((s) => s.score))
+    for (const [title, { score, section }] of [...scored].sort((a, b) => b[1].score - a[1].score)) {
+      if (score >= top - 0.5 && chosen.length < 2) chosen.push({ title, section })
+    }
+  }
+  if (!chosen.length && query.topic.trim()) {
+    const found = await ask<{ query?: { search?: { title: string }[] } }>({
+      action: 'query',
+      list: 'search',
+      srsearch: query.topic.trim().slice(0, 200),
+      srnamespace: '0',
+      srlimit: '3'
+    })
+    const results = (found?.query?.search ?? []).map((r) => r.title)
+    const first = bestTitle(query.topic, results)
+    if (first) chosen.push({ title: first })
+  }
+  const read = await Promise.all(
+    chosen.map(({ title, section }) =>
+      untilStopped(
+        readPage(site, title, section ? [...query.focus, ...focusFor(section)] : query.focus),
+        signal
+      ).catch((error: unknown) => {
+        if (signal?.aborted || network(error)) throw error
+        return null
+      })
+    )
+  )
+  return read.filter((page): page is WikiLookup => page !== null && page.source !== null)
+}
+
+// Forgets every wiki page and lookup read so far (for measurements that start cold).
+export function clearWikiCaches(): void {
+  cache.clear()
+  pages.clear()
+  prefetched.clear()
 }
 
 // A wiki that may cover a game, with how big and lively it is.
