@@ -138,7 +138,13 @@ const keyOf = (name: string | null | undefined): string | null => {
 }
 const idOf = (url: string): string => ids.get(url) ?? url
 
+// Each question gets its own stop, pressed once it is done: lookups that ran out of time stop
+// there, instead of holding a site's turn for the next question.
+let questionStop = new AbortController()
+
 function cold(): void {
+  questionStop.abort(new Error('next question'))
+  questionStop = new AbortController()
   resetFetcher()
   timing.hostGapMs = hostGapMs
   timing.backoffMs = 1
@@ -162,7 +168,8 @@ async function runA(q: Question): Promise<Observed> {
       game,
       webLookup: true,
       officialLookups: true,
-      language: 'en'
+      language: 'en',
+      signal: questionStop.signal
     },
     [{ role: 'user', content: q.question }]
   )
@@ -236,7 +243,8 @@ async function runB(q: Question, refine?: Sources['refine']): Promise<Observed> 
       wikiLookups: true,
       officialLookups: true,
       now: NOW,
-      refineMs: Number(env.BENCH_REFINE_MS ?? 4_000)
+      refineMs: Number(env.BENCH_REFINE_MS ?? 4_000),
+      signal: questionStop.signal
     },
     sources(counted)
   )

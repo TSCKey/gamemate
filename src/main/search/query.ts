@@ -156,6 +156,21 @@ interface Token {
 // A version number ("1.4.5") is one word; so is a hyphenated name ("R-301").
 const TOKEN = /\d+(?:\.\d+)+[a-z]?|[\p{L}\p{N}](?:[\p{L}\p{M}\p{N}]|-(?=[\p{L}\p{N}]))*/gu
 
+// The singular forms an English plural may have, to try as page titles ("wolves" → "wolf",
+// "berries" → "berry", "knives" → "knife").
+function singulars(word: string): string[] {
+  if (!/^[a-z]+s$/.test(word) || word.length < 4) return []
+  return [
+    ...new Set([
+      word.replace(/ies$/, 'y'),
+      word.replace(/ves$/, 'f'),
+      word.replace(/ves$/, 'fe'),
+      word.replace(/(ch|sh|x|ss)es$/, '$1'),
+      word.replace(/(?<=[^s])s$/, '')
+    ])
+  ].filter((w) => w !== word)
+}
+
 const singular = (word: string): string =>
   word
     .replace(/ies$/, 'y')
@@ -356,7 +371,8 @@ function titleCandidates(runs: string[][], language: LanguageCode): string[] {
   }
   for (const phrase of phrases) {
     const lower = phrase.map((w) => (/^[A-Z]{2,}|\d/.test(w) ? w : w.toLowerCase()))
-    for (const words of [lower, [...lower.slice(0, -1), singular(lower[lower.length - 1])]]) {
+    const last = lower[lower.length - 1]
+    for (const words of [lower, ...singulars(last).map((s) => [...lower.slice(0, -1), s])]) {
       add(words.map((w, i) => (i > 0 && ENGLISH_JOINERS.has(w) ? w : capital(w))).join(' '))
       add(capital(words.join(' ')))
     }

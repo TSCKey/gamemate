@@ -90,6 +90,56 @@ describe('prefetchWiki', () => {
   })
 })
 
+describe('findPages', () => {
+  const pages = async (question: string, game = 'Minecraft'): Promise<string[]> => {
+    const { buildQuery } = await import('../src/main/search/query')
+    const { findPages, clearWikiCaches } = await import('../src/main/games/wiki')
+    // Each question starts without the pages read for other tests.
+    clearWikiCaches()
+    const q = buildQuery(question, { intent: 'how_to', gameName: game })
+    const found = await findPages(site, { titles: q.titles, topic: q.topic, focus: q.focus }, game)
+    return found.map((p) => p.source?.title ?? '')
+  }
+
+  it('finds the page a question names, in one request for all the likely titles', async () => {
+    fakeWiki()
+    expect(await pages('How do I beat the ender dragon?')).toEqual(['Ender Dragon'])
+    const calls = (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.length
+    // One request to try the titles, one to read the page.
+    expect(calls).toBe(2)
+  })
+
+  it('prefers the subject over a redirect, and follows a redirect to a section', async () => {
+    fakeWiki()
+    expect(await pages('how do I tame wolves')).toEqual(['Wolf'])
+    expect(await pages('Where is the Mantis Village?')).toEqual(['Fungal Wastes'])
+  })
+
+  it('leaves out disambiguation pages and the page about the game itself', async () => {
+    fakeWiki()
+    expect(await pages('hey')).toEqual([])
+    expect(await pages('is minecraft fun')).toEqual([])
+  })
+
+  it('throws when the wiki cannot be reached, so search can say it is offline', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new TypeError('fetch failed')
+      })
+    )
+    await expect(pages('How do I beat the ender dragon?')).rejects.toThrow('fetch failed')
+  })
+
+  it('has no pages when the wiki answers with an error', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('busy', { status: 503 }))
+    )
+    expect(await pages('How do I beat the ender dragon?')).toEqual([])
+  })
+})
+
 describe('htmlToText', () => {
   it('keeps the readable text of a page', () => {
     const text = htmlToText(
