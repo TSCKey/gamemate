@@ -100,7 +100,9 @@ const mode = modeOf()
 const web = fakeWeb(corpus, { latencyMs })
 seen.count = () => web.requests.length
 vi.stubGlobal('fetch', web.fetch)
-vi.useFakeTimers({ toFake: ['Date'] })
+// The date is fixed (the fixtures' posts are dated around it) but keeps running, so the
+// fetcher's waits between requests to a site pass as they would.
+vi.useFakeTimers({ toFake: ['Date'], shouldAdvanceTime: true })
 vi.setSystemTime(NOW)
 
 // The player's games: the fixture games they have, with their wikis.

@@ -15,6 +15,7 @@ import { createServer, type AddressInfo } from 'net'
 import { basename, dirname, join } from 'path'
 import { promisify } from 'util'
 import { chatCompletion, type EngineServer } from '../../src/main/ai/llamaClient'
+import { chooseDevices } from '../../src/main/ai/llamaEngine'
 import { MIN_CONFIDENCE, SEARCH_INTENTS, type SearchIntent } from '../../src/main/search/intent'
 import type { Draft, Refinement, SearchSources } from '../../src/main/search/pipeline'
 import { percentile } from './metrics'
@@ -107,13 +108,22 @@ interface Server {
   readyMs: number
 }
 
+// The graphics card GameMate would use (the dedicated one, not the integrated chip).
+async function mainDevice(engine: string): Promise<string | null> {
+  const { stdout } = await run(engine, ['--list-devices'], { cwd: dirname(engine) }).catch(() => ({
+    stdout: ''
+  }))
+  return chooseDevices(stdout).main
+}
+
 async function startServer(engine: string, model: string, cpu: boolean): Promise<Server> {
   const port = await freePort()
   const apiKey = randomBytes(16).toString('hex')
+  const device = cpu ? null : await mainDevice(engine)
   const args = [
     ...['-m', model, '--host', '127.0.0.1', '--port', String(port), '--api-key', apiKey],
     ...['-c', '2048', '-np', '1', '--no-webui', '-fa', 'on', '-ctk', 'q8_0', '-ctv', 'q8_0'],
-    ...(cpu ? ['-dev', 'none', '-ngl', '0'] : [])
+    ...(cpu ? ['-dev', 'none', '-ngl', '0'] : device ? ['-dev', device] : [])
   ]
   const started = performance.now()
   const proc = spawn(engine, args, { cwd: dirname(engine), windowsHide: true, stdio: 'ignore' })
