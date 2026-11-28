@@ -139,6 +139,27 @@ and a site with a listing and two articles takes about 3 s. B is no slower than 
   Richter" works because "letzter" and "Richter" are in the word list; a name like "Hornisse" for
   Hornet wouldn't); and words like "add" or "anything" counting as topic words.
 
+### Live check
+
+The real wikis and official sites, GameMate's answer path (`ask()` in the main process) with the
+built-in engine and Qwen3.5 2B, in an isolated profile; 12 questions, 2026-11-28:
+
+- **Wiki pages, first:** Diamond for "how do i find diamonds" and "Wo finde ich Diamanten?", Nether
+  Portal for "كيف اصنع بوابة النذر؟", Moon Lord, Last Judge.
+- **Official posts:** Minecraft 26.3 (the release, above the newer pre-releases) for the latest
+  update, VALORANT Patch Notes 13.10, Overwatch's newest patch notes for "was widowmaker
+  nerfed", CS2's Steam posts while Minecraft was the current game.
+- **Nothing found, as it should be:** "fortnite patch notes" (with "no official source for
+  Fortnite") and "thanks!".
+- **Fixed after the live check:** for "Welche Waffen sind gerade in Apex am stärksten?" the meta
+  search also gave posts unrelated to weapons (an anti-cheat report). Meta questions that name
+  something now keep only official posts about it, as how-to questions do. The benchmark numbers
+  didn't change.
+- Search took 0.6–1 s, and up to 3.3 s for a cold VALORANT site (a listing and two articles,
+  spaced a second apart). Whole answers took 3–14 s.
+- **Not search:** the 2B's Arabic answer about the portal was poor ("بوابة النهر", river portal),
+  although it was given the right page.
+
 ## Decision
 
 **Ship B, the rules alone.** It finds a right page in the top three for 99% of the main set and

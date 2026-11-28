@@ -320,8 +320,10 @@ export async function search(
   }).filter((r) =>
     r.passage.origin === 'official'
       ? // For how things work, lore or a general question, official posts count only when they
-        // are about the thing asked about.
-        !plan.officialAboutTopic || r.relevance > 0
+        // are about the thing asked about; for the meta too, when it names something ("weapons"
+        // leaves out an anti-cheat report).
+        (!plan.officialAboutTopic && !(intent.intent === 'build_meta' && query.focus.length)) ||
+        r.relevance > 0
       : // For patch notes and news, a wiki page counts only when it is about the thing asked
         // about ("Jett" for "Jett changes"), not for sharing a word ("season").
         !['patch_notes', 'latest_update'].includes(intent.intent) ||
