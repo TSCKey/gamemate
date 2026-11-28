@@ -15,7 +15,11 @@ const MAX_CHARS = 3_000_000
 const KEEP_MS = 60 * 24 * 60 * 60_000
 const SAVE_DELAY_MS = 2_000
 
-const pages = new BoundedCache<StoredPage>(MAX_PAGES, KEEP_MS)
+// In memory too, no more than what is saved.
+const pages = new BoundedCache<StoredPage>(MAX_PAGES, KEEP_MS, {
+  maxSize: MAX_CHARS,
+  sizeOf: (page) => page.text.length
+})
 let loaded = false
 let saveTimer: ReturnType<typeof setTimeout> | null = null
 

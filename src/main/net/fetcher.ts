@@ -67,7 +67,11 @@ export interface Fetched {
   stale: boolean
 }
 
-const memory = new BoundedCache<StoredPage>(200, 7 * 24 * 60 * 60_000)
+// At most 200 pages and about 8 million characters of them: one page can be up to 2 MB.
+const memory = new BoundedCache<StoredPage>(200, 7 * 24 * 60 * 60_000, {
+  maxSize: 8_000_000,
+  sizeOf: (page) => page.text.length
+})
 export const memoryStore: PageStore = {
   get: (url) => memory.get(url),
   set: (url, page) => memory.set(url, page)
@@ -148,8 +152,16 @@ export async function politeFetch(url: string, options: FetchOptions = {}): Prom
   if (stored && options.freshMs && Date.now() - stored.at < options.freshMs) {
     return { url, text: stored.text, fetchedAt: stored.at, fromCache: true, stale: false }
   }
-  if (options.robots !== false && !(await robotsAllow(target, signal))) {
-    throw new FetchError(`robots.txt of ${target.host} doesn't allow this page`)
+  if (options.robots !== false) {
+    const allowed = await robotsAllow(target, signal)
+    // Offline (robots.txt couldn't be read either): an older copy is better than nothing.
+    if (allowed === 'unreachable') {
+      if (stored) {
+        return { url, text: stored.text, fetchedAt: stored.at, fromCache: true, stale: true }
+      }
+      throw new FetchError(`${target.host} couldn't be reached`)
+    }
+    if (!allowed) throw new FetchError(`robots.txt of ${target.host} doesn't allow this page`)
   }
   const headers: Record<string, string> = { 'User-Agent': USER_AGENT }
   if (options.accept) headers.Accept = options.accept
@@ -214,7 +226,9 @@ interface RobotsRule {
   path: string
 }
 
-const robotsCache = new BoundedCache<{ rules: RobotsRule[] | 'all' | 'none'; until: number }>(100)
+// 'unreachable': robots.txt couldn't be read (offline); asked again soon.
+type RobotsEntry = { rules: RobotsRule[] | 'all' | 'none' | 'unreachable'; until: number }
+const robotsCache = new BoundedCache<RobotsEntry>(100)
 
 // The rules in a robots.txt for GameMate: its own group if there is one, else the one for all
 // robots ("*"). Groups can name several robots before their rules.
@@ -264,22 +278,20 @@ export function robotsAllowPath(rules: RobotsRule[], path: string): boolean {
   return best ? best.allow : true
 }
 
-async function robotsAllow(target: URL, signal?: AbortSignal): Promise<boolean> {
+async function robotsAllow(target: URL, signal?: AbortSignal): Promise<boolean | 'unreachable'> {
   const origin = target.origin
   let entry = robotsCache.get(origin)
   if (!entry || entry.until < Date.now()) {
     entry = await readRobots(origin, signal)
     robotsCache.set(origin, entry)
   }
+  if (entry.rules === 'unreachable') return 'unreachable'
   if (entry.rules === 'all') return true
   if (entry.rules === 'none') return false
   return robotsAllowPath(entry.rules, target.pathname + target.search)
 }
 
-async function readRobots(
-  origin: string,
-  signal?: AbortSignal
-): Promise<{ rules: RobotsRule[] | 'all' | 'none'; until: number }> {
+async function readRobots(origin: string, signal?: AbortSignal): Promise<RobotsEntry> {
   try {
     const res = await politeFetch(`${origin}/robots.txt`, {
       signal,
@@ -290,11 +302,15 @@ async function readRobots(
     return { rules: robotsRules(res.text), until: Date.now() + ROBOTS_MS }
   } catch (error) {
     if (stopped(signal)) throw signal?.reason
-    // No robots.txt (4xx): everything is allowed. Unreachable: nothing, for now (RFC 9309).
+    // No robots.txt (4xx): everything is allowed. A server error: nothing, for now (RFC 9309).
+    // Not reachable at all: nothing is fetched, but saved copies may still be used.
     const status = error instanceof FetchError ? error.status : undefined
-    return status && status >= 400 && status < 500
-      ? { rules: 'all', until: Date.now() + ROBOTS_MS }
-      : { rules: 'none', until: Date.now() + ROBOTS_RETRY_MS }
+    if (status && status >= 400 && status < 500)
+      return { rules: 'all', until: Date.now() + ROBOTS_MS }
+    return {
+      rules: status ? 'none' : 'unreachable',
+      until: Date.now() + ROBOTS_RETRY_MS
+    }
   }
 }
 
