@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Version 3 · Last updated: 27 November 2026
+Version 3 · Last updated: 28 November 2026
 
 This policy explains what happens to your personal data when you use GameMate. It is written to meet the EU General Data Protection Regulation (GDPR), the German Telecommunications Digital Services Data Protection Act (TDDDG) and the Personal Data Protection Law of the Kingdom of Saudi Arabia (PDPL).
 
@@ -26,6 +26,7 @@ GameMate stores the following in its folder in your Windows user profile, readab
 | Your Gemini API key, if you add one, encrypted by Windows                                                           | To use Gemini                                                | Until you remove it, withdraw your Gemini consent or delete your data |
 | AI models, GameMate's AI engine, speech models and voices you downloaded                                            | To run the AI on your PC                                     | Until you remove them or delete your data                             |
 | Games found or added: name, folder or program, wiki address                                                         | To help with the game you are playing                        | Until you withdraw that consent or delete your data                   |
+| Official news and patch notes GameMate read (pages from game sites, nothing about you)                              | To answer questions about the latest patch, also offline     | Up to 60 days; cleared in Settings → AI & online or with your data    |
 | A log of what GameMate did (for example starting the AI or checking for updates), without your questions or answers | To find and fix problems                                     | About 1 MB, older entries are overwritten; deleted with your data     |
 | Your in-game names, if you enter them                                                                               | To recognize your own lines in a game's kill feed            | Until you change them or delete your data                             |
 
@@ -52,6 +53,8 @@ GameMate reads the game lists of Steam, Epic Games, Battle.net and Riot on your 
 
 When a question is about something in a game, GameMate sends **the topic** (for example "Ender Dragon") to that game's wiki (such as minecraft.wiki, a Fandom wiki or a wiki.gg wiki), and for Minecraft mods the mod's name to Modrinth, and downloads the page text and pictures it shows you. Your question itself is not sent. For Hollow Knight: Silksong, GameMate also asks the game's wiki for its lists of bosses and areas, so it can recognize their names on your screen; nothing about you is sent.
 
+For questions about what is current (the latest patch, update or news), GameMate also downloads the game's official news pages: the studio's own site, blog or changelog and the game's announcements on Steam (store.steampowered.com). Only the page is requested; nothing about your question is sent. Like any website, these sites see your IP address and handle it under their own privacy policies. You can turn this part off on its own in **Settings → AI & online**.
+
 ### Web search (Settings → AI & online)
 
 Only available while Gemini is on. For questions about what is current (the meta, patches, seasons) or what players recommend, and when the wiki has no answer, GameMate or the AI makes a short **search query** from the key words of your question and the game's name (for example "Overwatch characters currently meta"), and GameMate sends only that query to Google through the Gemini API with your API key. Your conversation, screenshots and other questions are not sent with it. Google searches the web (including forums such as Reddit) and returns a summary, the pages it used and its search suggestions, which GameMate shows with the answer. Google processes the query under the Gemini API terms and its privacy policy (see Google Gemini below). Searches count toward your API key's free Google Search allowance; if billing is turned on for your key, Google may charge for searches beyond it.
@@ -69,7 +72,7 @@ Like any connection on the internet, these requests show the service your IP add
 
 ## 7. Who receives data
 
-Only the services you use through GameMate, each as its own controller under its own privacy policy: Google (Gemini), the game wikis you look things up on (for example Fandom, wiki.gg, minecraft.wiki), Modrinth, Hugging Face and GitHub (which belongs to Microsoft). We do not sell or share your data with anyone, because we never have it.
+Only the services you use through GameMate, each as its own controller under its own privacy policy: Google (Gemini), the game wikis you look things up on (for example Fandom, wiki.gg, minecraft.wiki), Modrinth, the official news sites of games (such as Steam, from Valve), Hugging Face and GitHub (which belongs to Microsoft). We do not sell or share your data with anyone, because we never have it.
 
 ## 8. Transfers to other countries
 
