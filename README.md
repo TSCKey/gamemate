@@ -20,7 +20,7 @@ By default everything runs **on your own computer**. GameMate comes with its own
 - **Talk to it.** Press **Alt + V** and ask your question out loud, in your language. GameMate can read its answers and comments aloud, too. Speech recognition and the voice both run on your PC.
 - **Ask about your screen.** Attach a screenshot of your game window or your whole screen and ask "What is this creature?" or "What should I do next?". GameMate picks your Minecraft window automatically when it's open.
 - **Download and play.** No other installs: GameMate downloads its AI with one click the first time you open it. Choose from three models, from fast to best, or use your Ollama models.
-- **Nothing left running.** GameMate's AI starts when you ask something, frees your graphics card after a few idle minutes, and stops completely when GameMate quits.
+- **Nothing left running.** GameMate's AI starts when you ask something, frees your graphics card and memory 30 seconds after you last used it (you can choose a longer wait), and stops completely when GameMate quits.
 - **Chat window.** A full chat window for longer conversations.
 - **Runs in the background.** Closing the window keeps GameMate in the system tray, ready for **Alt + Space**.
 - **Looks things up.** Turn on lookups and GameMate reads your game's wiki (for example [minecraft.wiki](https://minecraft.wiki), the Terraria Wiki or Eldenpedia) for bosses, items, places and mechanics, and links to the page it used.
@@ -109,7 +109,7 @@ Open **⚙ Settings → Models** to choose the AI that runs on your PC:
 
 - Click **Download**, then **Use**. You can cancel a download, and if one fails, **Try again** continues where it stopped.
 - All of them can see screenshots and work offline.
-- GameMate's AI starts the first time you ask something, frees your graphics card after 5 idle minutes, and stops completely when GameMate quits, even if GameMate crashes.
+- GameMate's AI starts the first time you ask something, frees your graphics card and memory once it has been unused for 30 seconds, and stops completely when GameMate quits, even if GameMate crashes. Speech recognition, the natural voice and the kill-feed reader are freed the same way. For a longer wait, so the next answer doesn't wait a few seconds for the model to load again, change **Free the models' memory after** in **⚙ Settings → Models**.
 - **Use my Ollama models:** turn this on to use models from your own Ollama install instead. Ollama must be running.
 - Cloud models (Gemini) are set up in **⚙ Settings → AI & online**, see below.
 

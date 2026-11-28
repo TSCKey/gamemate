@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Settings, SpeechModelStatus } from '../../../preload/index.d'
 import { recordQuestion, type Recording } from './recorder'
-import { preloadSpeechModel, transcribe } from './speech'
+import { preloadSpeechModel, setSpeechIdleSeconds, transcribe } from './speech'
 import { stopSpeaking } from './speak'
 import { t } from '../i18n'
 import { canListen, listenProblem } from '../../../shared/speech'
@@ -30,6 +30,9 @@ export function useVoiceInput(
   useEffect(() => {
     onTextRef.current = onText
   })
+
+  const freeAfter = settings?.freeModelsAfter
+  useEffect(() => setSpeechIdleSeconds(freeAfter), [freeAfter])
 
   useEffect(() => {
     window.api.voice.models().then(setModels)

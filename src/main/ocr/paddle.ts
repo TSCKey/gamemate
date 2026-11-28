@@ -1,5 +1,5 @@
 // GameMate's kill-feed text reader: PaddleOCR in a background thread (paddle.worker.ts), started
-// on the first read and stopped after a few idle minutes, when its files are deleted, and when
+// on the first read and stopped once idle for as long as the player's setting says, when its files are deleted, and when
 // GameMate quits.
 import { app, type NativeImage } from 'electron'
 import { createRequire } from 'module'
@@ -8,9 +8,10 @@ import { dirname, join } from 'path'
 import type { Worker } from 'worker_threads'
 import { isLocalModelInstalled, KILLFEED_OCR_ID, killfeedOcrFiles } from '../ai/localModels'
 import type { OcrSegment, TextKind } from './paddleOcr'
+import { getSettings } from '../system/settings'
+import { freeModelsAfterMs } from '../../shared/idle'
 import type { PaddleRequest, PaddleSetup } from './paddle.worker'
 
-const IDLE_MS = 5 * 60_000
 // A read takes well under a second; this long means the thread is stuck.
 const READ_TIMEOUT_MS = 15_000
 
@@ -78,7 +79,7 @@ export async function readWithPaddle(
   kind: TextKind = 'feed'
 ): Promise<OcrSegment[]> {
   if (idleTimer) clearTimeout(idleTimer)
-  idleTimer = setTimeout(() => void stopPaddle(), IDLE_MS)
+  idleTimer = setTimeout(() => void stopPaddle(), freeModelsAfterMs(getSettings().freeModelsAfter))
   idleTimer.unref()
   const starting = (worker ??= start())
   starting.catch(() => {

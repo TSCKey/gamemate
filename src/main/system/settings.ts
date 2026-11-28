@@ -11,6 +11,7 @@ import { DEFAULT_SHORTCUT, DEFAULT_VOICE_SHORTCUT, isValidShortcut } from '../..
 import { isLanguageCode, languageInfo } from '../../shared/languages'
 import { isKokoroVoice } from '../../shared/voices'
 import { APP_VERSION } from '../../shared/version'
+import { DEFAULT_FREE_MODELS_AFTER, isFreeModelsAfter } from '../../shared/idle'
 import {
   COMPANION_MODES,
   COMMENTARY_FREQUENCIES,
@@ -70,6 +71,8 @@ const DEFAULTS: Settings = {
   builtinModel: LOCAL_MODELS[0].id,
   // Most gaming PCs have little graphics memory to spare beside a game.
   saveGraphicsMemory: true,
+  // Models leave memory soon after use: GameMate runs beside games.
+  freeModelsAfter: DEFAULT_FREE_MODELS_AFTER,
   model: '',
   overlayScreenshot: true,
   // Watching the screen is opt-in.
@@ -154,6 +157,10 @@ export function getSettings(): Settings {
         ...(current.webSearch ? { search: '' } : {}),
         ...saved.consents
       }
+      // A wait GameMate no longer offers (or a hand-edited one) becomes the default.
+      if (!isFreeModelsAfter(current.freeModelsAfter)) {
+        current.freeModelsAfter = DEFAULT_FREE_MODELS_AFTER
+      }
       // A language GameMate no longer offers becomes English; never chosen stays unchosen.
       if (current.language !== '' && !isLanguageCode(current.language)) current.language = 'en'
       // Players who set GameMate up with Ollama before the built-in engine existed keep it.
@@ -199,6 +206,7 @@ export function updateSettings(patch: unknown): Settings {
   }
   if (isLocalModelId(p.builtinModel)) next.builtinModel = p.builtinModel
   if (typeof p.saveGraphicsMemory === 'boolean') next.saveGraphicsMemory = p.saveGraphicsMemory
+  if (isFreeModelsAfter(p.freeModelsAfter)) next.freeModelsAfter = p.freeModelsAfter
   if (typeof p.model === 'string') next.model = p.model.slice(0, 200)
   if (typeof p.overlayScreenshot === 'boolean') next.overlayScreenshot = p.overlayScreenshot
   if (COMPANION_MODES.includes(p.companionMode as CompanionMode)) {
