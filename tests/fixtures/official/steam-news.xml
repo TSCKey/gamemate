@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Shaped like store.steampowered.com/feeds/news/app/<appid>/; the text is made up. -->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>4242 RSS Feed</title>
+    <link><![CDATA[https://store.steampowered.com/news/app/4242/]]></link>
+    <description><![CDATA[Events and Announcements for 4242]]></description>
+    <item>
+      <title>Example Arena Patch Notes v2.5</title>
+      <description>&lt;p class=&quot;bb_paragraph&quot;&gt;Hello, players!&lt;/p&gt;&lt;div class=&quot;bb_h2&quot;&gt;&lt;b&gt;Hero Balance&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;bb_h3&quot;&gt;&lt;b&gt;Buffs&lt;/b&gt;&lt;/div&gt;&lt;ul class=&quot;bb_ul&quot;&gt;&lt;li&gt;Nova: Dash cooldown reduced from 12s to 10s&lt;/li&gt;&lt;li&gt;Brick: Shield health increased from 400 to 450&lt;/li&gt;&lt;/ul&gt;&lt;div class=&quot;bb_h3&quot;&gt;&lt;b&gt;Nerfs&lt;/b&gt;&lt;/div&gt;&lt;ul class=&quot;bb_ul&quot;&gt;&lt;li&gt;Vex: Ultimate damage reduced from 300 to 260&lt;/li&gt;&lt;/ul&gt;&lt;div class=&quot;bb_h2&quot;&gt;&lt;b&gt;Bug Fixes&lt;/b&gt;&lt;/div&gt;&lt;ul class=&quot;bb_ul&quot;&gt;&lt;li&gt;Fixed Nova falling through the floor on Harbor&lt;/li&gt;&lt;li&gt;Fixed a crash when leaving a match&lt;/li&gt;&lt;/ul&gt;</description>
+      <link><![CDATA[https://store.steampowered.com/news/app/4242/view/1002]]></link>
+      <pubDate>Tue, 24 Nov 2026 18:00:00 +0000</pubDate>
+      <author><![CDATA[Example Studio]]></author>
+      <guid isPermaLink="true">https://store.steampowered.com/news/app/4242/view/1002</guid>
+    </item>
+    <item>
+      <title>Winter Festival starts December 10!</title>
+      <description>&lt;p class=&quot;bb_paragraph&quot;&gt;Snow is coming to every map.&lt;/p&gt;</description>
+      <link><![CDATA[https://store.steampowered.com/news/app/4242/view/1001]]></link>
+      <pubDate>Fri, 20 Nov 2026 12:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://store.steampowered.com/news/app/4242/view/1001</guid>
+    </item>
+  </channel>
+</rss>

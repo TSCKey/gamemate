@@ -1,0 +1,6 @@
+{
+  "title": "Minecraft: Java Edition 26.3",
+  "version": "26.3",
+  "type": "release",
+  "body": "<p>Here is the new release.</p><h2>Changes</h2><ul><li>Copper golems now sort items faster</li></ul><h2>Fixed bugs in 26.3</h2><ul><li>MC-1234 - Boats sink in lava</li></ul>"
+}
