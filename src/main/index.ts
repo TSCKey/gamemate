@@ -1,4 +1,13 @@
-import { app, BrowserWindow, globalShortcut, session, Menu, nativeImage, Tray } from 'electron'
+import {
+  app,
+  BrowserWindow,
+  globalShortcut,
+  session,
+  Menu,
+  nativeImage,
+  screen,
+  Tray
+} from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
@@ -32,9 +41,9 @@ import {
   termsAccepted,
   type Settings
 } from './system/settings'
-import { createOverlay, toggleOverlay } from './windows/overlay'
+import { createOverlay, hideOverlay, toggleOverlay } from './windows/overlay'
 import { themeTitleBar } from './windows/titleBar'
-import { closeToast, setUpToast, showToast } from './windows/toast'
+import { closeToast, hideToast, setUpToast, showToast } from './windows/toast'
 import { openInspectorIfAsked } from './geis/inspector'
 import { startMemoryLogIfAsked } from './system/memoryLog'
 import { screenWatchingFrom, stopScreenWatch } from './windows/screenWatch'
@@ -305,7 +314,13 @@ if (!app.requestSingleInstanceLock()) {
     // Development only (npm start with GAMEMATE_INSPECTOR=1): what the event pipeline does, live.
     openInspectorIfAsked()
     // Development only (GAMEMATE_MEMLOG=1): memory readings per process and window.
-    startMemoryLogIfAsked()
+    startMemoryLogIfAsked({
+      openOverlay: () => openOverlay(),
+      hideOverlay,
+      showToast: (text: string) => showToast(text, screen.getPrimaryDisplay().id),
+      hideToast,
+      minimizeMain: () => mainWindow?.minimize()
+    })
     startUpdater()
 
     updateShortcuts(getSettings())

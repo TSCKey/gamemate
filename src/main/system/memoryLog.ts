@@ -2,10 +2,15 @@
 // when GameMate runs from its source with GAMEMATE_MEMLOG=1; a release build never starts it. Each
 // reading is one JSON line in memlog.jsonl in the user data folder, every GAMEMATE_MEMLOG_SECONDS
 // (default 15) and whenever `markMemory` names a moment (a window opened, a voice model loaded).
-// Its text is for developers and is not translated.
+// The scenario in docs/perf drives GameMate through the developer hooks below, reached over the
+// main process's inspector (--inspect). Its text is for developers and is not translated.
 import { appendFile } from 'fs'
 import { join } from 'path'
 import { app, BrowserWindow, webContents } from 'electron'
+import { runningCommentaryModel, runningModel } from '../ai/llamaEngine'
+import { paddleRunning } from '../ocr/paddle'
+import { ocrHelperRunning } from './ocr'
+import { toastOpen } from '../windows/toast'
 
 export function memoryLogAllowed(packaged: boolean, env: NodeJS.ProcessEnv): boolean {
   return !packaged && env['GAMEMATE_MEMLOG'] === '1'
@@ -29,7 +34,21 @@ export interface MemoryReading {
     url?: string
   }[]
   windows: { id: number; url: string; visible: boolean; destroyed: boolean; pid: number }[]
-  main: { rssMB: number; heapUsedMB: number; heapTotalMB: number; externalMB: number; arrayBuffersMB: number }
+  main: {
+    rssMB: number
+    heapUsedMB: number
+    heapTotalMB: number
+    externalMB: number
+    arrayBuffersMB: number
+  }
+  // What the main process has loaded or running (the voice models live in the pages' workers).
+  loaded: {
+    mainModel: string | null
+    commentaryModel: string | null
+    killFeedReader: boolean
+    windowsOcrHelper: boolean
+    popupWindow: boolean
+  }
 }
 
 const mb = (kb: number): number => Math.round(kb / 1024)
@@ -73,6 +92,13 @@ export function memoryReading(label: string): MemoryReading {
       heapTotalMB: mbBytes(m.heapTotal),
       externalMB: mbBytes(m.external),
       arrayBuffersMB: mbBytes(m.arrayBuffers)
+    },
+    loaded: {
+      mainModel: runningModel(),
+      commentaryModel: runningCommentaryModel(),
+      killFeedReader: paddleRunning(),
+      windowsOcrHelper: ocrHelperRunning(),
+      popupWindow: toastOpen()
     }
   }
 }
@@ -83,8 +109,18 @@ export function markMemory(label: string): void {
   appendFile(file, JSON.stringify(memoryReading(label)) + '\n', () => {})
 }
 
-export function startMemoryLogIfAsked(): void {
+// What the scenario can do that a page can't ask for: open the in-game window, show a comment.
+export type DevHooks = Record<string, (...args: never[]) => unknown>
+
+export function startMemoryLogIfAsked(hooks: DevHooks): void {
   if (!memoryLogAllowed(app.isPackaged, process.env)) return
+  ;(globalThis as { __gamemateDev?: unknown }).__gamemateDev = {
+    ...hooks,
+    reading: (label: string) => {
+      markMemory(label)
+      return memoryReading(label)
+    }
+  }
   file = join(app.getPath('userData'), 'memlog.jsonl')
   const seconds = Number(process.env['GAMEMATE_MEMLOG_SECONDS']) || 15
   markMemory('start')

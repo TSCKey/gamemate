@@ -105,6 +105,11 @@ export async function readWithPaddle(
   })
 }
 
+// Whether the reader's thread is running (for the developer memory log).
+export function paddleRunning(): boolean {
+  return worker !== null
+}
+
 export async function stopPaddle(): Promise<void> {
   if (idleTimer) clearTimeout(idleTimer)
   idleTimer = null

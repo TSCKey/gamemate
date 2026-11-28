@@ -382,6 +382,11 @@ export function runningModel(): string | null {
   return main.running()
 }
 
+// The same for the comment writer.
+export function runningCommentaryModel(): string | null {
+  return commentary.running()
+}
+
 // Whether the running engines were started the way the settings ask now (a different place for
 // reading screenshots or writing comments takes a restart).
 export function engineUpToDate(settings: { saveGraphicsMemory: boolean }): boolean {
