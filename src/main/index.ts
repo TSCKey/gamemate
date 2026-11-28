@@ -36,6 +36,7 @@ import { createOverlay, toggleOverlay } from './windows/overlay'
 import { themeTitleBar } from './windows/titleBar'
 import { closeToast, setUpToast, showToast } from './windows/toast'
 import { openInspectorIfAsked } from './geis/inspector'
+import { startMemoryLogIfAsked } from './system/memoryLog'
 import { screenWatchingFrom, stopScreenWatch } from './windows/screenWatch'
 import { shutdownOcr } from './system/ocr'
 import { removeOldVoice } from './voice/migrate'
@@ -303,6 +304,8 @@ if (!app.requestSingleInstanceLock()) {
     startObserver(showToast)
     // Development only (npm start with GAMEMATE_INSPECTOR=1): what the event pipeline does, live.
     openInspectorIfAsked()
+    // Development only (GAMEMATE_MEMLOG=1): memory readings per process and window.
+    startMemoryLogIfAsked()
     startUpdater()
 
     updateShortcuts(getSettings())
