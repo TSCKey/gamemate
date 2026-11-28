@@ -96,6 +96,7 @@ function LookupsConsent({
       <ul className="privacy-list">
         <li>{t('aiPanel.whenAQuestionIsAbout')}</li>
         <li>{t('aiPanel.gamemateDownloadsThePageAnd')}</li>
+        <li>{t('aiPanel.officialPagesToo')}</li>
         <li>{t('aiPanel.youCanTurnLookupsOff')}</li>
       </ul>
       <div className="button-row">
@@ -128,6 +129,7 @@ function AiPanel({
 
   const consent = settings.geminiConsent
   const [askLookups, setAskLookups] = useState(false)
+  const [cleared, setCleared] = useState(false)
   const [askSearch, setAskSearch] = useState(false)
   // Web search goes through Gemini, so it needs Gemini turned on with a key.
   const searchPossible = consent && hasKey
@@ -327,6 +329,25 @@ function AiPanel({
             onCancel={() => setAskLookups(false)}
           />
         )}
+        <Field label={t('aiPanel.officialNews')} help={t('aiPanel.officialNewsHelp')}>
+          <Toggle
+            label={t('aiPanel.officialNews')}
+            checked={settings.webLookup && settings.officialLookups}
+            disabled={!settings.webLookup}
+            onChange={(officialLookups) => update({ officialLookups })}
+          />
+        </Field>
+        <Field label={t('aiPanel.savedPatchNotes')} help={t('aiPanel.savedPatchNotesHelp')}>
+          <button
+            type="button"
+            disabled={cleared}
+            onClick={() => {
+              void window.api.clearOfficialCache().then(() => setCleared(true))
+            }}
+          >
+            {cleared ? t('aiPanel.patchNotesCleared') : t('aiPanel.clearPatchNotes')}
+          </button>
+        </Field>
         <Field
           label={t('aiPanel.searchTheWeb')}
           help={

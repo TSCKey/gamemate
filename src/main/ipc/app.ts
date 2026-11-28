@@ -26,6 +26,7 @@ import { clearSession, getSession, updateSession } from '../system/session'
 import { checkForUpdates, installUpdate, updateState } from '../system/updater'
 import { removeSpeechModel, speechModelStatuses } from '../voice/voiceModels'
 import { systemLanguage } from '../system/language'
+import { clearOfficialCache } from '../games/officialCache'
 
 function senderWindow(event: IpcMainInvokeEvent): BrowserWindow {
   const win = BrowserWindow.fromWebContents(event.sender)
@@ -58,6 +59,7 @@ export function registerAppHandlers(
   // "Delete my data": everything GameMate stored on this PC, back to a fresh install.
   handle('app:delete-data', async () => {
     deleteLogs()
+    clearOfficialCache()
     clearGeminiKey()
     clearEvents()
     clearSession()

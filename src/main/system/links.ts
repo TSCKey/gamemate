@@ -2,6 +2,7 @@
 // policy pages the settings link to. Anything else (other sites, programs, files) is refused.
 import { allGames } from '../games/current'
 import type { WikiSite } from '../../shared/types'
+import { officialOrigins } from '../games/officialSources'
 
 // Policy and setup pages the settings screen links to.
 const EXTERNAL_LINKS = [
@@ -40,7 +41,8 @@ export function allowedLink(url: string): boolean {
   } catch {
     return false
   }
-  const origins = new Set(['https://modrinth.com', ...otherWikis])
+  // Games' official news and patch notes, which answers link to.
+  const origins = new Set(['https://modrinth.com', ...otherWikis, ...officialOrigins()])
   for (const game of allGames()) {
     if (game.wiki) origins.add(new URL(game.wiki.articlePath.replace('$1', '')).origin)
   }

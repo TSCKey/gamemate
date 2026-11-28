@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Example Studio blog</title>
+  <entry>
+    <title type="html">Hotfix &amp;amp; roadmap</title>
+    <link rel="alternate" href="https://studio.test/blog/hotfix-and-roadmap"/>
+    <published>2026-11-02T09:30:00Z</published>
+    <updated>2026-11-03T10:00:00Z</updated>
+    <content type="html">&lt;p&gt;We fixed the save bug.&lt;/p&gt;</content>
+  </entry>
+</feed>

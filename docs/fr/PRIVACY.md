@@ -2,7 +2,7 @@
 
 Ceci est une traduction fournie pour votre confort. Seule la [version anglaise](../PRIVACY.md) fait foi.
 
-Version 3 · Dernière mise à jour : 27 novembre 2026
+Version 3 · Dernière mise à jour : 28 novembre 2026
 
 Cette politique explique ce qu'il advient de vos données personnelles lorsque vous utilisez GameMate. Elle est rédigée pour respecter le Règlement général sur la protection des données de l'UE (RGPD), la loi allemande sur la protection des données dans les télécommunications et les services numériques (TDDDG) et la loi sur la protection des données personnelles du Royaume d'Arabie saoudite (PDPL).
 
@@ -28,6 +28,7 @@ GameMate enregistre les éléments suivants dans son dossier de votre profil uti
 | Votre clé API Gemini, si vous en ajoutez une, chiffrée par Windows                                                                  | Pour utiliser Gemini                                                      | Jusqu'à ce que vous la retiriez, retiriez votre consentement Gemini ou supprimiez vos données |
 | Les modèles d'IA, le moteur d'IA de GameMate, les modèles vocaux et les voix que vous avez téléchargés                              | Pour faire fonctionner l'IA sur votre PC                                  | Jusqu'à ce que vous les retiriez ou supprimiez vos données                                    |
 | Les jeux trouvés ou ajoutés : nom, dossier ou programme, adresse du wiki                                                            | Pour vous aider avec le jeu auquel vous jouez                             | Jusqu'à ce que vous retiriez ce consentement ou supprimiez vos données                        |
+| Actualités et notes de patch officielles lues par GameMate (pages de sites de jeux, rien sur vous)                                  | Pour répondre aux questions sur le dernier patch, y compris hors ligne    | Jusqu'à 60 jours ; effacées dans Paramètres → IA et en ligne ou avec vos données              |
 | Un journal de ce que GameMate a fait (par exemple démarrer l'IA ou rechercher des mises à jour), sans vos questions ni vos réponses | Pour trouver et corriger les problèmes                                    | Environ 1 Mo, les entrées les plus anciennes sont écrasées ; supprimé avec vos données        |
 | Vos pseudos en jeu, si vous les saisissez                                                                                           | Pour reconnaître vos propres lignes dans le fil des éliminations d'un jeu | Jusqu'à ce que vous les modifiiez ou supprimiez vos données                                   |
 
@@ -54,6 +55,8 @@ GameMate lit les listes de jeux de Steam, Epic Games, Battle.net et Riot sur vot
 
 Lorsqu'une question porte sur un élément d'un jeu, GameMate envoie **le sujet** (par exemple « Ender Dragon ») au wiki de ce jeu (comme minecraft.wiki, un wiki Fandom ou un wiki wiki.gg) et, pour les mods Minecraft, le nom du mod à Modrinth, puis télécharge le texte de la page et les images qu'il vous montre. Votre question elle-même n'est pas envoyée. Pour Hollow Knight: Silksong, GameMate interroge aussi le wiki du jeu pour obtenir ses listes de boss et de zones, afin de reconnaître leurs noms sur votre écran ; aucune information vous concernant n'est envoyée.
 
+Pour les questions sur l'actualité (le dernier patch, la dernière mise à jour ou les nouvelles), GameMate télécharge aussi les pages d'actualités officielles du jeu : le site, le blog ou le journal des modifications du studio et les annonces du jeu sur Steam (store.steampowered.com). Seule la page est demandée ; rien de votre question n'est envoyé. Comme tout site web, ces sites voient votre adresse IP et la traitent selon leurs propres politiques de confidentialité. Vous pouvez désactiver cette partie séparément dans **Paramètres → IA et en ligne**.
+
 ### Recherche sur le web (Paramètres → IA et en ligne)
 
 Disponible uniquement lorsque Gemini est activé. Pour les questions sur l'actualité (la méta, les correctifs, les saisons) ou sur ce que recommandent les joueurs, et lorsque le wiki n'a pas de réponse, GameMate ou l'IA forme une courte **requête de recherche** à partir des mots-clés de votre question et du nom du jeu (par exemple « Overwatch characters currently meta »), et GameMate envoie seulement cette requête à Google via l'API Gemini avec votre clé API. Votre conversation, vos captures d'écran et vos autres questions ne sont pas envoyées avec elle. Google cherche sur le web (y compris dans des forums comme Reddit) et renvoie un résumé, les pages utilisées et ses suggestions de recherche, que GameMate affiche avec la réponse. Google traite la requête selon les conditions de l'API Gemini et ses règles de confidentialité (voir Google Gemini ci-dessous). Les recherches sont décomptées du quota gratuit Google Search de votre clé API ; si la facturation est activée pour votre clé, Google peut facturer les recherches au-delà.
@@ -71,7 +74,7 @@ Comme toute connexion sur internet, ces requêtes montrent au service votre adre
 
 ## 7. Qui reçoit des données
 
-Uniquement les services que vous utilisez via GameMate, chacun en tant que responsable de traitement distinct selon sa propre politique de confidentialité : Google (Gemini), les wikis de jeux que vous consultez (par exemple Fandom, wiki.gg, minecraft.wiki), Modrinth, Hugging Face et GitHub (qui appartient à Microsoft). Nous ne vendons ni ne partageons vos données avec qui que ce soit, car nous ne les avons jamais.
+Uniquement les services que vous utilisez via GameMate, chacun en tant que responsable de traitement distinct selon sa propre politique de confidentialité : Google (Gemini), les wikis de jeux que vous consultez (par exemple Fandom, wiki.gg, minecraft.wiki), Modrinth, les sites d’actualités officiels des jeux (comme Steam, de Valve), Hugging Face et GitHub (qui appartient à Microsoft). Nous ne vendons ni ne partageons vos données avec qui que ce soit, car nous ne les avons jamais.
 
 ## 8. Transferts vers d'autres pays
 

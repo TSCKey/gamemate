@@ -59,6 +59,7 @@ const api: Api = {
   },
   openSource: (url) => ipcRenderer.invoke('app:open-source', url),
   deleteData: () => ipcRenderer.invoke('app:delete-data'),
+  clearOfficialCache: () => ipcRenderer.invoke('official:clear-cache'),
   openLogs: () => ipcRenderer.invoke('app:open-logs'),
   openLicenses: () => ipcRenderer.invoke('app:open-licenses'),
   quit: () => ipcRenderer.invoke('app:quit'),

@@ -142,6 +142,8 @@ export interface Settings {
   geminiModel: string
   // Let the AI look things up on game wikis and Modrinth.
   webLookup: boolean
+  // With webLookup: also read games' official news and patch notes (their sites and Steam).
+  officialLookups: boolean
   // Let the AI search the web with Google, through Gemini (needs Gemini).
   webSearch: boolean
   // Long, detailed answers instead of short, direct ones.
@@ -213,6 +215,8 @@ export interface GameInfo {
   // The game's wiki, if GameMate knows one.
   wiki: string | null
   examples: [string, string]
+  // GameMate knows where the game's official news and patch notes are.
+  official: boolean
   // Where it was found ('builtin' for Minecraft).
   launcher: GameLauncher | 'builtin'
   // Ranked online game: AI help during matches may break its rules.
@@ -253,6 +257,11 @@ export interface WikiSource {
   // e.g. "Terraria Wiki" or "Modrinth"
   wiki: string
   license: string
+  // The game's own news or patch notes (not a community wiki), with the post's date (ISO) and
+  // the patch or version it is about.
+  official?: boolean
+  published?: string
+  version?: string
 }
 
 // A crafting recipe as a grid of ingredient labels (null = empty slot).

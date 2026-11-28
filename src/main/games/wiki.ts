@@ -12,6 +12,8 @@ const MAX_CHARS = 4_000
 // The intro's share when the page has sections the question is about.
 const INTRO_CHARS = 1_200
 const CACHE_MS = 30 * 60_000
+// Wiki pages change slowly: their text is kept longer than search results.
+const PAGE_CACHE_MS = 6 * 60 * 60_000
 // Sections that rarely help a player mid-game.
 const SKIP_SECTIONS =
   /^(history|gallery|trivia|references|videos|sounds|data values|achievements|advancements|issues|external links|development|see also|navigation|patch history|version history|update history|changelog|bugs|cut content|concept art|transcript|dialogue|official images)/i
@@ -207,7 +209,7 @@ async function findTitle(site: WikiSite, query: string): Promise<string | undefi
 }
 
 // Pages read recently, as plain text, so different questions about a page don't fetch it again.
-const pages = new BoundedCache<Promise<{ title: string; text: string }>>(40, CACHE_MS)
+const pages = new BoundedCache<Promise<{ title: string; text: string }>>(60, PAGE_CACHE_MS)
 
 function pageText(site: WikiSite, title: string): Promise<{ title: string; text: string }> {
   const key = `${site.api} ${title}`

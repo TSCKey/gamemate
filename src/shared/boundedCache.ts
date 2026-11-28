@@ -41,6 +41,17 @@ export class BoundedCache<V> {
     this.entries.delete(key)
   }
 
+  clear(): void {
+    this.entries.clear()
+  }
+
+  // The keys and values still fresh, least recently used first.
+  entriesFresh(): [string, V][] {
+    return [...this.entries]
+      .filter(([, entry]) => this.fresh(entry))
+      .map(([key, entry]) => [key, entry.value])
+  }
+
   get size(): number {
     return this.entries.size
   }

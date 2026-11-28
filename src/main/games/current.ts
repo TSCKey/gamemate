@@ -9,6 +9,7 @@ import { MINECRAFT, savedGameProfile, type GameProfile } from './catalog'
 import { listVersions } from './minecraft'
 import { gameDirOfProcess, readModpack, type Modpack } from './modpacks'
 import { BoundedCache } from '../../shared/boundedCache'
+import { officialSourcesFor, type OfficialGame } from './officialSources'
 
 const MODPACK_CACHE_MS = 60_000
 
@@ -108,8 +109,12 @@ function recipeVersionFor(minecraftVersion: string): string | null {
 }
 
 export interface GameContext {
+  // The game's id in GameMate ("minecraft", "steam-730", …).
+  id?: string
   name: string
   wiki?: WikiSite
+  // Where the game's official news and patch notes are published, when GameMate knows.
+  official?: OfficialGame | null
   minecraft?: {
     // Version of GameMate's recipe data to use (null: none close enough).
     recipeVersion: string | null
@@ -141,11 +146,16 @@ export function mentionedGame(question: string): GameProfile | null {
 // names, or else the current game.
 export async function gameContext(question = ''): Promise<GameContext> {
   const game = mentionedGame(question) ?? currentGame()
-  if (game.id !== 'minecraft') return { name: game.name, wiki: game.wiki }
-  const modpack = await currentModpack()
-  return {
+  const known = {
+    id: game.id,
     name: game.name,
     wiki: game.wiki,
+    official: officialSourcesFor(game)
+  }
+  if (game.id !== 'minecraft') return known
+  const modpack = await currentModpack()
+  return {
+    ...known,
     minecraft: modpack?.minecraftVersion
       ? {
           recipeVersion: recipeVersionFor(modpack.minecraftVersion),

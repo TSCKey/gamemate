@@ -77,8 +77,15 @@ async function answerQuestion(
   onText: ((text: string) => void) | undefined,
   signal: AbortSignal
 ): Promise<AssistantReply> {
-  const { webLookup, detailedAnswers, webSearch, geminiConsent, geminiModel, language } =
-    getSettings()
+  const {
+    webLookup,
+    officialLookups,
+    detailedAnswers,
+    webSearch,
+    geminiConsent,
+    geminiModel,
+    language
+  } = getSettings()
   // Web search goes through Gemini: only with the player's consents, key and model.
   const apiKey = webSearch && geminiConsent && geminiModel ? getGeminiKey() : null
   const search = apiKey ? { apiKey, model: geminiModel } : undefined
@@ -94,6 +101,7 @@ async function answerQuestion(
         engine,
         game,
         webLookup,
+        officialLookups,
         language: language || 'en',
         detailed: detailedAnswers,
         search,

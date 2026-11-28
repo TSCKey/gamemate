@@ -14,6 +14,7 @@
     "ifYouTurnOnOnline": "Wenn du das Nachschlagen online einschaltest:",
     "whenAQuestionIsAbout": "Geht es in einer Frage um etwas in einem Spiel, sendet GameMate das Thema (zum Beispiel „Ender Dragon“) an das Wiki dieses Spiels und bei Minecraft-Mods den Namen des Mods an Modrinth. Deine Frage selbst wird nicht gesendet.",
     "gamemateDownloadsThePageAnd": "GameMate lädt die Seite und ihre Bilder herunter, um sie dir zu zeigen. Die Wikis sehen deine IP-Adresse wie jede Website, die du besuchst, und behandeln sie nach ihren eigenen Datenschutzrichtlinien.",
+    "officialPagesToo": "Bei Fragen zum neuesten Patch, Update oder zu Neuigkeiten lädt GameMate auch die offiziellen News-Seiten des Spiels herunter (seine Website und seine Steam-Ankündigungen). Abgerufen wird nur die Seite, nie deine Frage.",
     "youCanTurnLookupsOff": "Du kannst das Nachschlagen jederzeit hier oder unter Einstellungen → Datenschutz & Rechtliches ausschalten.",
     "turnOnLookups": "Nachschlagen einschalten",
     "whichAiAnswers": "Welche KI antwortet",
@@ -44,6 +45,7 @@
     "lookThingsUp": "Nachschlagen",
     "lookThingsUpOnline": "Online nachschlagen",
     "letsTheAiReadYour": "Lässt die KI das Wiki deines Spiels (und Modrinth für Minecraft-Mods) lesen, wenn sie unsicher ist – etwa bei Bossen, Gegenständen oder dem Bau eines Netherportals. Nur das Thema wird gesendet; Antworten verlinken die Seite und können ihre Bilder zeigen, zum Beispiel Karten.",
+    "officialNews": "Offizielle Patchnotes und News",
     "searchTheWeb": "Im Web suchen",
     "letsTheAiSearchThe": "Lässt die KI mit Google (über Gemini) im Web nach Patches, Strategien und Tipps suchen, die das Wiki nicht abdeckt. Nur die Suchanfrage wird gesendet.",
     "searchesTheWebWithGoogle": "Sucht mit Google im Web nach dem, was das Wiki nicht abdeckt. Braucht Gemini: Schalte es ein und gib oben zuerst deinen Schlüssel ein.",
@@ -55,7 +57,12 @@
     "onThisPc": "Auf diesem PC ({{name}})",
     "geminiAddAKeyFirst": "Gemini (zuerst einen Schlüssel eingeben)",
     "getOneAt": "Einen Schlüssel bekommst du auf <link>aistudio.google.com</link>. GameMate prüft ihn bei Google, bevor er gespeichert wird.",
-    "save": "Speichern"
+    "save": "Speichern",
+    "officialNewsHelp": "Wenn Online-Suchen an sind, werden Fragen zum neuesten Patch, Update oder zu Balance-Änderungen mit den eigenen Patchnotes und Ankündigungen des Spiels beantwortet (Website und Steam), samt Datum. Nichts von deiner Frage wird gesendet.",
+    "savedPatchNotes": "Gespeicherte Patchnotes",
+    "savedPatchNotesHelp": "GameMate behält die gelesenen offiziellen News bis zu 60 Tage auf diesem PC, damit Antworten auch offline funktionieren und sagen, wie alt die Notes sind. „Meine Daten löschen“ entfernt sie ebenfalls.",
+    "clearPatchNotes": "Gespeicherte Patchnotes löschen",
+    "patchNotesCleared": "Gelöscht"
   },
   "answeredByLabel": {
     "onThisPc": "💻 Auf diesem PC"
@@ -332,7 +339,9 @@
     "default": "Standard"
   },
   "sources": {
-    "source": "Quelle:"
+    "source": "Quelle:",
+    "official": "Offiziell",
+    "published": "veröffentlicht am {{date}}"
   },
   "voicePanel": {
     "remove": "Entfernen",
@@ -732,7 +741,8 @@
     "fighting": {
       "beginner": "Wer ist gut für Anfänger?",
       "better": "Wie werde ich darin besser?"
-    }
+    },
+    "latestPatch": "Was hat sich im neuesten Patch geändert?"
   },
   "featureChoices": {
     "title": "Das volle GameMate-Erlebnis",
@@ -741,7 +751,7 @@
     "games": "Meine Spiele finden",
     "gamesHelp": "Liest Steam, Epic Games, Battle.net, Riot und deine CurseForge-Modpacks auf diesem PC sowie beim Spielen den Namen des Programms im Vordergrund. Nur Spielnamen gehen an wiki.gg und Fandom.",
     "lookups": "Online nachschlagen",
-    "lookupsHelp": "Nur das Thema einer Frage geht an das Wiki des Spiels (und an Modrinth bei Mods).",
+    "lookupsHelp": "Nur das Thema einer Frage geht an das Wiki des Spiels (und an Modrinth bei Mods); für den neuesten Patch liest GameMate die offiziellen News-Seiten des Spiels.",
     "voice": "Per Sprache fragen",
     "voiceHelp": "Lädt die Spracherkennung herunter ({{size}} MB). Deine Sprache wird auf diesem PC in Text umgewandelt.",
     "voiceHelpNoSize": "Lädt die Spracherkennung herunter. Deine Sprache wird auf diesem PC in Text umgewandelt.",

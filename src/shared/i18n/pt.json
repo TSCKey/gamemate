@@ -14,6 +14,7 @@
     "ifYouTurnOnOnline": "Se você ativar as consultas on-line:",
     "whenAQuestionIsAbout": "Quando uma pergunta é sobre algo de um jogo, o GameMate envia o tema (por exemplo, “Ender Dragon”) para a wiki desse jogo e, nos mods de Minecraft, o nome do mod para o Modrinth. Sua pergunta em si não é enviada.",
     "gamemateDownloadsThePageAnd": "O GameMate baixa a página e as imagens dela para mostrar a você. As wikis veem seu endereço IP, como qualquer site que você visita, e o tratam segundo as próprias políticas de privacidade.",
+    "officialPagesToo": "Para perguntas sobre o último patch, a última atualização ou novidades, o GameMate também baixa as páginas de notícias oficiais do jogo (o site e os anúncios na Steam). Só a página é pedida, nunca a sua pergunta.",
     "youCanTurnLookupsOff": "Você pode desativar as consultas quando quiser aqui ou em Configurações → Privacidade e aspectos legais.",
     "turnOnLookups": "Ativar as consultas",
     "whichAiAnswers": "Qual IA responde",
@@ -44,6 +45,7 @@
     "lookThingsUp": "Consultar informações",
     "lookThingsUpOnline": "Consultar informações on-line",
     "letsTheAiReadYour": "Permite que a IA leia a wiki do seu jogo (e o Modrinth para mods de Minecraft) quando não tiver certeza, em coisas como chefes, itens ou como construir um portal do Nether. Só o tema é enviado; as respostas trazem o link da página e podem mostrar as imagens dela, como mapas.",
+    "officialNews": "Notas de patch e notícias oficiais",
     "searchTheWeb": "Pesquisar na web",
     "letsTheAiSearchThe": "Permite que a IA pesquise na web com o Google (pelo Gemini) patches, estratégias e dicas que a wiki não cobre. Só a pesquisa é enviada.",
     "searchesTheWebWithGoogle": "Pesquisa na web com o Google o que a wiki não cobre. Precisa do Gemini: ative-o e adicione antes sua chave acima.",
@@ -55,7 +57,12 @@
     "onThisPc": "Neste PC ({{name}})",
     "geminiAddAKeyFirst": "Gemini (adicione antes uma chave)",
     "getOneAt": "Consiga uma em <link>aistudio.google.com</link>. O GameMate verifica a chave com o Google antes de salvá-la.",
-    "save": "Salvar"
+    "save": "Salvar",
+    "officialNewsHelp": "Com as consultas on-line ativadas, perguntas sobre o último patch, a última atualização ou mudanças de balanceamento são respondidas com as notas de patch e os anúncios do próprio jogo (o site e a Steam), com a data. Nada da sua pergunta é enviado.",
+    "savedPatchNotes": "Notas de patch salvas",
+    "savedPatchNotesHelp": "O GameMate guarda neste PC as notícias oficiais que leu por até 60 dias, para que as respostas funcionem off-line e digam a idade das notas. \"Excluir meus dados\" também as apaga.",
+    "clearPatchNotes": "Apagar as notas de patch salvas",
+    "patchNotesCleared": "Apagadas"
   },
   "answeredByLabel": {
     "onThisPc": "💻 Neste PC"
@@ -335,7 +342,9 @@
     "default": "Padrão"
   },
   "sources": {
-    "source": "Fonte:"
+    "source": "Fonte:",
+    "official": "Oficial",
+    "published": "publicado em {{date}}"
   },
   "voicePanel": {
     "remove": "Remover",
@@ -735,7 +744,8 @@
     "fighting": {
       "beginner": "Quem é bom para iniciantes?",
       "better": "Como fico melhor neste jogo?"
-    }
+    },
+    "latestPatch": "O que mudou no último patch?"
   },
   "featureChoices": {
     "title": "Aproveite a experiência completa do GameMate",
@@ -744,7 +754,7 @@
     "games": "Encontrar meus jogos",
     "gamesHelp": "Lê Steam, Epic Games, Battle.net, Riot e seus modpacks do CurseForge neste PC, e o nome do programa em primeiro plano enquanto você joga. Apenas os nomes dos jogos vão para wiki.gg e Fandom.",
     "lookups": "Consultar informações on-line",
-    "lookupsHelp": "Apenas o assunto da pergunta vai para a wiki do jogo (e para o Modrinth, no caso de mods).",
+    "lookupsHelp": "Só o tema de uma pergunta vai para a wiki do jogo (e para o Modrinth no caso de mods); para o último patch, o GameMate lê as páginas de notícias oficiais do jogo.",
     "voice": "Perguntar por voz",
     "voiceHelp": "Baixa o reconhecimento de voz ({{size}} MB). Sua fala é transformada em texto neste PC.",
     "voiceHelpNoSize": "Baixa o reconhecimento de voz. Sua fala é transformada em texto neste PC.",

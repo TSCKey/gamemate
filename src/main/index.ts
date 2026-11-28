@@ -50,6 +50,8 @@ import {
 } from './companion/observer'
 import { t } from './system/i18n'
 import { followLanguage } from './ai/localModels'
+import { flushOfficialCache } from './games/officialCache'
+import { warmOfficial } from './games/officialWarmup'
 
 const preloadPath = join(__dirname, '../preload/index.js')
 let mainWindow: BrowserWindow | null = null
@@ -201,8 +203,10 @@ function openOverlay(voice = false): void {
     showMainWindow()
     return
   }
-  // The player is in their game: GameMate follows it before showing up.
+  // The player is in their game: GameMate follows it before showing up, and reads its latest
+  // official news in the background.
   followForegroundGame()
+  warmOfficial()
   // A spoken question is on its way, so the AI model loads now. For a typed one the window asks
   // for it at the first key press: opening and closing the window again loads nothing.
   if (voice) warmUp()
@@ -355,6 +359,7 @@ app.on('will-quit', (event) => {
   closeToast()
   shutdownOcr()
   flushSettings()
+  flushOfficialCache()
   globalShortcut.unregisterAll()
   Promise.allSettled([unloadModels(), stopEngine(), stopPaddle()]).finally(() => {
     // Quit again once Electron has finished with this quit: when there was nothing to clean up

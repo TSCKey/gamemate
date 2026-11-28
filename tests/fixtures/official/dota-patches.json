@@ -1,0 +1,9 @@
+{
+  "patches": [
+    { "patch_number": "7.41f", "patch_name": "7.41f", "patch_timestamp": 1789455600 },
+    { "patch_number": "7.42", "patch_name": "7.42", "patch_timestamp": 1794988800 },
+    { "patch_number": "7.42a", "patch_name": "7.42a", "patch_timestamp": 1795507200 },
+    { "patch_number": "bad", "patch_name": "<script>", "patch_timestamp": 1 }
+  ],
+  "success": true
+}
