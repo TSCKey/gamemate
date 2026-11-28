@@ -1,18 +1,24 @@
 // Speech-to-text client: one shared Whisper worker per window, started when the player first
-// speaks and closed again after a few quiet minutes (the model holds several hundred MB of memory).
+// speaks and closed again once quiet for as long as the player's setting says (the model holds
+// several hundred MB of memory).
 import type { SpeechRequest, SpeechResponse } from './speech.worker'
 import type { LanguageCode } from '../../../shared/languages'
 import { whisperOptions } from '../../../shared/speech'
-import { idleTimer } from '../../../shared/idle'
+import { freeModelsAfterMs, idleTimer } from '../../../shared/idle'
 
-const IDLE_MS = 5 * 60_000
+let idleMs = freeModelsAfterMs(undefined)
+
+// The player's setting, from the page that records (counts from the next use on).
+export function setSpeechIdleSeconds(seconds: unknown): void {
+  idleMs = freeModelsAfterMs(seconds)
+}
 
 let worker: Worker | null = null
 let nextId = 1
 const pending = new Map<number, { resolve: (text: string) => void; reject: (e: Error) => void }>()
 
 const idle = idleTimer(
-  IDLE_MS,
+  () => idleMs,
   () => {
     worker?.terminate()
     worker = null

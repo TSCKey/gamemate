@@ -193,6 +193,11 @@ export function readText(png: Buffer, language = 'en-US'): Promise<OcrLine[]> {
   })
 }
 
+// Whether the Windows text reader's helper is running (for the developer memory log).
+export function ocrHelperRunning(): boolean {
+  return proc !== null
+}
+
 export function shutdownOcr(): void {
   idle.cancel()
   proc?.kill()

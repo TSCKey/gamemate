@@ -3,6 +3,7 @@
 // Electron and Node.js: it is compiled into the windows too.
 
 import type { LanguageCode } from './languages'
+import type { FreeModelsAfter } from './idle'
 
 // ── Settings ────────────────────────────────────────────────────────────────────────────────
 
@@ -88,6 +89,8 @@ export interface Settings {
   builtinModel: string
   // Read screenshots off the graphics card, to leave its memory to the game.
   saveGraphicsMemory: boolean
+  // Seconds the models stay loaded after their last use (see shared/idle.ts).
+  freeModelsAfter: FreeModelsAfter
   // Ollama model used when localBackend is 'ollama' ('' until the user or GameMate picks one).
   model: string
   // Whether the floating window sends a screenshot of the screen with each question.

@@ -1,6 +1,6 @@
 // Runs GameMate's built-in AI engine (llama.cpp's llama-server) as child processes: one for the
-// main model and one for the comment writer, each started on first use, stopped after a few
-// idle minutes and whenever GameMate quits, so nothing keeps running in the background.
+// main model and one for the comment writer, each started on first use, stopped once idle for
+// as long as the player's setting says and whenever GameMate quits, so nothing keeps running in the background.
 import { execFile, spawn, type ChildProcess } from 'child_process'
 import { randomBytes } from 'crypto'
 import { once } from 'events'
@@ -11,9 +11,13 @@ import type { EngineServer } from './llamaClient'
 import { engineDir, engineExe, localModelFiles, type ModelPaths } from './localModels'
 import { t } from '../system/i18n'
 import { getSettings } from '../system/settings'
+import { freeModelsAfterMs } from '../../shared/idle'
 import { UnreachableError } from './errors'
 
-const IDLE_MS = Number(process.env.GAMEMATE_ENGINE_IDLE_MS) || 5 * 60_000
+// How long an engine stays up after its last request: the player's setting, unless a developer
+// sets GAMEMATE_ENGINE_IDLE_MS.
+const idleMs = (): number =>
+  Number(process.env.GAMEMATE_ENGINE_IDLE_MS) || freeModelsAfterMs(getSettings().freeModelsAfter)
 const START_TIMEOUT_MS = 180_000
 // Enough for GameMate's prompts, a screenshot and a few looked-up pages, without reserving the
 // model's full (very large) context in graphics memory.
@@ -306,7 +310,7 @@ class EngineSlot {
     } finally {
       this.busy--
       if (this.busy === 0) {
-        this.idleTimer = setTimeout(() => void this.stop(), IDLE_MS)
+        this.idleTimer = setTimeout(() => void this.stop(), idleMs())
         this.idleTimer.unref()
       }
     }
@@ -380,6 +384,11 @@ export function stopCommentaryEngine(): Promise<void> {
 // The model the main engine has loaded right now, if any.
 export function runningModel(): string | null {
   return main.running()
+}
+
+// The same for the comment writer.
+export function runningCommentaryModel(): string | null {
+  return commentary.running()
 }
 
 // Whether the running engines were started the way the settings ask now (a different place for

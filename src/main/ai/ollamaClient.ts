@@ -6,10 +6,18 @@ import type { ModelInfo } from '../../shared/types'
 import { t } from '../system/i18n'
 import { UnreachableError } from './errors'
 import { requestSignal, throwIfStopped } from './stop'
+import { getSettings } from '../system/settings'
+import { freeModelsAfterMs } from '../../shared/idle'
 export type { ModelInfo }
 
 const OLLAMA_URL = 'http://127.0.0.1:11434'
 const REQUEST_TIMEOUT_MS = 120_000
+
+// How long Ollama keeps the model loaded after a request: the same wait as GameMate's own models.
+export function keepAlive(seconds: unknown): string {
+  return `${freeModelsAfterMs(seconds) / 1000}s`
+}
+const keepAliveNow = (): string => keepAlive(getSettings().freeModelsAfter)
 
 // Models GameMate has used this session, so it can free them when it quits.
 const usedModels = new Set<string>()
@@ -140,14 +148,20 @@ export async function chatOnce(
   if (!onText) {
     const data = await request<ChatResponse>('/api/chat', {
       method: 'POST',
-      body: JSON.stringify({ model, messages, stream: false, ...rest }),
+      body: JSON.stringify({
+        model,
+        messages,
+        stream: false,
+        keep_alive: keepAliveNow(),
+        ...rest
+      }),
       signal
     })
     return data.message
   }
   const res = await send('/api/chat', {
     method: 'POST',
-    body: JSON.stringify({ model, messages, stream: true, ...rest }),
+    body: JSON.stringify({ model, messages, stream: true, keep_alive: keepAliveNow(), ...rest }),
     signal
   })
   if (!res.body) throw new Error(t('errors.ollama.noAnswer'))
@@ -177,7 +191,7 @@ export async function preloadModel(model: string): Promise<void> {
   await fetch(`${OLLAMA_URL}/api/generate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model }),
+    body: JSON.stringify({ model, keep_alive: keepAliveNow() }),
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
   })
 }

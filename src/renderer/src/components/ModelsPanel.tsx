@@ -5,6 +5,7 @@ import { formatSize, useHelperModel } from '../hooks/useLocalModels'
 import { LINKS } from '../constants'
 import { ExternalLink, Field, Section, Toggle } from './ui'
 import { t } from '../i18n'
+import { FREE_MODELS_AFTER, type FreeModelsAfter } from '../../../shared/idle'
 
 export function Progress({ value }: { value: number }): React.JSX.Element {
   return (
@@ -280,6 +281,19 @@ function ModelsPanel({
             checked={settings.saveGraphicsMemory}
             onChange={(on) => update({ saveGraphicsMemory: on })}
           />
+        </Field>
+        <Field label={t('modelsPanel.freeModelsAfter')} help={t('modelsPanel.freeModelsAfterHelp')}>
+          <select
+            value={settings.freeModelsAfter}
+            onChange={(e) => update({ freeModelsAfter: Number(e.target.value) as FreeModelsAfter })}
+            aria-label={t('modelsPanel.freeModelsAfter')}
+          >
+            {FREE_MODELS_AFTER.map((seconds) => (
+              <option key={seconds} value={seconds}>
+                {t(`modelsPanel.freeModelsAfterOption.${seconds}`)}
+              </option>
+            ))}
+          </select>
         </Field>
       </Section>
 

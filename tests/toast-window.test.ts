@@ -105,6 +105,15 @@ describe('the comment pop-up window', () => {
     expect(open()).toHaveLength(1)
   })
 
+  it('closes 30 seconds after the comment goes away, by default', () => {
+    toast.showToast('Nice find!', 1)
+    toast.toastReady()
+    vi.advanceTimersByTime(29_000)
+    expect(open()).toHaveLength(1)
+    vi.advanceTimersByTime(2_000)
+    expect(open()).toHaveLength(0)
+  })
+
   it('stays open while the natural voice is still speaking', () => {
     toast.sayInToast(say)
     toast.toastReady()

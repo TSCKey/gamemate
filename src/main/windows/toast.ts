@@ -1,11 +1,11 @@
 // Small pop-up that shows the companion's comments over the game without taking focus,
 // so the player's keyboard and mouse stay in the game. GameMate's natural voice also speaks from
-// this window. It is opened when there is something to show or say, and closed again after a few
-// quiet minutes, so its page and the voice model don't stay in memory while nothing happens.
+// this window. It is opened when there is something to show or say, and closed again once quiet
+// for as long as the player's setting says, so its page and the voice model don't stay in memory while nothing happens.
 import { app, BrowserWindow, screen, type WebContents } from 'electron'
 import { getSettings } from '../system/settings'
 import type { SayRequest } from '../../shared/types'
-import { idleTimer } from '../../shared/idle'
+import { freeModelsAfterMs, idleTimer } from '../../shared/idle'
 import { foregroundFillsDisplay } from './fullscreen'
 
 const WIDTH = 400
@@ -13,7 +13,6 @@ const MIN_HEIGHT = 60
 const MAX_HEIGHT = 200
 const MARGIN = 16
 const VISIBLE_MS = 8_000
-const IDLE_MS = 5 * 60_000
 
 let toast: BrowserWindow | null = null
 let hideTimer: NodeJS.Timeout | null = null
@@ -28,7 +27,12 @@ let quitting = false
 let alsoBusy: () => boolean = () => false
 let stopAlso: () => void = () => {}
 
-const idle = idleTimer(IDLE_MS, closeToast, () => speaking || !!toast?.isVisible() || alsoBusy())
+// The natural voice's model lives in this window, so it closes when the models are freed.
+const idle = idleTimer(
+  () => freeModelsAfterMs(getSettings().freeModelsAfter),
+  closeToast,
+  () => speaking || !!toast?.isVisible() || alsoBusy()
+)
 
 // How the window is opened once it is needed.
 export function setUpToast(

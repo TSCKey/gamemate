@@ -92,7 +92,19 @@ describe('every translation', () => {
   const SAME = /^(GameMate|Gemini|Ollama|Steam|Minecraft|Modrinth|\{\{\w+\}\}( \w+)?|[^\p{L}]*)$/u
   // Words a language writes exactly like English.
   const SAME_WORDS: Partial<Record<LanguageCode, string[]>> = {
-    fr: ['⏸ Pause', 'Modpack', '✦ Auto', 'Gemini (cloud)', 'Volume', 'Observation', 'Expressive'],
+    fr: [
+      '⏸ Pause',
+      'Modpack',
+      '✦ Auto',
+      'Gemini (cloud)',
+      'Volume',
+      'Observation',
+      'Expressive',
+      '1 minute',
+      '2 minutes',
+      '5 minutes',
+      '15 minutes'
+    ],
     de: ['Modpack', 'Wiki: {{wiki}}', 'Updates', 'Status', '📷 Screenshot', 'Normal', 'Text'],
     es: ['Modpack', 'Wiki: {{wiki}}', 'General', 'Normal'],
     pt: ['Modpack', 'Wiki: {{wiki}}', 'Volume', 'Normal'],
