@@ -44,7 +44,11 @@ export interface OfficialGame {
   // About how often the game is patched: newer posts are expected, so an older newest post is
   // pointed out as possibly out of date.
   patchEveryDays: number
+  // Empty for a well-known game whose official news GameMate can't read (see gap): questions
+  // that name it are then told plainly that there is no official source.
   sources: OfficialSource[]
+  // Why a game has no sources, for whoever adds one later.
+  gap?: string
 }
 
 const steam = (appId: number, priority: 1 | 2 | 3 = 2): OfficialSource => ({
@@ -162,6 +166,19 @@ export const OFFICIAL_GAMES: OfficialGame[] = [
       }
     ]
   },
+  // Well-known games without a feed or page GameMate can read.
+  {
+    names: /^fortnite$/i,
+    patchEveryDays: 14,
+    sources: [],
+    gap: 'fortnite.com/news is built by scripts in the browser and has no feed; not on Steam'
+  },
+  {
+    names: /^2xko$/i,
+    patchEveryDays: 30,
+    sources: [],
+    gap: 'not on Steam; no patch-notes feed found yet'
+  },
   // Games whose studios post their patch notes as Steam announcements.
   ...(
     [
@@ -207,10 +224,12 @@ const steamAppOf = (id: string): number | null => {
 // question (by name). Null when it has none: its wiki is then the only source.
 export function officialSourcesFor(game: { id?: string; name: string }): OfficialGame | null {
   const appId = game.id ? steamAppOf(game.id) : null
+  // Launchers add marks to some names ("Overwatch® 2").
+  const name = game.name.replace(/[™®©]/g, '').replace(/\s+/g, ' ').trim()
   const entry =
-    OFFICIAL_GAMES.find((g) => g.names.test(game.name.trim())) ??
+    OFFICIAL_GAMES.find((g) => g.names.test(name)) ??
     (appId ? OFFICIAL_GAMES.find((g) => g.steamAppId === appId) : undefined)
-  if (entry) return entry
+  if (entry) return entry.sources.length ? entry : null
   return appId ? steamOnly(appId) : null
 }
 

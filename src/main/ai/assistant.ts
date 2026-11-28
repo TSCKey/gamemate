@@ -488,7 +488,8 @@ async function prefetchOfficial(
   intent: SearchIntent
 ): Promise<OfficialPrefetch> {
   const target = officialTarget(ctx, question)
-  if (!target || !TIME_SENSITIVE.has(intent)) return { target, result: null }
+  // A game without official sources (named in the question) has nothing to read.
+  if (!target?.game.sources.length || !TIME_SENSITIVE.has(intent)) return { target, result: null }
   const timeout = new Promise<null>((resolve) =>
     setTimeout(() => resolve(null), PREFETCH_OFFICIAL_MS)
   )
@@ -560,7 +561,7 @@ function sourceMaterial(
         ? { game: official.target.game, result: official.result }
         : null,
     // Only said when official lookups could have run.
-    noOfficialSources: officialAllowed(ctx) && !official.target
+    noOfficialSources: officialAllowed(ctx) && !official.target?.game.sources.length
   })
   if (!text) return null
   const more = [
@@ -589,7 +590,7 @@ async function officialNewsTool(
   } else {
     target = officialTarget(ctx, '')
   }
-  if (!target) {
+  if (!target?.game.sources.length) {
     return `GameMate knows no official news source for ${asked || ctx.game.name}. Say you couldn't check the official patch notes${ctx.search ? ', or call web_search' : ''}; don't guess.`
   }
   const result = await readOfficialFor(ctx, target.game)

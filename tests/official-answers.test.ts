@@ -146,6 +146,18 @@ describe('answers about the latest patch', () => {
     expect(own.sources?.some((s) => s.url.startsWith('https://wiki.test/'))).toBe(true)
   })
 
+  it("say a named game has no official source, instead of using the current game's", async () => {
+    steam()
+    const reply = await ask(
+      { engine, game, webLookup: true },
+      question('What are the latest Fortnite patch notes?')
+    )
+    expect(reply.sources ?? []).toEqual([])
+    const system = seen.messages[0].map((m) => m.content).join('\n')
+    expect(system).toMatch(/no official news source for Fortnite/)
+    expect(vi.mocked(fetch)).not.toHaveBeenCalled()
+  })
+
   it("don't wait for a web search when the official notes answer", async () => {
     steam()
     await ask(
