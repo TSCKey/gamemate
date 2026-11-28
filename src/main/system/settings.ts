@@ -100,6 +100,8 @@ const DEFAULTS: Settings = {
   commentaryModel: false,
   geminiModel: '',
   webLookup: false,
+  // Part of online lookups: read games' official news and patch notes too.
+  officialLookups: true,
   webSearch: false,
   detailedAnswers: false,
   language: '',
@@ -274,6 +276,7 @@ export function updateSettings(patch: unknown): Settings {
   }
   if (typeof p.webLookup === 'boolean') next.webLookup = p.webLookup
   if (typeof p.webSearch === 'boolean') next.webSearch = p.webSearch
+  if (typeof p.officialLookups === 'boolean') next.officialLookups = p.officialLookups
   if (typeof p.detailedAnswers === 'boolean') next.detailedAnswers = p.detailedAnswers
   if (typeof p.geminiConsent === 'boolean') next.geminiConsent = p.geminiConsent
   if (typeof p.closeToTray === 'boolean') next.closeToTray = p.closeToTray

@@ -10,6 +10,7 @@ import {
   lookupWiki,
   prefetchWiki,
   searchTerms,
+  type WikiLookup,
   type WikiSite,
   type WikiSource
 } from '../games/wiki'
@@ -21,6 +22,21 @@ import { t } from '../system/i18n'
 import { languageInfo, type LanguageCode } from '../../shared/languages'
 import { throwIfStopped } from './stop'
 import { BoundedCache } from '../../shared/boundedCache'
+import { readOfficial, type OfficialResult } from '../games/official'
+import { officialStore } from '../games/officialCache'
+import { officialGameNamed, officialSourcesFor, type OfficialGame } from '../games/officialSources'
+import {
+  briefing,
+  detectIntent,
+  focusTerms,
+  longDate,
+  officialPassage,
+  rankPassages,
+  selectPassages,
+  TIME_SENSITIVE,
+  type Passage,
+  type SearchIntent
+} from './searchPipeline'
 export type { AnsweredBy }
 
 // Stops a confused model from looping on tool calls forever.
@@ -35,6 +51,8 @@ const WEB_INTENT =
   /\b(meta|tier ?lists?|current(ly)?|right now|nowadays|latest|newest|recent(ly)?|this (season|patch|update)|seasons? \d+|patch(es)?|updates?|nerf(s|ed)?|buff(s|ed)?|reddit|community|trending|popular|pros?|news|release date|best (builds?|loadouts?|teams?|comps?|heroes|hero|characters?|weapons?|decks?|class(es)?|agents?|legends?|picks?))\b/i
 // How long that search may hold up the answer.
 const PREFETCH_SEARCH_MS = 15_000
+// How long reading the game's official news and patch notes may hold up the answer.
+const PREFETCH_OFFICIAL_MS = 6_000
 const CRAFTING_INTENT = /\b(craft\w*|recipes?|make|made|build|create|need for)\b/i
 // Questions that want a map rather than a picture of the place.
 const MAP_INTENT = /\b(maps?|where (?:is|are)|location of|how (?:do i|to) get to)\b/i
@@ -63,6 +81,8 @@ export interface AssistantContext {
   observations?: string[]
   // Allow looking things up online (the game's wiki, mod pages).
   webLookup: boolean
+  // With webLookup: also read the game's official news and patch notes (on unless turned off).
+  officialLookups?: boolean
   // The player prefers long, detailed answers over short, direct ones.
   detailed?: boolean
   // Web search through Gemini with Google Search (only with the player's consent and key).
@@ -157,7 +177,7 @@ function systemPrompt(ctx: AssistantContext): string {
   const playing = game.minecraft?.edition ? `Minecraft ${game.minecraft.edition}` : game.name
   return [
     'You are GameMate, a friendly AI companion that helps people while they play video games.',
-    `The player is playing ${playing}.`,
+    `The player is playing ${playing}. Today is ${longDate(Date.now())}.`,
     `If the player asks about a different game, help with that game just as well: never say you can only help with ${playing}.${ctx.webLookup ? ` For facts about another game, call game_wiki with its name (not wiki_lookup, which only covers ${playing}).` : ''}`,
     ...(ctx.detailed ? DETAILED_STYLE : DIRECT_STYLE),
     answerLanguageRule(ctx.language ?? 'en', ctx.webLookup && !!ctx.game.wiki),
@@ -166,6 +186,9 @@ function systemPrompt(ctx: AssistantContext): string {
     'When the user attaches a screenshot, it shows their screen right now: base your answer on what is actually visible in it, and say so if something is unclear or not visible.',
     minecraftRules(ctx),
     wikiRules(ctx),
+    officialAllowed(ctx)
+      ? 'For questions about the latest patch, update, balance changes (nerfs and buffs) or news, call official_news: answer from the official posts, name the patch or version and its date, and say plainly when nothing official was found.'
+      : '',
     ctx.search
       ? 'When the wiki has no answer, or the question is about what is current (the meta, tier lists, the latest patch or season, nerfs and buffs) or what players recommend (strategies, builds, tips), call web_search with a short query that names the game.'
       : '',
@@ -264,11 +287,35 @@ const MOD_INFO_TOOL: LlmTool = {
   }
 }
 
+const OFFICIAL_TOOL: LlmTool = {
+  name: 'official_news',
+  description:
+    "Read a game's official patch notes and news (the studio's site and its Steam announcements), newest first, with their dates: for the latest patch or update, nerfs and buffs, and what changed.",
+  parameters: {
+    type: 'object',
+    properties: {
+      game: {
+        type: 'string',
+        description: 'Name of the game, e.g. "VALORANT" (leave out for the game being played)'
+      },
+      topic: {
+        type: 'string',
+        description: 'What changed that the player asks about, e.g. "Jett" (optional)'
+      }
+    },
+    required: []
+  }
+}
+
+const officialAllowed = (ctx: AssistantContext): boolean =>
+  ctx.webLookup && ctx.officialLookups !== false
+
 function toolsFor(ctx: AssistantContext): LlmTool[] {
   const mc = ctx.game.minecraft
   return [
     ...(mc?.recipeVersion ? RECIPE_TOOLS : []),
     ...(ctx.webLookup && ctx.game.wiki ? [wikiTool(ctx)] : []),
+    ...(officialAllowed(ctx) ? [OFFICIAL_TOOL] : []),
     ...(ctx.webLookup ? [OTHER_GAME_TOOL] : []),
     ...(mc?.modpack ? [MODPACK_TOOL] : []),
     ...(mc?.modpack && ctx.webLookup ? [MOD_INFO_TOOL] : []),
@@ -378,28 +425,183 @@ function prefetchRecipes(ctx: AssistantContext, question: string, out: Collected
 
 // Reads the wiki page the question is clearly about before asking the AI, saving it a whole
 // lookup round. Slow wikis are skipped; the AI can still call wiki_lookup itself.
-async function prefetchPage(
+async function prefetchPages(ctx: AssistantContext, question: string): Promise<WikiLookup[]> {
+  const site = ctx.game.wiki
+  if (!ctx.webLookup || !site || !question.trim()) return []
+  const timeout = new Promise<[]>((resolve) => setTimeout(() => resolve([]), PREFETCH_WIKI_MS))
+  return Promise.race([prefetchWiki(site, question, ctx.game.name).catch(() => []), timeout])
+}
+
+interface OfficialTarget {
+  game: OfficialGame
+  name: string
+}
+
+const titleCase = (name: string): string => name.replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase())
+
+// The game whose official sources fit a question: one it names ("the latest VALORANT patch"),
+// else the game it is about.
+function officialTarget(ctx: AssistantContext, question: string): OfficialTarget | null {
+  if (!officialAllowed(ctx)) return null
+  const own =
+    ctx.game.official !== undefined
+      ? ctx.game.official
+      : officialSourcesFor({ id: ctx.game.id, name: ctx.game.name })
+  const named = officialGameNamed(question)
+  if (named && named.game !== own) return { game: named.game, name: titleCase(named.name) }
+  return own ? { game: own, name: ctx.game.name } : null
+}
+
+// Reads the official news and patch notes. Logs how many posts came back, never the question.
+async function readOfficialFor(
+  ctx: AssistantContext,
+  game: OfficialGame
+): Promise<OfficialResult | null> {
+  try {
+    const result = await readOfficial(game, { signal: ctx.signal, store: officialStore })
+    const failed = result.failed.length ? `; failed: ${result.failed.join('; ')}` : ''
+    console.info(
+      `Official sources read (${result.posts.length} posts${result.stale ? ', saved copies' : ''}${failed})`
+    )
+    return result
+  } catch (error) {
+    throwIfStopped(ctx.signal)
+    console.warn('Official sources failed:', error instanceof Error ? error.message : error)
+    return null
+  }
+}
+
+interface OfficialPrefetch {
+  target: OfficialTarget | null
+  result: OfficialResult | null
+}
+
+// For questions about what's current, reads the game's official posts before asking the AI. A
+// slow site is skipped; the AI can still call official_news.
+async function prefetchOfficial(
   ctx: AssistantContext,
   question: string,
-  out: Collected
-): Promise<string | null> {
-  const site = ctx.game.wiki
-  if (!ctx.webLookup || !site || !question.trim()) return null
-  const timeout = new Promise<[]>((resolve) => setTimeout(() => resolve([]), PREFETCH_WIKI_MS))
-  const pages = await Promise.race([
-    prefetchWiki(site, question, ctx.game.name).catch(() => []),
-    timeout
-  ])
-  if (!pages.length) return null
-  for (const page of pages) {
-    addSource(out, page.source)
-    if (page.source) addPagePicture(ctx, out, site, page.source.title)
+  intent: SearchIntent
+): Promise<OfficialPrefetch> {
+  const target = officialTarget(ctx, question)
+  if (!target || !TIME_SENSITIVE.has(intent)) return { target, result: null }
+  const timeout = new Promise<null>((resolve) =>
+    setTimeout(() => resolve(null), PREFETCH_OFFICIAL_MS)
+  )
+  return { target, result: await Promise.race([readOfficialFor(ctx, target.game), timeout]) }
+}
+
+function wikiPassage(page: WikiLookup): Passage | null {
+  if (!page.source) return null
+  return {
+    origin: 'wiki',
+    title: page.source.title,
+    url: page.source.url,
+    site: page.source.wiki,
+    published: null,
+    version: null,
+    patchNotes: false,
+    priority: 3,
+    // Without the "From the … page" line: the source is named separately.
+    text: page.text.replace(/^From the .*? page ".*?":\n\n/, '')
   }
-  const texts = pages.map((page) => page.text).join('\n\n')
-  const more = ctx.search
-    ? 'call wiki_lookup for a different page, or web_search for current or community information'
-    : 'call wiki_lookup if you need a different page'
-  return `GameMate looked these wiki pages up for this question (the player hasn't seen them; use them only if they fit the question, and ${more}):\n\n${texts}`
+}
+
+// Records an official post the answer used, with its date and version for the player.
+function addOfficialSource(out: Collected, passage: Passage): void {
+  addSource(out, {
+    title: passage.title,
+    url: passage.url,
+    wiki: passage.site,
+    license: '',
+    official: true,
+    ...(passage.published ? { published: passage.published } : {}),
+    ...(passage.version ? { version: passage.version } : {})
+  })
+}
+
+// Ranks what was read for the question (official posts and wiki pages), keeps the best few
+// passages, and writes them up for the AI with their dates.
+function sourceMaterial(
+  ctx: AssistantContext,
+  question: string,
+  intent: SearchIntent,
+  pages: WikiLookup[],
+  official: OfficialPrefetch,
+  out: Collected
+): string | null {
+  const focus = focusTerms(question, official.target?.name ?? ctx.game.name)
+  const passages = [
+    ...(official.result?.posts ?? []).map(officialPassage),
+    ...pages.map(wikiPassage).filter((p): p is Passage => p !== null)
+  ]
+  const selection = selectPassages(rankPassages(passages, intent, focus), focus)
+  const site = ctx.game.wiki
+  for (const passage of selection.passages) {
+    if (passage.origin === 'official') {
+      addOfficialSource(out, passage)
+    } else {
+      addSource(out, pages.find((p) => p.source?.url === passage.url)?.source ?? null)
+      if (site) addPagePicture(ctx, out, site, passage.title)
+    }
+  }
+  const text = briefing({
+    gameName: official.target?.name ?? ctx.game.name,
+    intent,
+    selection,
+    official:
+      official.target && official.result
+        ? { game: official.target.game, result: official.result }
+        : null,
+    // Only said when official lookups could have run.
+    noOfficialSources: officialAllowed(ctx) && !official.target
+  })
+  if (!text) return null
+  const more = [
+    ctx.game.wiki && ctx.webLookup ? 'wiki_lookup for a different page' : '',
+    officialAllowed(ctx) ? 'official_news for other official posts' : '',
+    ctx.search ? 'web_search for current or community information' : ''
+  ].filter(Boolean)
+  return more.length ? `${text}\n\nIf these don't answer it, call ${more.join(', or ')}.` : text
+}
+
+// The official_news tool: the newest official posts for the game, or the one named.
+async function officialNewsTool(
+  ctx: AssistantContext,
+  out: Collected,
+  asked: string,
+  topic: string
+): Promise<string> {
+  if (!officialAllowed(ctx)) return 'Official lookups are turned off.'
+  let target: OfficialTarget | null
+  if (asked) {
+    const game = officialGameNamed(asked)?.game ?? officialSourcesFor({ name: asked })
+    const own = officialTarget(ctx, '')
+    target = game ? { game, name: own?.game === game ? own.name : asked } : null
+  } else {
+    target = officialTarget(ctx, '')
+  }
+  if (!target) {
+    return `GameMate knows no official news source for ${asked || ctx.game.name}. Say you couldn't check the official patch notes${ctx.search ? ', or call web_search' : ''}; don't guess.`
+  }
+  const result = await readOfficialFor(ctx, target.game)
+  const asks = topic ? detectIntent(topic) : 'general'
+  const intent: SearchIntent = TIME_SENSITIVE.has(asks) ? asks : 'patch_notes'
+  const focus = focusTerms(topic, target.name)
+  const selection = selectPassages(
+    rankPassages((result?.posts ?? []).map(officialPassage), intent, focus),
+    focus,
+    { max: 3 }
+  )
+  for (const passage of selection.passages) addOfficialSource(out, passage)
+  return (
+    briefing({
+      gameName: target.name,
+      intent,
+      selection,
+      official: result ? { game: target.game, result } : null
+    }) ?? `Nothing official was found for ${target.name}.`
+  )
 }
 
 // The search GameMate runs before asking the AI, for questions about what's current or what
@@ -463,7 +665,7 @@ function withoutToolText(text: string): string {
 }
 
 const TOOL_NAMES =
-  /\b(web_search|wiki_lookup|game_wiki|minecraft_recipe|minecraft_search_items|modpack_mods|mod_info)\b/
+  /\b(web_search|wiki_lookup|game_wiki|official_news|minecraft_recipe|minecraft_search_items|modpack_mods|mod_info)\b/
 const plain = (text: string): string =>
   text
     .toLowerCase()
@@ -525,6 +727,8 @@ async function runTool(
         if (result.source) addPagePicture(ctx, out, site, result.source.title)
         return result.text
       }
+      case 'official_news':
+        return officialNewsTool(ctx, out, arg('game'), arg('topic'))
       case 'modpack_mods':
         return mc?.modpack ? searchMods(mc.modpack, arg('query')) : 'No modpack in use.'
       case 'web_search': {
@@ -589,13 +793,27 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
     recipeArt: [],
     asked: []
   }
-  // Recipes, or the wiki page the question is about, and a web search for what's current.
+  // Recipes, or the wiki page the question is about; the game's official posts when the
+  // question is about what's current; and a web search for what's current. A question about
+  // the latest patch that the official notes answer needs no web search.
+  const intent = detectIntent(question)
   const recipes = prefetchRecipes(ctx, question, out)
-  const [page, web] = await Promise.all([
-    recipes ? null : prefetchPage(ctx, question, out),
-    prefetchSearch(ctx, question, out)
+  const officialTask = prefetchOfficial(ctx, question, intent)
+  const webTask = (async (): Promise<string | null> => {
+    if (intent === 'patch_notes' || intent === 'latest_update') {
+      const official = await officialTask
+      if (official.result?.posts.length && !official.result.stale) return null
+    }
+    return prefetchSearch(ctx, question, out)
+  })()
+  const [pages, official, web] = await Promise.all([
+    recipes ? Promise.resolve([]) : prefetchPages(ctx, question),
+    officialTask,
+    webTask
   ])
-  for (const known of [recipes ?? page, web]) {
+  throwIfStopped(ctx.signal)
+  const material = recipes ? null : sourceMaterial(ctx, question, intent, pages, official, out)
+  for (const known of [recipes ?? material, web]) {
     if (known) messages.splice(messages.length - 1, 0, { role: 'system', content: known })
   }
   throwIfStopped(ctx.signal)
