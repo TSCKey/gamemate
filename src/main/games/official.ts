@@ -79,7 +79,11 @@ function attr(xml: string, name: string, attribute: string): string {
 
 function isoDate(value: string | number | undefined | null): string | null {
   if (value === undefined || value === null || value === '') return null
-  const date = typeof value === 'number' ? new Date(value) : new Date(value.trim())
+  // A date without a time ("November 16, 2026") is that day, wherever the player is.
+  const text = typeof value === 'string' ? value.trim() : ''
+  const dayOnly = text && !/\d:\d/.test(text) && !/^\d{4}-\d{2}-\d{2}$/.test(text)
+  const date =
+    typeof value === 'number' ? new Date(value) : new Date(dayOnly ? `${text} UTC` : text)
   return Number.isNaN(date.getTime()) ? null : date.toISOString()
 }
 
@@ -303,7 +307,7 @@ export function extractArticle(html: string): {
 export function extractEntries(
   html: string,
   method: { entry: string; title: string; date: string }
-): { title: string; published: string | null; text: string }[] {
+): { title: string; published: string | null; text: string; anchor: string | null }[] {
   const starts = [...html.matchAll(new RegExp(`<div\\b[^>]*class="${method.entry}\\b[^"]*"`, 'g'))]
   return starts.map((start, i) => {
     const chunk = html.slice(start.index, starts[i + 1]?.index ?? html.length)
@@ -314,7 +318,9 @@ export function extractEntries(
     const title = sanitizeSourceText(textOf(method.title), 200)
     let text = postText(chunk)
     if (title && text.startsWith(title)) text = text.slice(title.length).trim()
-    return { title, published: isoDate(textOf(method.date)), text }
+    // The post's own place on the page, so its link opens at it.
+    const anchor = /\bid="([\w-]{1,80})"/.exec(chunk.slice(0, 600))?.[1] ?? null
+    return { title, published: isoDate(textOf(method.date)), text, anchor }
   })
 }
 
@@ -396,9 +402,12 @@ async function readSource(
     }
     case 'html-entries': {
       const entries = extractEntries(await get(method.url, FEED_FRESH_MS), method)
-      return entries
-        .slice(0, POSTS_PER_SOURCE)
-        .map((entry) => post(source, { ...entry, url: method.url }))
+      return entries.slice(0, POSTS_PER_SOURCE).map((entry) =>
+        post(source, {
+          ...entry,
+          url: entry.anchor ? `${method.url}#${entry.anchor}` : method.url
+        })
+      )
     }
   }
 }
@@ -440,7 +449,11 @@ async function minecraftPosts(
   )
   const base = 'https://launchercontent.mojang.com/v2/'
   const posts: OfficialPost[] = []
-  for (const entry of entries.slice(0, POSTS_PER_SOURCE)) {
+  // The newest posts are often all snapshots: the release players have is always included.
+  const listed = entries.slice(0, POSTS_PER_SOURCE - 1)
+  const release = newest.find((e) => e.type === 'release')
+  if (release && !listed.includes(release)) listed.push(release)
+  for (const entry of listed) {
     const url = new URL(entry.contentPath, base).toString()
     let html = entry.shortText ?? ''
     if (newest.includes(entry)) {

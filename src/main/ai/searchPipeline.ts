@@ -206,11 +206,29 @@ const INTENT_WORDS = new Set(
   release meta tier list best strongest week right now`.split(/\s+/)
 )
 
+// Question words in GameMate's other languages written in Latin letters, which say nothing about
+// what changed. (Searching is by English names, so these would only match by accident.)
+const OTHER_QUESTION_WORDS = new Set(
+  `was hat sich ist sind wie wer wo im neuesten neueste letzten aktuellen geandert ndert ge
+  der die das den dem und mit von fur bei auf zum zur ein eine
+  quoi quel quelle quels quelles est sont dans dernier derniere nouveau nouvelle le la les des du
+  pour avec sur qui que une change changements
+  que cual cuales es son en el los las del ultimo ultima nuevo nueva para con sobre cambio
+  cambios ha
+  qual quais foi sao no na os as do da ultima mudou mudancas para com sobre um uma
+  cosa quale quali sono nel nella il lo gli della ultimo ultima nuovo nuova per con cambiato`.split(
+    /\s+/
+  )
+)
+
 // What the question is about, beyond its kind and the game's name: "what changed for Jett in
 // the latest patch" → ["jett"].
 export function focusTerms(question: string, gameName: string): string[] {
   const game = new Set(searchTerms(gameName))
-  return searchTerms(question).filter((w) => !INTENT_WORDS.has(w) && !game.has(w) && w.length > 2)
+  const plain = question.normalize('NFD').replace(/\p{Diacritic}/gu, '')
+  return searchTerms(plain).filter(
+    (w) => !INTENT_WORDS.has(w) && !OTHER_QUESTION_WORDS.has(w) && !game.has(w) && w.length > 2
+  )
 }
 
 // ── Passages ─────────────────────────────────────────────────────────────────────────────────
@@ -229,6 +247,10 @@ export interface Passage {
   priority: number
   text: string
 }
+
+// A test version most players don't have: a snapshot, pre-release, beta or test server.
+const PREVIEW =
+  /\b(snapshot|pre-?release|release candidate|beta|ptr|public test|experimental|test server)\b/i
 
 export function officialPassage(post: OfficialPost): Passage {
   return {
@@ -252,9 +274,10 @@ export function ageInDays(iso: string | null, now: number): number | null {
   return Number.isNaN(at) ? null : Math.max(0, Math.floor((now - at) / DAY_MS))
 }
 
+// How many of the focus words a text has, as whole words ("jett", not "that" for "hat").
 const mentions = (text: string, focus: string[]): number => {
-  const lower = text.toLowerCase()
-  return focus.filter((f) => lower.includes(f)).length
+  const words = new Set(text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
+  return focus.filter((f) => words.has(f) || words.has(`${f}s`) || words.has(`${f}'s`)).length
 }
 
 // How well a passage fits the question. For what's current, official and recent beats old and
@@ -276,6 +299,8 @@ export function scorePassage(
       score += age === null ? 0 : Math.max(0, 3 - Math.min(3, age / 30))
       if (intent === 'patch_notes' && passage.patchNotes) score += 2
       if (intent !== 'patch_notes' && !passage.patchNotes) score += 0.5
+      // The release players have beats a newer test version.
+      if (PREVIEW.test(passage.title)) score -= 3
     }
   } else {
     score = timely ? 2 : 5

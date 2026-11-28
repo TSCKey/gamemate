@@ -435,6 +435,8 @@ async function prefetchPages(ctx: AssistantContext, question: string): Promise<W
 interface OfficialTarget {
   game: OfficialGame
   name: string
+  // The question names this game, and it isn't the one being played.
+  other: boolean
 }
 
 const titleCase = (name: string): string => name.replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase())
@@ -448,8 +450,10 @@ function officialTarget(ctx: AssistantContext, question: string): OfficialTarget
       ? ctx.game.official
       : officialSourcesFor({ id: ctx.game.id, name: ctx.game.name })
   const named = officialGameNamed(question)
-  if (named && named.game !== own) return { game: named.game, name: titleCase(named.name) }
-  return own ? { game: own, name: ctx.game.name } : null
+  if (named && named.game !== own) {
+    return { game: named.game, name: titleCase(named.name), other: true }
+  }
+  return own ? { game: own, name: ctx.game.name, other: false } : null
 }
 
 // Reads the official news and patch notes. Logs how many posts came back, never the question.
@@ -531,9 +535,11 @@ function sourceMaterial(
   out: Collected
 ): string | null {
   const focus = focusTerms(question, official.target?.name ?? ctx.game.name)
+  // A question about another game doesn't need the current game's wiki.
+  const wikiPages = official.target?.other ? [] : pages
   const passages = [
     ...(official.result?.posts ?? []).map(officialPassage),
-    ...pages.map(wikiPassage).filter((p): p is Passage => p !== null)
+    ...wikiPages.map(wikiPassage).filter((p): p is Passage => p !== null)
   ]
   const selection = selectPassages(rankPassages(passages, intent, focus), focus)
   const site = ctx.game.wiki
@@ -577,7 +583,9 @@ async function officialNewsTool(
   if (asked) {
     const game = officialGameNamed(asked)?.game ?? officialSourcesFor({ name: asked })
     const own = officialTarget(ctx, '')
-    target = game ? { game, name: own?.game === game ? own.name : asked } : null
+    target = game
+      ? { game, name: own?.game === game ? own.name : asked, other: own?.game !== game }
+      : null
   } else {
     target = officialTarget(ctx, '')
   }

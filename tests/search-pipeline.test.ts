@@ -8,6 +8,7 @@ import {
   focusTerms,
   freshnessNotes,
   rankPassages,
+  scorePassage,
   selectPassages,
   type Passage
 } from '../src/main/ai/searchPipeline'
@@ -82,6 +83,12 @@ describe('what a question is about', () => {
       'jett'
     ])
     expect(focusTerms('latest patch notes', 'Overwatch')).toEqual([])
+    expect(focusTerms('Was hat sich für Jett im neuesten Patch geändert?', 'VALORANT')).toEqual([
+      'jett'
+    ])
+    expect(
+      focusTerms("Qu'est-ce qui a changé pour Jett dans le dernier patch ?", 'VALORANT')
+    ).toEqual(['jett'])
   })
 })
 
@@ -116,6 +123,49 @@ describe('ranking and merging', () => {
       'Winter Festival',
       'Patch 2.4'
     ])
+  })
+
+  it('prefers the release players have over a newer test version', () => {
+    const release = official({
+      title: 'Minecraft: Java Edition 26.3',
+      url: 'https://example.test/26-3',
+      version: '26.3',
+      published: daysAgo(74)
+    })
+    const pre = official({
+      title: 'Minecraft 26.4 Pre-Release 2',
+      url: 'https://example.test/pre',
+      version: '26.4-pre-2',
+      published: daysAgo(1)
+    })
+    const snapshot = official({
+      title: 'Minecraft 26.4 Snapshot 10',
+      url: 'https://example.test/snap',
+      version: null,
+      published: daysAgo(11)
+    })
+    expect(rankPassages([pre, snapshot, release], 'latest_update', [], NOW)[0].version).toBe('26.3')
+  })
+
+  it('matches what was asked as whole words', () => {
+    const that = official({
+      title: 'Patch 2.6',
+      url: 'https://example.test/2-6',
+      version: '2.6',
+      text: 'Now that the map is fixed.'
+    })
+    // "that" doesn't count as "hat"; "map" does.
+    expect(scorePassage(that, 'patch_notes', ['hat'], NOW)).toBeLessThan(
+      scorePassage(that, 'patch_notes', ['map'], NOW)
+    )
+    expect(
+      scorePassage(
+        that,
+        'patch_notes',
+        ['maps'].map((w) => w.slice(0, -1)),
+        NOW
+      )
+    ).toBe(scorePassage(that, 'patch_notes', ['map'], NOW))
   })
 
   it('prefers the passage about the thing asked about', () => {

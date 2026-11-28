@@ -115,7 +115,10 @@ describe('pages', () => {
       'Example Retail Patch Notes – November 16, 2026',
       'Example Retail Patch Notes – November 5, 2026'
     ])
-    expect(entries[0].published).toMatch(/^2026-11-1[56]/)
+    // The day the page gives, wherever the player is.
+    expect(entries[0].published).toBe('2026-11-16T00:00:00.000Z')
+    expect(entries[0].anchor).toBe('patch-2026-11-16')
+    expect(entries[1].anchor).toBeNull()
     expect(entries[0].text).toContain('Nova: Dash cooldown reduced to 10s')
     expect(entries[0].text).not.toContain('Fixed a crash')
   })
@@ -276,6 +279,32 @@ describe('reading a game', () => {
     expect(result.posts.find((p) => p.version === '26.2')?.text).toBe('An older release.')
     const asked = fake.mock.calls.map(([url]) => url as string)
     expect(asked).not.toContain('https://launchercontent.mojang.com/v2/javaPatchNotes/26-2.json')
+  })
+
+  it('keeps the newest Minecraft release even behind many snapshots', async () => {
+    const minecraft = officialSourcesFor({ name: 'Minecraft' })!
+    const snapshots = Array.from({ length: 8 }, (_, i) => ({
+      title: `Minecraft 26.4 Snapshot ${i + 1}`,
+      version: `26.4-snap-${i + 1}`,
+      type: 'snapshot',
+      contentPath: `javaPatchNotes/snap-${i + 1}.json`,
+      date: `2026-11-${String(10 + i).padStart(2, '0')}T10:00:00.000Z`
+    }))
+    const release = {
+      title: 'Minecraft: Java Edition 26.3',
+      version: '26.3',
+      type: 'release',
+      contentPath: 'javaPatchNotes/26-3.json',
+      date: '2026-09-15T11:23:02.000Z'
+    }
+    sites({
+      'https://launchercontent.mojang.com/v2/javaPatchNotes.json': JSON.stringify({
+        entries: [...snapshots, release]
+      })
+    })
+    const result = await readOfficial(minecraft, { store: store() })
+    expect(result.posts.map((p) => p.version)).toContain('26.3')
+    expect(result.posts.length).toBeLessThanOrEqual(6)
   })
 
   it("reads Dota 2's patch list, newest first, skipping odd names", async () => {

@@ -96,6 +96,56 @@ describe('answers about the latest patch', () => {
     })
   })
 
+  it("leave out the current game's wiki when the question names another game", async () => {
+    // The current game's wiki has a page called Jett; VALORANT's site is down.
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        if (url.endsWith('/robots.txt')) return new Response('User-agent: *\nAllow: /\n')
+        if (!url.startsWith('https://wiki.test/')) return new Response('down', { status: 404 })
+        const params = new URL(url).searchParams
+        return params.get('prop') === 'extracts'
+          ? Response.json({ query: { pages: [{ title: 'Jett', extract: 'Jett is a villager.' }] } })
+          : Response.json({ query: { pages: [{ title: 'Jett' }] } })
+      })
+    )
+    const reply = await ask(
+      {
+        engine,
+        game: {
+          name: 'Minecraft',
+          wiki: {
+            name: 'Test Wiki',
+            api: 'https://wiki.test/api.php',
+            articlePath: 'https://wiki.test/w/$1',
+            license: ''
+          }
+        },
+        webLookup: true
+      },
+      question('What changed for Jett in the latest VALORANT patch?')
+    )
+    expect(reply.sources?.some((s) => s.url.startsWith('https://wiki.test/'))).not.toBe(true)
+    // Without the named game, the same question does read the wiki.
+    const own = await ask(
+      {
+        engine,
+        game: {
+          name: 'Minecraft',
+          wiki: {
+            name: 'Test Wiki',
+            api: 'https://wiki.test/api.php',
+            articlePath: 'https://wiki.test/w/$1',
+            license: ''
+          }
+        },
+        webLookup: true
+      },
+      question('What changed for Jett in the latest patch?')
+    )
+    expect(own.sources?.some((s) => s.url.startsWith('https://wiki.test/'))).toBe(true)
+  })
+
   it("don't wait for a web search when the official notes answer", async () => {
     steam()
     await ask(
