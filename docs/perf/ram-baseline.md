@@ -139,3 +139,49 @@ after use plus 5 minutes idle is 643 MB.
 - **llama-server is only GameMate's while GameMate runs:** it sits in a Windows job object that
   closes it whenever GameMate exits, even after a crash or a kill. It never outlives the app; no
   Ollama runner was used.
+
+## After: models freed 30 seconds after their last use (commit ab10caf)
+
+The new setting **Free the models' memory after** in Settings → Models, default 30 seconds,
+replaces the fixed 5 minutes. It covers:
+
+- the built-in engine, both the main model and the comment writer;
+- Ollama, through `keep_alive`;
+- Whisper;
+- the pop-up window, and with it the natural voice;
+- the kill-feed reader.
+
+The Windows OCR helper (Rocket League) keeps its own 5 minutes; it is about 40 MB.
+
+Same scenario, same PC, same settings, median of 3 runs. Private working set, MB.
+
+| Stage | Before (5 min) | After (30 s) | Main | Renderers | GPU | Utility | External |
+|---|---|---|---|---|---|---|---|
+| 1. Fresh idle (30 s) | 167 | 164 | 47 | 59 | 54 | 7 | 0 |
+| 2a. After panels | 208 | 205 | 48 | 69 | 76 | 7 | 0 |
+| 2b. After chat | 1,670 | 1,691 | 56 | 72 | 78 | 7 | 1,477 |
+| 2c. After voice input | 2,340 | 901 | 52 | 775 | 62 | 14 | 0 |
+| 2d. After voice output | 3,232 | 1,088 | 53 | 959 | 62 | 13 | 0 |
+| 2e. After overlay/toast | 3,229 | 1,091 | 54 | 951 | 67 | 13 | 0 |
+| 2f. After companion | 3,479 | 475 | 323 | 75 | 63 | 13 | 0 |
+| 2g. After language switch | 3,467 | 448 | 270 | 76 | 89 | 13 | 0 |
+| **4. Idle 30 s after use** | **3,431** | **227** | 76 | 75 | 63 | 13 | 0 |
+| 5. Idle +5 min | 182 | 207 | 58 | 72 | 62 | 13 | 0 |
+
+Runs at stage 4: 227 / 226 / 230. Runs at stage 5: 207 / 132 / 208.
+Working set at stage 4: 5,210 → 646 MB.
+
+- **Each model now leaves within about 30 s of its last use:**
+  - at 2c, llama-server has already stopped;
+  - at 2f, the voices are gone;
+  - at stage 4, only the kill-feed reader's leftovers remain in the main process (76 MB against
+    47 MB at start).
+- **Stage 4 minus stage 1 is +63 MB**, down from +3.26 GB.
+- **In run 1, the AI engine started when the in-game window opened (2e)**, which explains
+  2,204 MB in that run against 1,091 and 1,083 in the others. My best guess is a key press that
+  reached the in-game window, which takes focus when it opens and starts the model at the first
+  key press; this was not confirmed. Runs 2 and 3 did not do it.
+- **Reloading costs time:** checked by hand, the engine started again in 3.1-5.3 s, and a whole
+  answer with the wiki took about 9 s. Whisper and the natural voice loaded again on their next
+  use and spoke or transcribed as before. With the wait set to 5 minutes, the engine was still
+  loaded 40 s after an answer.
