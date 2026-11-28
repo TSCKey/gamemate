@@ -1067,6 +1067,19 @@ kbd {
   color: #e6ffec;
 }
 
+/* The game's own news or patch notes, not a community page. */
+.source-badge {
+  display: inline-block;
+  margin-inline-end: 4px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--accent-text);
+  background: var(--accent);
+}
+
 /* Floating Alt+Space window */
 
 html.is-overlay,

@@ -14,6 +14,7 @@
     "ifYouTurnOnOnline": "If you turn on online lookups:",
     "whenAQuestionIsAbout": "When a question is about something in a game, GameMate sends the topic (for example \"Ender Dragon\") to that game's wiki, and for Minecraft mods the mod's name to Modrinth. Your question itself is not sent.",
     "gamemateDownloadsThePageAnd": "GameMate downloads the page and its pictures to show them to you. The wikis see your IP address, like any website you visit, and handle it under their own privacy policies.",
+    "officialPagesToo": "For questions about the latest patch, update or news, GameMate also downloads the game's official news pages (its website and its Steam announcements). Only the page is requested, never your question.",
     "youCanTurnLookupsOff": "You can turn lookups off any time here or in Settings → Privacy & legal.",
     "turnOnLookups": "Turn on lookups",
     "whichAiAnswers": "Which AI answers",
@@ -44,6 +45,7 @@
     "lookThingsUp": "Look things up",
     "lookThingsUpOnline": "Look things up online",
     "letsTheAiReadYour": "Lets the AI read your game's wiki (and Modrinth for Minecraft mods) when it isn't sure, for things like bosses, items or building a Nether portal. Only the topic is sent, and answers link to the page and can show its pictures, like maps.",
+    "officialNews": "Official patch notes and news",
     "searchTheWeb": "Search the web",
     "letsTheAiSearchThe": "Lets the AI search the web with Google (through Gemini) for patches, strategies and tips the wiki doesn’t cover. Only the search query is sent.",
     "searchesTheWebWithGoogle": "Searches the web with Google for what the wiki doesn’t cover. Needs Gemini: turn it on and add your key above first.",
@@ -55,7 +57,12 @@
     "onThisPc": "On this PC ({{name}})",
     "geminiAddAKeyFirst": "Gemini (add a key first)",
     "getOneAt": "Get one at <link>aistudio.google.com</link>. GameMate checks it with Google before saving it.",
-    "save": "Save"
+    "save": "Save",
+    "officialNewsHelp": "With online lookups on, questions about the latest patch, update or balance changes are answered from the game's own patch notes and announcements (its website and Steam), with their date. Nothing about your question is sent.",
+    "savedPatchNotes": "Saved patch notes",
+    "savedPatchNotesHelp": "GameMate keeps the official news it read on this PC for up to 60 days, so answers still work offline and say how old the notes are. Delete my data also clears them.",
+    "clearPatchNotes": "Clear saved patch notes",
+    "patchNotesCleared": "Cleared"
   },
   "answeredByLabel": {
     "onThisPc": "💻 On this PC"
@@ -332,7 +339,9 @@
     "default": "Default"
   },
   "sources": {
-    "source": "Source:"
+    "source": "Source:",
+    "official": "Official",
+    "published": "published {{date}}"
   },
   "voicePanel": {
     "remove": "Remove",
@@ -732,7 +741,8 @@
     "fighting": {
       "beginner": "Who is good for beginners?",
       "better": "How do I get better at this?"
-    }
+    },
+    "latestPatch": "What changed in the latest patch?"
   },
   "featureChoices": {
     "title": "Get the full GameMate experience",
@@ -741,7 +751,7 @@
     "games": "Find my games",
     "gamesHelp": "Reads Steam, Epic Games, Battle.net, Riot and your CurseForge modpacks on this PC, and the name of the program in front while you play. Only game names go to wiki.gg and Fandom.",
     "lookups": "Look things up online",
-    "lookupsHelp": "Only the topic of a question goes to the game's wiki (and Modrinth for mods).",
+    "lookupsHelp": "Only the topic of a question goes to the game's wiki (and Modrinth for mods); for the latest patch, GameMate reads the game's official news pages.",
     "voice": "Ask by voice",
     "voiceHelp": "Downloads speech recognition ({{size}} MB). Your speech is turned into text on this PC.",
     "voiceHelpNoSize": "Downloads speech recognition. Your speech is turned into text on this PC.",

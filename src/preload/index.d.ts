@@ -60,6 +60,8 @@ export interface Api {
   openSource: (url: string) => Promise<void>
   // Deletes the key, AI and speech models, companion log and settings stored by GameMate.
   deleteData: () => Promise<void>
+  // Forgets the official news and patch notes GameMate saved.
+  clearOfficialCache: () => Promise<void>
   // Opens the folder with GameMate's log file.
   openLogs: () => Promise<void>
   // Opens the folder with the third-party notices and their license texts.

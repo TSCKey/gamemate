@@ -8,6 +8,8 @@ import { handle } from '../system/security'
 import { getSettings, setGames, termsAccepted, updateSettings } from '../system/settings'
 import { discoverWiki, findWikiCandidates, findWikiForGame } from '../games/wiki'
 import { t } from '../system/i18n'
+import { officialSourcesFor } from '../games/officialSources'
+import { clearOfficialCache } from '../games/officialCache'
 
 // What the game menus and settings need to know about each game.
 function gamesState(): GamesState {
@@ -20,6 +22,7 @@ function gamesState(): GamesState {
         name: g.name,
         wiki: g.wiki?.name ?? null,
         examples: g.examples,
+        official: officialSourcesFor(g) !== null,
         launcher: saved?.launcher ?? 'builtin',
         competitive: Boolean(g.competitive),
         exe: saved?.exe ?? null
@@ -132,6 +135,8 @@ export function registerGameHandlers(): void {
       current: origin(c.site.articlePath) === current
     }))
   })
+  // "Clear saved patch notes" in Settings.
+  handle('official:clear-cache', () => clearOfficialCache())
   handle('modpacks:list', () => (getSettings().deviceConsent ? cachedModpackList() : []))
   handle('modpacks:current', async (): Promise<ModpackSummary | null> => {
     const pack = await currentModpack()

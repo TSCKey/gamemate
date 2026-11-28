@@ -107,7 +107,13 @@ function App(): React.JSX.Element {
   const screenCount = sources.filter((s) => s.type === 'screen').length
   const game = games?.games.find((g) => g.id === settings?.currentGame)
   // The game's example questions, in the player's language.
-  const suggestions = (game?.examples ?? []).map((key) => t(key))
+  const suggestions = [
+    ...(game?.examples ?? []),
+    // Games with official patch notes also suggest asking about the latest one.
+    ...(game?.official && settings?.webLookup && settings.officialLookups
+      ? ['gameExamples.latestPatch']
+      : [])
+  ].map((key) => t(key))
   // Ollama problems only matter to players who use Ollama.
   const usesOllama = settings?.localBackend === 'ollama' && !onGemini
   const shownError = error ?? (usesOllama ? modelError : null)

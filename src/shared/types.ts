@@ -215,6 +215,8 @@ export interface GameInfo {
   // The game's wiki, if GameMate knows one.
   wiki: string | null
   examples: [string, string]
+  // GameMate knows where the game's official news and patch notes are.
+  official: boolean
   // Where it was found ('builtin' for Minecraft).
   launcher: GameLauncher | 'builtin'
   // Ranked online game: AI help during matches may break its rules.

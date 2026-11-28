@@ -14,6 +14,7 @@
     "ifYouTurnOnOnline": "Se attivi le consultazioni online:",
     "whenAQuestionIsAbout": "Quando una domanda riguarda qualcosa di un gioco, GameMate invia l'argomento (per esempio «Ender Dragon») alla wiki di quel gioco e, per le mod di Minecraft, il nome della mod a Modrinth. La tua domanda in sé non viene inviata.",
     "gamemateDownloadsThePageAnd": "GameMate scarica la pagina e le sue immagini per mostrartele. Le wiki vedono il tuo indirizzo IP, come ogni sito che visiti, e lo trattano secondo le proprie informative sulla privacy.",
+    "officialPagesToo": "Per le domande sull'ultima patch, sull'ultimo aggiornamento o sulle novità, GameMate scarica anche le pagine di notizie ufficiali del gioco (il sito e gli annunci su Steam). Viene richiesta solo la pagina, mai la tua domanda.",
     "youCanTurnLookupsOff": "Puoi disattivare le consultazioni in qualsiasi momento qui o in Impostazioni → Privacy e note legali.",
     "turnOnLookups": "Attiva le consultazioni",
     "whichAiAnswers": "Quale IA risponde",
@@ -44,6 +45,7 @@
     "lookThingsUp": "Cerca informazioni",
     "lookThingsUpOnline": "Cerca informazioni online",
     "letsTheAiReadYour": "Permette all'IA di leggere la wiki del tuo gioco (e Modrinth per le mod di Minecraft) quando non è sicura, per esempio su boss, oggetti o su come costruire un portale per il Nether. Viene inviato solo l'argomento; le risposte rimandano alla pagina e possono mostrarne le immagini, come le mappe.",
+    "officialNews": "Note della patch e notizie ufficiali",
     "searchTheWeb": "Cerca sul web",
     "letsTheAiSearchThe": "Permette all'IA di cercare sul web con Google (tramite Gemini) patch, strategie e consigli che la wiki non copre. Viene inviata solo la ricerca.",
     "searchesTheWebWithGoogle": "Cerca sul web con Google ciò che la wiki non copre. Richiede Gemini: attivalo e aggiungi prima la tua chiave qui sopra.",
@@ -55,7 +57,12 @@
     "onThisPc": "Su questo PC ({{name}})",
     "geminiAddAKeyFirst": "Gemini (aggiungi prima una chiave)",
     "getOneAt": "Puoi ottenerne una su <link>aistudio.google.com</link>. GameMate la verifica con Google prima di salvarla.",
-    "save": "Salva"
+    "save": "Salva",
+    "officialNewsHelp": "Con le consultazioni online attive, le domande sull'ultima patch, sull'ultimo aggiornamento o sulle modifiche al bilanciamento ricevono risposta dalle note della patch e dagli annunci del gioco stesso (il sito e Steam), con la loro data. Non viene inviato nulla della tua domanda.",
+    "savedPatchNotes": "Note della patch salvate",
+    "savedPatchNotesHelp": "GameMate conserva su questo PC le notizie ufficiali lette per un massimo di 60 giorni, così le risposte funzionano anche offline e dicono quanto sono vecchie le note. Anche «Elimina i miei dati» le cancella.",
+    "clearPatchNotes": "Cancella le note della patch salvate",
+    "patchNotesCleared": "Cancellate"
   },
   "answeredByLabel": {
     "onThisPc": "💻 Su questo PC"
@@ -335,7 +342,9 @@
     "default": "Predefinita"
   },
   "sources": {
-    "source": "Fonte:"
+    "source": "Fonte:",
+    "official": "Ufficiale",
+    "published": "pubblicato il {{date}}"
   },
   "voicePanel": {
     "remove": "Rimuovi",
@@ -735,7 +744,8 @@
     "fighting": {
       "beginner": "Chi è adatto ai principianti?",
       "better": "Come miglioro in questo gioco?"
-    }
+    },
+    "latestPatch": "Cosa è cambiato nell'ultima patch?"
   },
   "featureChoices": {
     "title": "Scopri l'esperienza completa di GameMate",
@@ -744,7 +754,7 @@
     "games": "Trova i miei giochi",
     "gamesHelp": "Legge Steam, Epic Games, Battle.net, Riot e i tuoi modpack di CurseForge su questo PC, e il nome del programma in primo piano mentre giochi. Solo i nomi dei giochi vengono inviati a wiki.gg e Fandom.",
     "lookups": "Cerca informazioni online",
-    "lookupsHelp": "Solo l'argomento di una domanda viene inviato alla wiki del gioco (e a Modrinth per le mod).",
+    "lookupsHelp": "Solo l'argomento di una domanda va alla wiki del gioco (e a Modrinth per le mod); per l'ultima patch, GameMate legge le pagine di notizie ufficiali del gioco.",
     "voice": "Chiedi a voce",
     "voiceHelp": "Scarica il riconoscimento vocale ({{size}} MB). La tua voce viene trasformata in testo su questo PC.",
     "voiceHelpNoSize": "Scarica il riconoscimento vocale. La tua voce viene trasformata in testo su questo PC.",
