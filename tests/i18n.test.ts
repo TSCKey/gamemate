@@ -103,12 +103,13 @@ describe('every translation', () => {
       '1 minute',
       '2 minutes',
       '5 minutes',
-      '15 minutes'
+      '15 minutes',
+      'mod'
     ],
     de: ['Modpack', 'Wiki: {{wiki}}', 'Updates', 'Status', '📷 Screenshot', 'Normal', 'Text'],
-    es: ['Modpack', 'Wiki: {{wiki}}', 'General', 'Normal'],
-    pt: ['Modpack', 'Wiki: {{wiki}}', 'Volume', 'Normal'],
-    it: ['Modpack', 'Wiki: {{wiki}}', 'Gemini (cloud)', 'Volume', '📷 Screenshot']
+    es: ['Modpack', 'Wiki: {{wiki}}', 'General', 'Normal', 'ritual', 'mod'],
+    pt: ['Modpack', 'Wiki: {{wiki}}', 'Volume', 'Normal', 'item', 'ritual', 'mod'],
+    it: ['Modpack', 'Wiki: {{wiki}}', 'Gemini (cloud)', 'Volume', '📷 Screenshot', 'mod']
   }
 
   for (const { code } of LANGUAGES.filter((l) => l.code !== 'en')) {

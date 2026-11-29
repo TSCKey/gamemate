@@ -9,6 +9,7 @@ import type {
   GamesState,
   LocalModelStatus,
   ModelInfo,
+  ModIndexStatus,
   ModpackSummary,
   RunningApp,
   SayRequest,
@@ -102,6 +103,10 @@ export interface Api {
     list: () => Promise<ModpackSummary[]>
     // The pack GameMate is using now (chosen, or the one running), if any.
     current: () => Promise<ModpackSummary | null>
+    // Reading the pack's mod files on this PC: how far it is, read them again, forget them.
+    indexStatus: () => Promise<ModIndexStatus>
+    rebuildIndex: () => Promise<void>
+    clearIndex: () => Promise<void>
   }
   // Models for the built-in engine: download (resolves when done), cancel, delete.
   localModels: {

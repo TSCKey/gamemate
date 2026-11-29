@@ -38,6 +38,8 @@ import {
   type Passage,
   type SearchIntent
 } from './searchPipeline'
+import type { PackAnswer } from '../games/mods/service'
+import { packMaterial, packToolText } from './packMaterial'
 export type { AnsweredBy }
 
 // Stops a confused model from looping on tool calls forever.
@@ -92,6 +94,8 @@ export interface AssistantContext {
   signal?: AbortSignal
   // The player's games, with their wikis, for questions that name one of them.
   library?: { id: string; name: string; wiki?: WikiSite }[]
+  // Searches the files of the modpack in use (games/mods/service.ts), when there is one.
+  modpackSearch?: (question: string, signal?: AbortSignal) => Promise<PackAnswer>
 }
 
 let asking = 0
@@ -108,12 +112,12 @@ function minecraftRules(ctx: AssistantContext): string {
   const pack = mc.modpack
   if (pack) {
     rules.push(
-      `The player uses the modpack "${pack.name}"${pack.loader ? ` (${pack.loader})` : ''} with ${pack.mods.length} mods, so there are items, blocks and mechanics that aren't in plain Minecraft. Call modpack_mods to check whether a mod is installed${ctx.webLookup ? ', and mod_info to read what a mod does and how to start with it' : ''}.`
+      `The player uses the modpack "${pack.name}"${pack.loader ? ` (${pack.loader})` : ''} with ${pack.mods.length} mods, so there are items, blocks and mechanics that aren't in plain Minecraft. ${ctx.modpackSearch ? "For anything from a mod (items, rituals, machines, multiblocks, how to progress), use the pack data GameMate gives below, or call modpack_search: it reads the player's installed mod files, so it is exact for their versions. " : ''}Call modpack_mods to check whether a mod is installed${ctx.webLookup ? ', and mod_info to read what a mod does and how to start with it' : ''}.`
     )
   }
   if (mc.recipeVersion) {
     rules.push(
-      `For any question about crafting or what an item is made of, ALWAYS call minecraft_recipe first (unless the recipe is already given below) and answer only from the recipe data; never guess a recipe.${pack ? ' The recipe data covers plain Minecraft only: for items from mods say you don’t have their recipe instead of guessing, and remember the modpack may change some recipes.' : ''}`,
+      `For any question about crafting or what an item is made of, ALWAYS call minecraft_recipe first (unless the recipe is already given below) and answer only from the recipe data; never guess a recipe.${pack ? ` The recipe data covers plain Minecraft only: for items from mods ${ctx.modpackSearch ? 'use modpack_search' : 'say you don’t have their recipe instead of guessing'}, and remember the modpack may change some recipes.` : ''}`,
       'GameMate shows the player each recipe you look up as a crafting grid picture, so do not write out the rows. Answer recipe questions in one or two sentences that only restate the recipe data (ingredients, amounts, whether a crafting table is needed); do not add any other facts.'
     )
   }
@@ -275,6 +279,19 @@ const MODPACK_TOOL: LlmTool = {
   }
 }
 
+const MODPACK_SEARCH_TOOL: LlmTool = {
+  name: 'modpack_search',
+  description:
+    "Search the player's installed modpack files for anything from a mod: an item, block, mob, ritual, spell, machine, multiblock or progression step. Returns its mod and version, its recipes (including the mod's own kinds, such as rituals), its guide-book page and what the pack changes.",
+  parameters: {
+    type: 'object',
+    properties: {
+      query: { type: 'string', description: 'What to look for, e.g. "afrit crystallizer ritual"' }
+    },
+    required: ['query']
+  }
+}
+
 const MOD_INFO_TOOL: LlmTool = {
   name: 'mod_info',
   description:
@@ -316,6 +333,7 @@ function toolsFor(ctx: AssistantContext): LlmTool[] {
     ...(ctx.webLookup && ctx.game.wiki ? [wikiTool(ctx)] : []),
     ...(officialAllowed(ctx) ? [OFFICIAL_TOOL] : []),
     ...(ctx.webLookup ? [OTHER_GAME_TOOL] : []),
+    ...(mc?.modpack && ctx.modpackSearch ? [MODPACK_SEARCH_TOOL] : []),
     ...(mc?.modpack ? [MODPACK_TOOL] : []),
     ...(mc?.modpack && ctx.webLookup ? [MOD_INFO_TOOL] : []),
     // Not while Google has paused searches (quota used up): it could only fail.
@@ -693,7 +711,7 @@ function withoutToolText(text: string): string {
 }
 
 const TOOL_NAMES =
-  /\b(web_search|wiki_lookup|game_wiki|official_news|minecraft_recipe|minecraft_search_items|modpack_mods|mod_info)\b/
+  /\b(web_search|wiki_lookup|game_wiki|official_news|minecraft_recipe|minecraft_search_items|modpack_search|modpack_mods|mod_info)\b/
 const plain = (text: string): string =>
   text
     .toLowerCase()
@@ -713,7 +731,10 @@ export function isNonAnswer(text: string, asked: string[] = []): boolean {
 }
 
 function addSource(out: Collected, source: WikiSource | null): void {
-  if (source && !out.sources.some((s) => s.url === source.url)) out.sources.push(source)
+  // A thing from the modpack may have no page to link to: then its name tells it apart.
+  const same = (s: WikiSource): boolean =>
+    source!.url ? s.url === source!.url : s.title === source!.title && s.wiki === source!.wiki
+  if (source && !out.sources.some(same)) out.sources.push(source)
 }
 
 async function runTool(
@@ -757,6 +778,13 @@ async function runTool(
       }
       case 'official_news':
         return officialNewsTool(ctx, out, arg('game'), arg('topic'))
+      case 'modpack_search': {
+        if (!mc?.modpack || !ctx.modpackSearch) return 'No modpack in use.'
+        const found = await ctx.modpackSearch(arg('query'), ctx.signal)
+        for (const source of packMaterial(found, mc.modpack.name)?.sources ?? [])
+          addSource(out, source)
+        return packToolText(found, mc.modpack.name)
+      }
       case 'modpack_mods':
         return mc?.modpack ? searchMods(mc.modpack, arg('query')) : 'No modpack in use.'
       case 'web_search': {
@@ -824,13 +852,31 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
   // Recipes, or the wiki page the question is about, plus the game's official posts; and a web
   // search for what's current. Official posts are one more source, never instead of the others.
   const recipes = prefetchRecipes(ctx, question, out)
-  const [found, web] = await Promise.all([
+  // In a modpack, the pack's own mod files are read first (local and exact for its versions).
+  const pack = ctx.game.minecraft?.modpack
+  const [found, web, packFound] = await Promise.all([
     recipes ? Promise.resolve(null) : searchFor(ctx, question),
-    prefetchSearch(ctx, question, out)
+    prefetchSearch(ctx, question, out),
+    pack && ctx.modpackSearch && question.trim()
+      ? ctx.modpackSearch(question, ctx.signal).catch((error: unknown) => {
+          throwIfStopped(ctx.signal)
+          console.warn('Modpack search failed:', error instanceof Error ? error.message : error)
+          return null
+        })
+      : Promise.resolve(null)
   ])
   throwIfStopped(ctx.signal)
-  const material = recipes || !found ? null : sourceMaterial(ctx, found, out)
-  for (const known of [recipes ?? material, web]) {
+  const fromPack = packFound && pack ? packMaterial(packFound, pack.name) : null
+  // Something from a mod: plain Minecraft's wiki doesn't know it.
+  const modThing = fromPack !== null && packFound!.findings[0]?.mod?.id !== 'minecraft'
+  if (fromPack) {
+    console.info(
+      `Modpack search: ${packFound!.findings.map((f) => f.kind).join(', ')} in ${packFound!.ms} ms`
+    )
+    for (const source of fromPack.sources) addSource(out, source)
+  }
+  const material = recipes || !found || modThing ? null : sourceMaterial(ctx, found, out)
+  for (const known of [fromPack?.text ?? null, recipes ?? material, web]) {
     if (known) messages.splice(messages.length - 1, 0, { role: 'system', content: known })
   }
   throwIfStopped(ctx.signal)

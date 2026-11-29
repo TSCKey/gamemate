@@ -12,7 +12,7 @@
     "turnOnWebSearch": "Activer la recherche web",
     "cancel": "Annuler",
     "ifYouTurnOnOnline": "Si vous activez les recherches en ligne :",
-    "whenAQuestionIsAbout": "Quand une question porte sur un élément d’un jeu, GameMate envoie le sujet (par exemple « Ender Dragon ») au wiki de ce jeu, et pour les mods Minecraft le nom du mod à Modrinth. Votre question elle-même n’est pas envoyée.",
+    "whenAQuestionIsAbout": "Lorsqu'une question porte sur un élément d'un jeu, GameMate envoie le sujet (par exemple « Ender Dragon ») au wiki de ce jeu et, pour les mods Minecraft, le sujet au wiki propre au mod et le nom du mod à Modrinth. Pour relier vos mods à leurs pages, les empreintes de vos fichiers de mods sont envoyées à Modrinth. Votre question elle-même n'est pas envoyée.",
     "gamemateDownloadsThePageAnd": "GameMate télécharge la page et ses images pour vous les montrer. Les wikis voient votre adresse IP, comme tout site que vous visitez, et la traitent selon leur propre politique de confidentialité.",
     "officialPagesToo": "Quand vous posez une question sur un jeu, GameMate télécharge aussi, en plus de son wiki, les pages d'actualités officielles du jeu (son site et ses annonces Steam). Seule la page est demandée, jamais votre question.",
     "youCanTurnLookupsOff": "Vous pouvez désactiver les recherches à tout moment ici ou dans Paramètres → Confidentialité et mentions légales.",
@@ -168,7 +168,19 @@
     "usingModpack_other": "{{pack}} utilisé, {{count}} mods.",
     "mods_one": "{{count}} mod",
     "mods_many": "{{count}} de mods",
-    "mods_other": "{{count}} mods"
+    "mods_other": "{{count}} mods",
+    "modIndex": "Lire mes mods pour des réponses exactes",
+    "modIndexHelp": "GameMate lit les noms, recettes et livres de guide contenus dans les fichiers de mods de votre modpack sur ce PC, pour que les réponses sur les objets, rituels et machines soient exactes pour vos versions. Rien n'est envoyé.",
+    "modIndexOffHelp": "Désactivé : les réponses sur les mods utilisent seulement ce qui est en ligne.",
+    "modIndexNoPack": "Lancez un modpack ou choisissez-en un ci-dessus.",
+    "modIndexReading": "Lecture de vos mods… {{done}} sur {{total}}.",
+    "modIndexReady_one": "{{count}} mod lu, {{size}} enregistrés.",
+    "modIndexReady_other": "{{count}} mods lus, {{size}} enregistrés.",
+    "modIndexReady_many": "{{count}} mods lus, {{size}} enregistrés.",
+    "modIndexFailed": "Certains fichiers n'ont pas pu être lus. Essayez « Relire ».",
+    "modIndexNotYet": "Pas encore lu : cela se fait en arrière-plan pendant que le pack est utilisé.",
+    "modIndexRebuild": "Relire",
+    "modIndexClear": "Oublier ce qui a été lu"
   },
   "generalPanel": {
     "runningFromSourceCodeUpdates": "Exécuté depuis le code source : les mises à jour viennent de git.",
@@ -353,7 +365,20 @@
   "sources": {
     "source": "Source :",
     "official": "Officiel",
-    "published": "publié le {{date}}"
+    "published": "publié le {{date}}",
+    "pack": "Votre modpack",
+    "kinds": {
+      "item": "objet",
+      "block": "bloc",
+      "entity": "créature",
+      "ritual": "rituel",
+      "process": "procédé de machine",
+      "multiblock": "multibloc",
+      "guide": "livre de guide",
+      "advancement": "progrès",
+      "mod": "mod",
+      "concept": "terme du jeu"
+    }
   },
   "voicePanel": {
     "remove": "Supprimer",

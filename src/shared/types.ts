@@ -182,6 +182,8 @@ export interface Settings {
   games: SavedGame[]
   // Minecraft modpack: 'auto' (the one running), '' (none) or a pack's folder.
   minecraftModpack: string
+  // Read the modpack's mod files (names, recipes, guide books) on this PC for exact answers.
+  modpackIndex: boolean
 }
 
 // ── Games and wikis ─────────────────────────────────────────────────────────────────────────
@@ -238,6 +240,16 @@ export interface RunningApp {
   title: string
 }
 
+// How far GameMate is with reading the modpack's mod files (Settings → Games).
+export interface ModIndexStatus {
+  state: 'off' | 'missing' | 'building' | 'ready' | 'failed'
+  mods: number
+  // What the saved index takes on disk, for every pack.
+  bytes: number
+  progress?: { done: number; total: number }
+  builtAt?: number
+}
+
 export interface ModpackSummary {
   name: string
   path: string
@@ -265,6 +277,9 @@ export interface WikiSource {
   official?: boolean
   published?: string
   version?: string
+  // Found in the player's own modpack (its mod files): the mod, its installed version and what
+  // the thing is ('item', 'ritual', 'multiblock', …). The link is the mod's wiki or page, or ''.
+  pack?: { mod: string; version: string; kind: string }
 }
 
 // A crafting recipe as a grid of ingredient labels (null = empty slot).
