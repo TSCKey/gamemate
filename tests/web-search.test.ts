@@ -526,7 +526,10 @@ describe('keyless search', () => {
       documentType: 'news',
       content: '',
       sections: [
-        { heading: 'Jett', text: 'Old changes to Jett from two thousand twenty-two, long ago, when her dash still worked differently.' }
+        {
+          heading: 'Jett',
+          text: 'Old changes to Jett from two thousand twenty-two, long ago, when her dash still worked differently.'
+        }
       ],
       extractionMethod: 'readability' as const
     }))
