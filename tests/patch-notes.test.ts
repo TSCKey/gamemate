@@ -32,7 +32,7 @@ describe('the patch notes', () => {
   it('are bundled with the app in the player’s language', () => {
     const notes = allPatchNotes('de')
     expect(notes[0].version).toBe(version)
-    expect(notes[0].markdown).toContain('acht Sprachen')
+    expect(notes[0].markdown).toContain('Antworten aus den Mods deines Modpacks')
   })
 })
 
