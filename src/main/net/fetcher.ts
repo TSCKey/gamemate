@@ -5,6 +5,7 @@
 // Last-Modified). Only the address is sent, with a User-Agent that names GameMate and nothing
 // about the player.
 import { BoundedCache } from '../../shared/boundedCache'
+import { checkPublicUrl, UnsafeUrlError, type Resolver } from './safeUrl'
 
 export const USER_AGENT = 'GameMate/1.0 (https://github.com/TSCKey/gamemate)'
 // The name robots.txt files can use for GameMate.
@@ -55,7 +56,14 @@ export interface FetchOptions {
   store?: PageStore
   // Off only for robots.txt itself.
   robots?: boolean
+  // For addresses GameMate didn't choose itself (search results): the address and every redirect
+  // must be a public HTTPS page (net/safeUrl.ts) that robots.txt allows.
+  guard?: boolean
+  // For tests: how host names are looked up when guarding.
+  resolve?: Resolver
 }
+
+const MAX_REDIRECTS = 5
 
 export interface Fetched {
   url: string
@@ -148,6 +156,7 @@ export async function politeFetch(url: string, options: FetchOptions = {}): Prom
   const { signal, store = memoryStore } = options
   const target = new URL(url)
   if (target.protocol !== 'https:') throw new FetchError('only https pages are fetched')
+  if (options.guard) await checkPublicUrl(url, options.resolve)
   const stored = store.get(url)
   if (stored && options.freshMs && Date.now() - stored.at < options.freshMs) {
     return { url, text: stored.text, fetchedAt: stored.at, fromCache: true, stale: false }
@@ -175,12 +184,21 @@ export async function politeFetch(url: string, options: FetchOptions = {}): Prom
     const timeout = AbortSignal.timeout(options.timeoutMs ?? TIMEOUT_MS)
     let res: Response
     try {
-      res = await fetch(url, {
-        headers,
-        signal: signal ? AbortSignal.any([timeout, signal]) : timeout
-      })
+      res = options.guard
+        ? await guardedFetch(
+            url,
+            headers,
+            signal ? AbortSignal.any([timeout, signal]) : timeout,
+            options
+          )
+        : await fetch(url, {
+            headers,
+            signal: signal ? AbortSignal.any([timeout, signal]) : timeout
+          })
     } catch (error) {
       if (stopped(signal)) throw signal?.reason
+      // A refused address or redirect is final.
+      if (error instanceof UnsafeUrlError || error instanceof FetchError) throw error
       lastError = error
       await abortable(timing.backoffMs * 2 ** attempt, signal)
       continue
@@ -202,7 +220,8 @@ export async function politeFetch(url: string, options: FetchOptions = {}): Prom
           : {})
       }
       store.set(url, page)
-      return { url, text, fetchedAt: page.at, fromCache: false, stale: false }
+      // After redirects, the page's own address.
+      return { url: res.url || url, text, fetchedAt: page.at, fromCache: false, stale: false }
     }
     await res.body?.cancel().catch(() => undefined)
     lastError = new FetchError(`${target.host} returned ${res.status}`, res.status)
@@ -217,6 +236,30 @@ export async function politeFetch(url: string, options: FetchOptions = {}): Prom
   throw lastError instanceof FetchError
     ? lastError
     : new FetchError(`${target.host} couldn't be reached`)
+}
+
+// Follows redirects one by one, checking each new address like the first: public, HTTPS, and
+// allowed by its site's robots.txt. A redirect to anywhere else ends the fetch.
+async function guardedFetch(
+  url: string,
+  headers: Record<string, string>,
+  signal: AbortSignal,
+  options: FetchOptions
+): Promise<Response> {
+  let current = url
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    const res = await fetch(current, { headers, signal, redirect: 'manual' })
+    if (res.status < 300 || res.status >= 400 || res.status === 304) return res
+    await res.body?.cancel().catch(() => undefined)
+    const location = res.headers.get('location')
+    if (!location) return res
+    const next = await checkPublicUrl(new URL(location, current).toString(), options.resolve)
+    if ((await robotsAllow(next, options.signal)) !== true) {
+      throw new FetchError(`robots.txt of ${next.host} doesn't allow the page it redirects to`)
+    }
+    current = next.toString()
+  }
+  throw new FetchError('too many redirects')
 }
 
 // ── robots.txt ──────────────────────────────────────────────────────────────────────────────
