@@ -1,88 +1,10 @@
-import { useEffect, useState } from 'react'
-import { PatchNotesWindow } from './PatchNotesWindow'
-import { allPatchNotes, type PatchNotes } from '../patchNotes'
-import type { AppInfo, Settings, UpdateState } from '../../../preload/index.d'
+import type { AppInfo, Settings } from '../../../preload/index.d'
 import { DEFAULT_SHORTCUT, DEFAULT_VOICE_SHORTCUT } from '../../../shared/shortcuts'
 import { LANGUAGES, languageInfo, type LanguageCode } from '../../../shared/languages'
 import { VOICE_NAMES, cantSpeakHint } from '../voice/voiceHint'
 import ShortcutField from './ShortcutField'
 import { Field, Section, Toggle } from './ui'
 import { t } from '../i18n'
-
-function updateText(u: UpdateState): string {
-  switch (u.status) {
-    case 'dev':
-      return t('generalPanel.runningFromSourceCodeUpdates')
-    case 'checking':
-      return t('generalPanel.checkingForUpdates')
-    case 'downloading':
-      return t('generalPanel.downloadingVersion', {
-        available: u.available,
-        value: Math.round((u.progress ?? 0) * 100)
-      })
-    case 'ready':
-      return t('generalPanel.versionIsReadyItInstalls', { available: u.available })
-    case 'none':
-      return t('generalPanel.gamemateIsUpToDate')
-    case 'error':
-      return u.error ?? t('generalPanel.couldnTCheckForUpdates')
-    default:
-      return t('generalPanel.updatesComeFromGamemateS')
-  }
-}
-
-// Version, update status and the buttons to check or install.
-function Updates({
-  settings,
-  update
-}: {
-  settings: Settings
-  update: (patch: Partial<Settings>) => void
-}): React.JSX.Element {
-  const [state, setState] = useState<UpdateState | null>(null)
-  const [notes, setNotes] = useState<PatchNotes[] | null>(null)
-  useEffect(() => {
-    window.api.updates.state().then(setState)
-    return window.api.updates.onState(setState)
-  }, [])
-  if (!state) return <></>
-  const busy = state.status === 'checking' || state.status === 'downloading'
-  return (
-    <Section title={t('generalPanel.updates')} description={`GameMate ${state.version}`}>
-      <Field label={t('generalPanel.status')} help={updateText(state)}>
-        {state.status === 'ready' ? (
-          <button type="button" className="primary" onClick={() => window.api.updates.install()}>
-            {t('generalPanel.restartAndUpdate')}
-          </button>
-        ) : (
-          <button
-            type="button"
-            disabled={busy || state.status === 'dev'}
-            onClick={() => window.api.updates.check().then(setState)}
-          >
-            {t('generalPanel.checkNow')}
-          </button>
-        )}
-      </Field>
-      <Field
-        label={t('generalPanel.checkForUpdatesAutomatically')}
-        help={t('generalPanel.looksForANewVersion')}
-      >
-        <Toggle
-          label={t('generalPanel.checkForUpdatesAutomatically')}
-          checked={settings.autoUpdate}
-          onChange={(autoUpdate) => update({ autoUpdate })}
-        />
-      </Field>
-      <Field label={t('generalPanel.whatsNew')} help={t('generalPanel.whatsNewHelp')}>
-        <button type="button" onClick={() => setNotes(allPatchNotes(settings.language || 'en'))}>
-          {t('generalPanel.showWhatsNew')}
-        </button>
-      </Field>
-      {notes && <PatchNotesWindow notes={notes} onClose={() => setNotes(null)} />}
-    </Section>
-  )
-}
 
 function GeneralPanel({
   settings,
@@ -192,8 +114,6 @@ function GeneralPanel({
           />
         </Field>
       </Section>
-
-      <Updates settings={settings} update={update} />
     </>
   )
 }

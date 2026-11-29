@@ -184,14 +184,10 @@
     "downloadingVersion": "वर्शन {{available}} डाउनलोड हो रहा है… {{value}}%",
     "versionIsReadyItInstalls": "वर्शन {{available}} तैयार है। GameMate के रीस्टार्ट होने पर यह इंस्टॉल हो जाएगा।",
     "gamemateIsUpToDate": "GameMate अप टू डेट है।",
-    "couldnTCheckForUpdates": "अपडेट नहीं देखे जा सके।",
     "updatesComeFromGamemateS": "अपडेट GitHub पर GameMate की रिलीज़ से आते हैं।",
-    "updates": "अपडेट",
     "status": "स्थिति",
     "restartAndUpdate": "रीस्टार्ट करके अपडेट करें",
-    "checkNow": "अभी देखें",
     "checkForUpdatesAutomatically": "अपडेट अपने आप देखें",
-    "looksForANewVersion": "GameMate शुरू होने पर और हर कुछ घंटों में नया वर्शन देखता है, और उसे बैकग्राउंड में डाउनलोड करता है।",
     "inGameWindow": "इन-गेम विंडो",
     "shortcut": "शॉर्टकट",
     "anotherAppIsUsingThis": "यह शॉर्टकट कोई दूसरा ऐप इस्तेमाल कर रहा है, इसलिए यह बंद है। कोई दूसरा चुनें, या वह ऐप बंद करके GameMate को रीस्टार्ट करें।",
@@ -534,7 +530,8 @@
       "companion": "साथी",
       "voice": "आवाज़",
       "ai": "AI और ऑनलाइन",
-      "privacy": "गोपनीयता और कानूनी"
+      "privacy": "गोपनीयता और कानूनी",
+      "about": "GameMate के बारे में"
     }
   },
   "useVoiceInput": {
@@ -661,10 +658,6 @@
     "terms": {
       "notAccepted": "पहले GameMate की उपयोग की शर्तें स्वीकार करें।",
       "age": "पहले अपनी उम्र की पुष्टि करें।"
-    },
-    "updates": {
-      "check": "अपडेट नहीं देखे जा सके। क्या आप ऑनलाइन हैं?",
-      "download": "अपडेट डाउनलोड नहीं हो सका। GameMate बाद में फिर कोशिश करेगा।"
     },
     "capture": {
       "failed": "स्क्रीन कैप्चर नहीं हो सकी।",
@@ -808,5 +801,41 @@
   },
   "patchNotes": {
     "title": "GameMate {{version}} में नया क्या है"
+  },
+  "updates": {
+    "updates": "अपडेट",
+    "automatic": "अपने आप अपडेट",
+    "installedVersion": "इंस्टॉल किया हुआ वर्शन",
+    "latestVersion": "नया वर्शन",
+    "latestIsInstalled": "{{version}} (इंस्टॉल है)",
+    "notCheckedYet": "अभी तक नहीं देखा",
+    "lastChecked": "पिछली बार देखा",
+    "never": "कभी नहीं",
+    "checkForUpdates": "अपडेट देखें",
+    "checkAutomaticallyHelp": "GameMate शुरू होने पर और हर कुछ घंटों में नया वर्शन देखता है। उसे कब डाउनलोड करना है, यह आप तय करते हैं।",
+    "downloadAutomatically": "अपडेट अपने आप डाउनलोड करें",
+    "downloadAutomaticallyHelp": "नया वर्शन मिलते ही उसे बैकग्राउंड में डाउनलोड करता है, लेकिन जब आप गेम खेल रहे हों तब नहीं। यह तभी इंस्टॉल होता है जब आप GameMate को रीस्टार्ट या बंद करते हैं।",
+    "availableStatus": "वर्शन {{version}} उपलब्ध है।",
+    "availableTitle": "GameMate {{version}} उपलब्ध है",
+    "downloadingTitle": "GameMate {{version}} डाउनलोड हो रहा है… {{percent}}%",
+    "readyTitle": "GameMate {{version}} इंस्टॉल करने के लिए तैयार है",
+    "readyHelp": "यह तब इंस्टॉल होगा जब आप GameMate को रीस्टार्ट करेंगे, या अगली बार बंद करेंगे। अपने आप कुछ भी रीस्टार्ट नहीं होता।",
+    "released": "{{date}} को जारी हुआ",
+    "downloadedOf": "{{total}} में से {{done}}",
+    "alsoIncludes": "इसमें {{versions}} के बदलाव भी शामिल हैं।",
+    "download": "डाउनलोड करें",
+    "tryAgain": "फिर से कोशिश करें",
+    "cancel": "रद्द करें",
+    "whatsNewIn": "{{version}} में नया क्या है",
+    "releasePage": "रिलीज़ पेज",
+    "later": "बाद में",
+    "noticeLabel": "GameMate अपडेट",
+    "problem": {
+      "offline": "GitHub तक नहीं पहुंच सके। क्या आप ऑनलाइन हैं? GameMate बाद में फिर कोशिश करेगा।",
+      "rateLimited": "GitHub ने GameMate से दोबारा देखने से पहले रुकने को कहा है। यह बाद में फिर कोशिश करेगा।",
+      "check": "अपडेट नहीं देख सके। GameMate बाद में फिर कोशिश करेगा।",
+      "download": "डाउनलोड पूरा नहीं हुआ। फिर से कोशिश करें।",
+      "corrupt": "डाउनलोड खराब था, इसलिए उसे हटा दिया गया। फिर से कोशिश करें।"
+    }
   }
 }

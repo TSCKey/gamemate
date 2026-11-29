@@ -166,8 +166,12 @@ export interface Settings {
   featureChoices: FeatureChoicesState
   // Whether the chat attaches a screenshot of the game to each question by default.
   chatScreenshot: boolean
-  // Check GitHub for new versions now and then (the installed app only).
+  // Check GitHub for new versions when GameMate starts and every few hours (the installed app
+  // only).
   autoUpdate: boolean
+  // Download a new version in the background as soon as it's found (otherwise the player starts
+  // the download). It still installs only when GameMate restarts or quits.
+  autoDownloadUpdates: boolean
   // The keys that open the in-game window, and that open it listening for a spoken question.
   shortcut: string
   voiceShortcut: string
@@ -422,14 +426,44 @@ export type SayRequest = {
   language: LanguageCode
 } & ({ engine: 'kokoro'; voice: string } | { engine: 'supertonic'; voice: SupertonicVoice })
 
-export interface UpdateState {
-  // 'dev' when running from source (no updates).
-  status: 'dev' | 'idle' | 'checking' | 'none' | 'downloading' | 'ready' | 'error'
+// What one GameMate version changed, as published with it (newest first in a list).
+export interface ReleaseNotes {
   version: string
-  available?: string
+  markdown: string
+  // The language the notes are in: the player's, or English when they aren't translated.
+  language: string
+}
+
+// Why the last update check or download didn't work.
+//   offline: GitHub couldn't be reached; rateLimited: GitHub asked GameMate to wait;
+//   check / download: another failure; corrupt: the download didn't match the published
+//   checksum (or signature) and was thrown away.
+export type UpdateProblem = 'offline' | 'rateLimited' | 'check' | 'download' | 'corrupt'
+
+export interface UpdateState {
+  // 'dev' when running from source (no updates). 'available': a newer version was found and isn't
+  // downloaded yet; 'ready': it's downloaded and verified, and installs on restart.
+  status: 'dev' | 'idle' | 'checking' | 'none' | 'available' | 'downloading' | 'ready' | 'error'
+  // The installed version.
+  version: string
+  // The newest published version, when it's newer than the installed one; its release's title
+  // ("GameMate 0.6.0"), date (ISO) and page.
+  latest?: string
+  releaseName?: string
+  releaseDate?: string
+  releaseUrl?: string
+  // The notes of every version after the installed one up to `latest`, newest first. Missing
+  // while they're being fetched.
+  notes?: ReleaseNotes[]
+  // While downloading: 0 to 1, and bytes.
   progress?: number
-  error?: string
+  transferred?: number
+  total?: number
+  problem?: UpdateProblem
+  // When GameMate last reached GitHub to check (ms since 1970), also from earlier runs.
   checkedAt?: number
+  // The player closed the notice for this version (for its current stage: found or downloaded).
+  dismissed?: boolean
 }
 
 // ── Companion ───────────────────────────────────────────────────────────────────────────────

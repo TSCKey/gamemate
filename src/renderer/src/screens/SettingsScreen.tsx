@@ -1,4 +1,5 @@
 import type { AppInfo, LocalModelStatus, ModelInfo, Settings } from '../../../preload/index.d'
+import AboutPanel from '../components/AboutPanel'
 import AiPanel from '../components/AiPanel'
 import CompanionPanel from '../components/CompanionPanel'
 import GamesPanel from '../components/GamesPanel'
@@ -9,7 +10,8 @@ import VoicePanel from '../components/VoicePanel'
 import { localModelInfo } from '../hooks/useLocalModels'
 import { t } from '../i18n'
 
-export type SettingsTab = 'general' | 'games' | 'models' | 'companion' | 'voice' | 'ai' | 'privacy'
+export type SettingsTab =
+  'general' | 'games' | 'models' | 'companion' | 'voice' | 'ai' | 'privacy' | 'about'
 
 const TABS: { id: SettingsTab; icon: string }[] = [
   { id: 'general', icon: '⚙️' },
@@ -18,7 +20,8 @@ const TABS: { id: SettingsTab; icon: string }[] = [
   { id: 'companion', icon: '🎮' },
   { id: 'voice', icon: '🎙️' },
   { id: 'ai', icon: '☁️' },
-  { id: 'privacy', icon: '🔒' }
+  { id: 'privacy', icon: '🔒' },
+  { id: 'about', icon: 'ℹ️' }
 ]
 
 function SettingsScreen({
@@ -91,6 +94,7 @@ function SettingsScreen({
           />
         )}
         {tab === 'privacy' && <PrivacyPanel settings={settings} update={update} />}
+        {tab === 'about' && <AboutPanel settings={settings} update={update} />}
       </main>
     </div>
   )

@@ -14,6 +14,8 @@ import SetupCard from '../components/SetupCard'
 import ChatBubble from '../components/ChatBubble'
 import { TERMS_VERSION } from '../constants'
 import SettingsScreen, { type SettingsTab } from './SettingsScreen'
+import UpdateNotice from '../components/UpdateNotice'
+import { showsUpdateNotice, useUpdateState } from '../updates'
 import { speakOrNotice } from '../voice/speak'
 import { useVoiceInput } from '../voice/useVoiceInput'
 import { errorMessage, useSettings } from '../hooks/useSettings'
@@ -89,6 +91,8 @@ function App(): React.JSX.Element {
   const [settingsTab, setSettingsTab] = useState<SettingsTab | null>(null)
   // Told once: an answer wasn't read aloud because no voice is downloaded.
   const [voiceNotice, setVoiceNotice] = useState(false)
+  // GameMate's own updates: a notice above the message box when a new version is out.
+  const updates = useUpdateState()
   const bottomRef = useRef<HTMLDivElement>(null)
 
   const loading = status !== 'idle'
@@ -403,6 +407,7 @@ function App(): React.JSX.Element {
       </main>
 
       {(shownError || voice.error) && <div className="chat-error">{shownError ?? voice.error}</div>}
+      {updates && showsUpdateNotice(updates) && !notice && <UpdateNotice state={updates} />}
       {voiceNotice && (
         <div className="chat-notice">
           <span>{t('voiceNotice.noVoice')}</span>

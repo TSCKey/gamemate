@@ -23,7 +23,15 @@ import {
 import { takeGrab, takeMeasure } from '../windows/screenWatch'
 import { warmUp } from '../ai/engines'
 import { clearSession, getSession, updateSession } from '../system/session'
-import { checkForUpdates, installUpdate, updateState } from '../system/updater'
+import {
+  cancelUpdateDownload,
+  checkForUpdates,
+  clearUpdateRecord,
+  dismissUpdate,
+  downloadUpdate,
+  installUpdate,
+  updateState
+} from '../system/updater'
 import { removeSpeechModel, speechModelStatuses } from '../voice/voiceModels'
 import { systemLanguage } from '../system/language'
 import { clearOfficialCache } from '../games/officialCache'
@@ -50,6 +58,10 @@ export function registerAppHandlers(
 
   handle('updates:state', () => updateState())
   handle('updates:check', () => checkForUpdates())
+  handle('updates:download', () => downloadUpdate())
+  handle('updates:cancel', () => cancelUpdateDownload())
+  handle('updates:dismiss', () => dismissUpdate())
+  // Only when the player presses "Restart and update".
   handle('updates:install', () => installUpdate())
   handle('app:open-logs', () => shell.openPath(logFolder()))
   // The folder with the third-party notices and license texts (electron-builder's extraResources).
@@ -61,6 +73,7 @@ export function registerAppHandlers(
   // "Delete my data": everything GameMate stored on this PC, back to a fresh install.
   handle('app:delete-data', async () => {
     deleteLogs()
+    clearUpdateRecord()
     clearOfficialCache()
     clearSearchCache()
     await clearModIndex()

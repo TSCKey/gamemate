@@ -1,7 +1,8 @@
 // What changed in each version, shown once after GameMate updates itself and from Settings →
-// General → What's new. Bundled with the app (src/shared/patchNotes/<version>/<language>.md),
+// About GameMate → What’s new. Bundled with the app (src/shared/patchNotes/<version>/<language>.md),
 // so they're there offline; the English file is also the GitHub release text.
 import type { LanguageCode } from '../../shared/languages'
+import { compareVersions } from '../../shared/updates'
 
 export interface PatchNotes {
   version: string
@@ -15,15 +16,8 @@ const BUNDLED: Record<string, string> = import.meta.glob('../../shared/patchNote
 })
 const PATH = /patchNotes\/(\d+\.\d+\.\d+)\/(\w+)\.md$/
 
-// Negative when a is older than b, positive when newer ('0.10.0' is newer than '0.9.1').
-export function compareVersions(a: string, b: string): number {
-  const [x, y] = [a, b].map((v) => v.split('.').map((n) => Number(n) || 0))
-  for (let i = 0; i < Math.max(x.length, y.length); i++) {
-    const d = (x[i] ?? 0) - (y[i] ?? 0)
-    if (d) return d
-  }
-  return 0
-}
+// Shared with the main process's updater: '0.10.0' is newer than '0.9.1'.
+export { compareVersions }
 
 // Every bundled version's notes in the language (English where a translation is missing),
 // newest first.

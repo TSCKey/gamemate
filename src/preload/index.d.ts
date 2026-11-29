@@ -82,6 +82,11 @@ export interface Api {
   updates: {
     state: () => Promise<UpdateState>
     check: () => Promise<UpdateState>
+    // Downloads the version the last check found (and verifies it).
+    download: () => Promise<UpdateState>
+    cancel: () => Promise<void>
+    // "Later" on the notice: it doesn't come back for this version (and stage).
+    dismiss: () => Promise<UpdateState>
     // Restarts GameMate and installs the downloaded update.
     install: () => Promise<void>
     onState: (callback: (state: UpdateState) => void) => () => void
