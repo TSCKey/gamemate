@@ -32,7 +32,7 @@ function Text({ parts }: { parts: Inline[] }): React.JSX.Element {
   )
 }
 
-function Notes({ markdown }: { markdown: string }): React.JSX.Element {
+export function Notes({ markdown }: { markdown: string }): React.JSX.Element {
   return (
     <>
       {parseMarkdown(markdown).map((block, i) => {
@@ -71,8 +71,9 @@ export function PatchNotesWindow({
   notes,
   onClose
 }: {
-  // Newest first.
-  notes: PatchNotes[]
+  // Newest first. Notes fetched for a version not installed yet say their language (English
+  // where they aren't translated).
+  notes: (PatchNotes & { language?: string })[]
   onClose: () => void
 }): React.JSX.Element {
   const { i18n } = useTranslation()
@@ -97,7 +98,13 @@ export function PatchNotesWindow({
         <article className="legal-doc" lang={language} dir={languageInfo(language).dir}>
           <h2>{title}</h2>
           {notes.map((n) => (
-            <section key={n.version}>
+            <section
+              key={n.version}
+              lang={n.language && isLanguageCode(n.language) ? n.language : undefined}
+              dir={
+                n.language && isLanguageCode(n.language) ? languageInfo(n.language).dir : undefined
+              }
+            >
               {notes.length > 1 && <h3>{`GameMate ${n.version}`}</h3>}
               <Notes markdown={n.markdown} />
             </section>

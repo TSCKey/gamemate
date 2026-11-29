@@ -200,14 +200,10 @@
     "downloadingVersion": "جارٍ تنزيل الإصدار {{available}}… {{value}}%",
     "versionIsReadyItInstalls": "الإصدار {{available}} جاهز، وسيُثبَّت عند إعادة تشغيل GameMate.",
     "gamemateIsUpToDate": "GameMate محدَّث.",
-    "couldnTCheckForUpdates": "تعذّر البحث عن تحديثات.",
     "updatesComeFromGamemateS": "تأتي التحديثات من إصدارات GameMate على GitHub.",
-    "updates": "التحديثات",
     "status": "الحالة",
     "restartAndUpdate": "إعادة التشغيل والتحديث",
-    "checkNow": "تحقّق الآن",
     "checkForUpdatesAutomatically": "البحث عن التحديثات تلقائيًا",
-    "looksForANewVersion": "يبحث عن إصدار جديد عند تشغيل GameMate وكل بضع ساعات، وينزّله في الخلفية.",
     "inGameWindow": "النافذة داخل اللعبة",
     "shortcut": "الاختصار",
     "anotherAppIsUsingThis": "يستخدم تطبيق آخر هذا الاختصار، لذا فهو متوقف. اختر اختصارًا آخر، أو أغلق ذلك التطبيق وأعد تشغيل GameMate.",
@@ -678,10 +674,6 @@
       "notAccepted": "اقبل شروط استخدام GameMate أولًا.",
       "age": "أكّد عمرك أولًا."
     },
-    "updates": {
-      "check": "تعذّر البحث عن تحديثات. هل أنت متصل بالإنترنت؟",
-      "download": "تعذّر تنزيل التحديث. ستُعاد المحاولة لاحقًا."
-    },
     "capture": {
       "failed": "تعذّر التقاط الشاشة.",
       "windowGone": "لم تعد تلك النافذة متاحة. اختر نافذة أخرى لالتقاطها."
@@ -824,5 +816,40 @@
   },
   "patchNotes": {
     "title": "ما الجديد في GameMate {{version}}"
+  },
+  "updates": {
+    "about": "حول GameMate",
+    "installedVersion": "الإصدار المثبَّت",
+    "latestVersion": "أحدث إصدار",
+    "latestIsInstalled": "{{version}} (مثبَّت)",
+    "notCheckedYet": "لم يتم البحث بعد",
+    "lastChecked": "آخر بحث",
+    "never": "أبدًا",
+    "checkForUpdates": "البحث عن تحديثات",
+    "checkAutomaticallyHelp": "يبحث عن إصدار جديد عند بدء GameMate وكل بضع ساعات. أنت تقرر متى تنزّله.",
+    "downloadAutomatically": "تنزيل التحديثات تلقائيًا",
+    "downloadAutomaticallyHelp": "ينزّل الإصدار الجديد في الخلفية بمجرد العثور عليه، لكن ليس أثناء اللعب. ولا يُثبَّت إلا عند إعادة تشغيل GameMate أو إغلاقه.",
+    "availableStatus": "الإصدار {{version}} متاح.",
+    "availableTitle": "GameMate {{version}} متاح",
+    "downloadingTitle": "جارٍ تنزيل GameMate {{version}}… {{percent}}%",
+    "readyTitle": "GameMate {{version}} جاهز للتثبيت",
+    "readyHelp": "يُثبَّت عند إعادة تشغيل GameMate، أو في المرة القادمة التي تغلقه فيها. لا شيء يُعاد تشغيله من تلقاء نفسه.",
+    "released": "صدر في {{date}}",
+    "downloadedOf": "{{done}} من {{total}}",
+    "alsoIncludes": "يتضمن أيضًا تغييرات {{versions}}.",
+    "download": "تنزيل",
+    "tryAgain": "إعادة المحاولة",
+    "cancel": "إلغاء",
+    "whatsNewIn": "الجديد في {{version}}",
+    "releasePage": "صفحة الإصدار",
+    "later": "لاحقًا",
+    "noticeLabel": "تحديث GameMate",
+    "problem": {
+      "offline": "تعذّر الوصول إلى GitHub. هل أنت متصل بالإنترنت؟ سيحاول GameMate مرة أخرى لاحقًا.",
+      "rateLimited": "طلب GitHub من GameMate الانتظار قبل البحث مرة أخرى. سيحاول لاحقًا.",
+      "check": "تعذّر البحث عن تحديثات. سيحاول GameMate مرة أخرى لاحقًا.",
+      "download": "لم يكتمل التنزيل. حاول مرة أخرى.",
+      "corrupt": "كان التنزيل تالفًا، لذا تم حذفه. حاول مرة أخرى."
+    }
   }
 }

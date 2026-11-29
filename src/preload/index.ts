@@ -74,6 +74,9 @@ const api: Api = {
   updates: {
     state: () => ipcRenderer.invoke('updates:state'),
     check: () => ipcRenderer.invoke('updates:check'),
+    download: () => ipcRenderer.invoke('updates:download'),
+    cancel: () => ipcRenderer.invoke('updates:cancel'),
+    dismiss: () => ipcRenderer.invoke('updates:dismiss'),
     install: () => ipcRenderer.invoke('updates:install'),
     onState: (callback) => listen<[UpdateState]>('updates:state', callback)
   },

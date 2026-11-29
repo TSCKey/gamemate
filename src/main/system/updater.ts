@@ -1,98 +1,179 @@
-// Updates: checks GameMate's GitHub Releases, downloads a new version in the background and
-// installs it when GameMate quits (or right away when the player asks). Only runs in the
-// installed app; the check sends nothing but the request for the latest version.
-import { app, BrowserWindow } from 'electron'
-import { autoUpdater } from 'electron-updater'
+// GameMate updating itself from its GitHub Releases (updateController.ts decides when and what;
+// this file connects it to electron-updater and Electron). Only the installed app updates: a
+// copy run from source never checks. Nothing goes online before the player accepted the Terms,
+// and a check sends nothing but the requests for the newest release and its notes.
+import { app, BrowserWindow, net } from 'electron'
+import { autoUpdater, CancellationToken } from 'electron-updater'
+import { readFileSync, renameSync, rmSync, writeFileSync } from 'fs'
+import { join } from 'path'
 import { getSettings, onSettingsChanged, termsAccepted, type Settings } from './settings'
+import { foregroundGame } from '../games/current'
+import { isLanguageCode } from '../../shared/languages'
+import { isVersion, patchNotesUrl } from '../../shared/updates'
 import type { UpdateState } from '../../shared/types'
-import { t } from './i18n'
+import {
+  createUpdateController,
+  type FoundRelease,
+  type UpdateController,
+  type UpdateRecord
+} from './updateController'
 export type { UpdateState }
 
-const FIRST_CHECK_MS = 15_000
-const CHECK_EVERY_MS = 6 * 60 * 60_000
+const NOTES_TIMEOUT_MS = 10_000
+const NOTES_MAX_BYTES = 128 * 1024
 
-let state: UpdateState = { status: 'idle', version: app.getVersion() }
-let timer: NodeJS.Timeout | null = null
+let controller: UpdateController | null = null
+let devState: UpdateState = { status: 'idle', version: app.getVersion() }
 
-function setState(patch: Partial<UpdateState>): void {
-  state = { ...state, ...patch }
-  for (const win of BrowserWindow.getAllWindows()) win.webContents.send('updates:state', state)
+const recordFile = (): string => join(app.getPath('userData'), 'updates.json')
+
+function loadRecord(): UpdateRecord {
+  try {
+    const saved = JSON.parse(readFileSync(recordFile(), 'utf8')) as Record<string, unknown>
+    const record: UpdateRecord = {}
+    if (typeof saved.checkedAt === 'number') record.checkedAt = saved.checkedAt
+    if (typeof saved.blockedUntil === 'number') record.blockedUntil = saved.blockedUntil
+    if (typeof saved.backoff === 'number') record.backoff = saved.backoff
+    const d = saved.dismissed as UpdateRecord['dismissed'] | undefined
+    if (d && isVersion(d.version) && (d.stage === 'available' || d.stage === 'ready')) {
+      record.dismissed = { version: d.version, stage: d.stage }
+    }
+    return record
+  } catch {
+    return {}
+  }
 }
 
-export function updateState(): UpdateState {
-  return state
+function saveRecord(record: UpdateRecord): void {
+  const temp = `${recordFile()}.tmp`
+  writeFileSync(temp, JSON.stringify(record, null, 2))
+  renameSync(temp, recordFile())
+}
+
+// Used by "Delete my data".
+export function clearUpdateRecord(): void {
+  rmSync(recordFile(), { force: true })
+}
+
+// A version's patch notes as published with it, in a language GameMate has (HTTPS only, small).
+async function fetchNotes(version: string, language: string): Promise<string | null> {
+  if (!isVersion(version) || !isLanguageCode(language)) return null
+  const url = patchNotesUrl(version, language)
+  if (!url.startsWith('https://')) return null
+  const response = await net.fetch(url, {
+    signal: AbortSignal.timeout(NOTES_TIMEOUT_MS),
+    headers: { accept: 'text/plain' }
+  })
+  if (!response.ok) return null
+  const text = await response.text()
+  return text.length > NOTES_MAX_BYTES ? null : text
 }
 
 // Automatic checks are on, and the player has accepted the Terms (nothing goes online before).
 const checksAllowed = (settings: Settings = getSettings()): boolean =>
   settings.autoUpdate && termsAccepted(settings)
 
+function broadcast(state: UpdateState): void {
+  for (const win of BrowserWindow.getAllWindows()) {
+    if (!win.isDestroyed()) win.webContents.send('updates:state', state)
+  }
+}
+
+export function updateState(): UpdateState {
+  return controller?.state() ?? devState
+}
+
 export async function checkForUpdates(): Promise<UpdateState> {
-  if (!app.isPackaged || !termsAccepted()) return state
-  if (state.status === 'checking' || state.status === 'downloading' || state.status === 'ready') {
-    return state
-  }
-  setState({ status: 'checking', error: undefined })
-  try {
-    await autoUpdater.checkForUpdates()
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error)
-    // A repository without any release yet is simply "up to date".
-    if (/no published versions|404|latest\.yml/i.test(message)) {
-      setState({ status: 'none', checkedAt: Date.now() })
-    } else {
-      setState({ status: 'error', error: t('errors.updates.check') })
-    }
-  }
-  return state
+  if (!controller || !termsAccepted()) return updateState()
+  return controller.check({ manual: true })
+}
+
+export async function downloadUpdate(): Promise<UpdateState> {
+  if (!controller || !termsAccepted()) return updateState()
+  return controller.download()
+}
+
+export function cancelUpdateDownload(): void {
+  controller?.cancelDownload()
 }
 
 export function installUpdate(): void {
-  if (state.status === 'ready') autoUpdater.quitAndInstall(true, true)
+  controller?.install()
 }
 
-function schedule(): void {
-  if (timer) clearInterval(timer)
-  timer = null
-  if (!checksAllowed()) return
-  timer = setInterval(() => void checkForUpdates(), CHECK_EVERY_MS)
-  timer.unref()
+export function dismissUpdate(): UpdateState {
+  return controller?.dismiss() ?? updateState()
 }
 
 export function startUpdater(): void {
+  // Running from source (npm start, electron-vite dev): updates come from git, never from here.
   if (!app.isPackaged) {
-    state = { status: 'dev', version: app.getVersion() }
+    devState = { status: 'dev', version: app.getVersion() }
     return
   }
-  autoUpdater.autoDownload = true
-  autoUpdater.autoInstallOnAppQuit = true
   autoUpdater.logger = null
-  autoUpdater.on('update-available', (info) =>
-    setState({ status: 'downloading', available: info.version, progress: 0 })
-  )
-  autoUpdater.on('update-not-available', () => setState({ status: 'none', checkedAt: Date.now() }))
-  autoUpdater.on('download-progress', (p) => setState({ progress: p.percent / 100 }))
-  autoUpdater.on('update-downloaded', (info) =>
-    setState({ status: 'ready', available: info.version, progress: 1 })
-  )
-  autoUpdater.on('error', (error) => {
-    console.warn('Update failed:', error.message)
-    if (state.status === 'downloading') {
-      setState({
-        status: 'error',
-        error: t('errors.updates.download')
-      })
-    }
+  // The player decides when to download (or turns on automatic downloads); a downloaded update
+  // installs when GameMate quits or the player restarts it, never by itself.
+  autoUpdater.autoDownload = false
+  autoUpdater.autoInstallOnAppQuit = true
+  autoUpdater.allowPrerelease = false
+  autoUpdater.allowDowngrade = false
+  autoUpdater.fullChangelog = true
+  autoUpdater.disableWebInstaller = true
+  autoUpdater.forceDevUpdateConfig = false
+  // Failures are handled where they're awaited; without a listener an 'error' event would throw.
+  autoUpdater.on('error', () => {})
+  let progress: ((p: { percent: number; transferred: number; total: number }) => void) | null = null
+  autoUpdater.on('download-progress', (p) => progress?.(p))
+
+  controller = createUpdateController({
+    installed: app.getVersion(),
+    updater: {
+      check: async () => {
+        const result = await autoUpdater.checkForUpdates()
+        if (!result) return null
+        return { available: result.isUpdateAvailable, release: result.updateInfo as FoundRelease }
+      },
+      download: (onProgress) => {
+        progress = onProgress
+        const token = new CancellationToken()
+        return { done: autoUpdater.downloadUpdate(token), cancel: () => token.cancel() }
+      },
+      // Silent install, then GameMate starts again.
+      install: () => setImmediate(() => autoUpdater.quitAndInstall(true, true))
+    },
+    load: loadRecord,
+    save: saveRecord,
+    fetchNotes,
+    language: () => getSettings().language || 'en',
+    checksAllowed: () => checksAllowed(),
+    autoDownload: () => getSettings().autoDownloadUpdates,
+    inGame: () => {
+      try {
+        return foregroundGame() !== null
+      } catch {
+        return false
+      }
+    },
+    onState: broadcast,
+    log: (message) => console.info(message)
   })
+
   let auto = checksAllowed()
+  let language = getSettings().language
+  let autoDownload = getSettings().autoDownloadUpdates
   onSettingsChanged((settings) => {
     if (checksAllowed(settings) !== auto) {
       auto = checksAllowed(settings)
-      schedule()
-      // Just accepted the Terms (or turned checks on): check soon.
-      if (auto) setTimeout(() => void checkForUpdates(), FIRST_CHECK_MS).unref()
+      // Just accepted the Terms or turned checks on: check soon. Turned off: no more checks.
+      if (auto) controller?.start()
+      else controller?.stop()
+    }
+    if (settings.language !== language || settings.autoDownloadUpdates !== autoDownload) {
+      language = settings.language
+      autoDownload = settings.autoDownloadUpdates
+      controller?.settingsChanged()
     }
   })
-  schedule()
-  if (auto) setTimeout(() => void checkForUpdates(), FIRST_CHECK_MS).unref()
+  controller.start()
 }

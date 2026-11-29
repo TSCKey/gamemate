@@ -116,6 +116,7 @@ const DEFAULTS: Settings = {
   featureChoices: 'ask',
   chatScreenshot: false,
   autoUpdate: true,
+  autoDownloadUpdates: false,
   shortcut: DEFAULT_SHORTCUT,
   voiceShortcut: DEFAULT_VOICE_SHORTCUT,
   deviceConsent: false,
@@ -295,6 +296,7 @@ export function updateSettings(patch: unknown): Settings {
   if (typeof p.chatScreenshot === 'boolean') next.chatScreenshot = p.chatScreenshot
   if (typeof p.deviceConsent === 'boolean') next.deviceConsent = p.deviceConsent
   if (typeof p.autoUpdate === 'boolean') next.autoUpdate = p.autoUpdate
+  if (typeof p.autoDownloadUpdates === 'boolean') next.autoDownloadUpdates = p.autoDownloadUpdates
   if (isValidShortcut(p.shortcut)) next.shortcut = p.shortcut
   if (isValidShortcut(p.voiceShortcut)) next.voiceShortcut = p.voiceShortcut
   // The two shortcuts must differ; a change that makes them equal is ignored.

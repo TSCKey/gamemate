@@ -3,6 +3,7 @@
 import { allGames } from '../games/current'
 import type { WikiSite } from '../../shared/types'
 import { officialOrigins } from '../games/officialSources'
+import { isReleasePage } from '../../shared/updates'
 
 // Policy and setup pages the settings screen links to.
 const EXTERNAL_LINKS = [
@@ -45,6 +46,8 @@ const SEARCH_LINKS = [
 export function allowedLink(url: string): boolean {
   if (EXTERNAL_LINKS.includes(url)) return true
   if (SEARCH_LINKS.some((prefix) => url.startsWith(prefix))) return true
+  // A GameMate version's release page, from the update notice and Settings.
+  if (isReleasePage(url)) return true
   let target: URL
   try {
     target = new URL(url)

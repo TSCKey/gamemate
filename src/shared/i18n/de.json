@@ -184,14 +184,10 @@
     "downloadingVersion": "Version {{available}} wird heruntergeladen… {{value}} %",
     "versionIsReadyItInstalls": "Version {{available}} ist bereit. Sie wird beim Neustart von GameMate installiert.",
     "gamemateIsUpToDate": "GameMate ist auf dem neuesten Stand.",
-    "couldnTCheckForUpdates": "Suche nach Updates fehlgeschlagen.",
     "updatesComeFromGamemateS": "Updates kommen von den GameMate-Releases auf GitHub.",
-    "updates": "Updates",
     "status": "Status",
     "restartAndUpdate": "Neu starten und aktualisieren",
-    "checkNow": "Jetzt prüfen",
     "checkForUpdatesAutomatically": "Automatisch nach Updates suchen",
-    "looksForANewVersion": "Sucht beim Start von GameMate und alle paar Stunden nach einer neuen Version und lädt sie im Hintergrund herunter.",
     "inGameWindow": "Fenster im Spiel",
     "shortcut": "Tastenkürzel",
     "anotherAppIsUsingThis": "Eine andere App verwendet dieses Tastenkürzel, daher ist es aus. Wähle ein anderes oder schließe diese App und starte GameMate neu.",
@@ -662,10 +658,6 @@
       "notAccepted": "Akzeptiere zuerst die Nutzungsbedingungen von GameMate.",
       "age": "Bestätige zuerst dein Alter."
     },
-    "updates": {
-      "check": "Suche nach Updates fehlgeschlagen. Bist du online?",
-      "download": "Das Update konnte nicht heruntergeladen werden. Es wird später erneut versucht."
-    },
     "capture": {
       "failed": "Der Bildschirm konnte nicht aufgenommen werden.",
       "windowGone": "Dieses Fenster ist nicht mehr verfügbar. Wähle ein anderes zum Aufnehmen."
@@ -808,5 +800,40 @@
   },
   "patchNotes": {
     "title": "Was ist neu in GameMate {{version}}"
+  },
+  "updates": {
+    "about": "Über GameMate",
+    "installedVersion": "Installierte Version",
+    "latestVersion": "Neueste Version",
+    "latestIsInstalled": "{{version}} (installiert)",
+    "notCheckedYet": "Noch nicht geprüft",
+    "lastChecked": "Zuletzt geprüft",
+    "never": "Nie",
+    "checkForUpdates": "Nach Updates suchen",
+    "checkAutomaticallyHelp": "Sucht beim Start von GameMate und alle paar Stunden nach einer neuen Version. Du entscheidest, wann sie heruntergeladen wird.",
+    "downloadAutomatically": "Updates automatisch herunterladen",
+    "downloadAutomaticallyHelp": "Lädt eine neue Version im Hintergrund herunter, sobald sie gefunden wird, aber nicht, während du spielst. Installiert wird sie trotzdem erst, wenn du GameMate neu startest oder beendest.",
+    "availableStatus": "Version {{version}} ist verfügbar.",
+    "availableTitle": "GameMate {{version}} ist verfügbar",
+    "downloadingTitle": "GameMate {{version}} wird heruntergeladen… {{percent}} %",
+    "readyTitle": "GameMate {{version}} ist bereit zur Installation",
+    "readyHelp": "Es wird installiert, wenn du GameMate neu startest oder das nächste Mal beendest. Nichts startet von selbst neu.",
+    "released": "Veröffentlicht am {{date}}",
+    "downloadedOf": "{{done}} von {{total}}",
+    "alsoIncludes": "Enthält auch die Änderungen von {{versions}}.",
+    "download": "Herunterladen",
+    "tryAgain": "Erneut versuchen",
+    "cancel": "Abbrechen",
+    "whatsNewIn": "Neu in {{version}}",
+    "releasePage": "Release-Seite",
+    "later": "Später",
+    "noticeLabel": "GameMate-Update",
+    "problem": {
+      "offline": "GitHub war nicht erreichbar. Bist du online? GameMate versucht es später erneut.",
+      "rateLimited": "GitHub hat GameMate gebeten, mit der nächsten Suche zu warten. Es versucht es später erneut.",
+      "check": "Die Suche nach Updates hat nicht geklappt. GameMate versucht es später erneut.",
+      "download": "Der Download wurde nicht fertig. Versuch es erneut.",
+      "corrupt": "Der Download war beschädigt und wurde verworfen. Versuch es erneut."
+    }
   }
 }
