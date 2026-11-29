@@ -49,7 +49,7 @@ Things that break updates:
 
 - **Checking.** About 10 seconds after it starts (never delaying start-up), then every 6 hours,
   once the player has accepted the Terms and while **Check for updates automatically** is on
-  (Settings → General → About GameMate). A copy run from source (`npm start`, `electron-vite
+  (Settings → About GameMate). A copy run from source (`npm start`, `electron-vite
 dev`) never checks. Only one check runs at a time. It asks github.com for the releases feed,
   the latest release and its `latest.yml`; these are GitHub's web addresses, not its REST API, so
   the API's 60-requests-an-hour limit doesn't apply. If GitHub answers "too many requests",

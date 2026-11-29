@@ -1,5 +1,5 @@
 // What changed in each version, shown once after GameMate updates itself and from Settings →
-// General → What's new. Bundled with the app (src/shared/patchNotes/<version>/<language>.md),
+// About GameMate → What’s new. Bundled with the app (src/shared/patchNotes/<version>/<language>.md),
 // so they're there offline; the English file is also the GitHub release text.
 import type { LanguageCode } from '../../shared/languages'
 import { compareVersions } from '../../shared/updates'

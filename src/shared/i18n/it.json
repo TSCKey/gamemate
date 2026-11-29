@@ -534,7 +534,8 @@
       "companion": "Compagno",
       "voice": "Voce",
       "ai": "IA e online",
-      "privacy": "Privacy e note legali"
+      "privacy": "Privacy e note legali",
+      "about": "Informazioni su GameMate"
     }
   },
   "useVoiceInput": {
@@ -806,7 +807,8 @@
     "title": "Novità di GameMate {{version}}"
   },
   "updates": {
-    "about": "Informazioni su GameMate",
+    "updates": "Aggiornamenti",
+    "automatic": "Aggiornamenti automatici",
     "installedVersion": "Versione installata",
     "latestVersion": "Ultima versione",
     "latestIsInstalled": "{{version}} (installata)",

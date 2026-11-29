@@ -1,5 +1,5 @@
 // "What's new in GameMate": the patch notes, shown once after an update and from Settings →
-// General. The notes are GameMate's own Markdown (src/shared/patchNotes), turned into React
+// About GameMate. The notes are GameMate's own Markdown (src/shared/patchNotes), turned into React
 // elements, never HTML.
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'

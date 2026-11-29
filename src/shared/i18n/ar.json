@@ -546,7 +546,8 @@
       "companion": "الرفيق",
       "voice": "الصوت",
       "ai": "الذكاء الاصطناعي والإنترنت",
-      "privacy": "الخصوصية والقانون"
+      "privacy": "الخصوصية والقانون",
+      "about": "حول GameMate"
     }
   },
   "useVoiceInput": {
@@ -818,7 +819,8 @@
     "title": "ما الجديد في GameMate {{version}}"
   },
   "updates": {
-    "about": "حول GameMate",
+    "updates": "التحديثات",
+    "automatic": "التحديثات التلقائية",
     "installedVersion": "الإصدار المثبَّت",
     "latestVersion": "أحدث إصدار",
     "latestIsInstalled": "{{version}} (مثبَّت)",

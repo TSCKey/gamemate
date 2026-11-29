@@ -530,7 +530,8 @@
       "companion": "साथी",
       "voice": "आवाज़",
       "ai": "AI और ऑनलाइन",
-      "privacy": "गोपनीयता और कानूनी"
+      "privacy": "गोपनीयता और कानूनी",
+      "about": "GameMate के बारे में"
     }
   },
   "useVoiceInput": {
@@ -802,7 +803,8 @@
     "title": "GameMate {{version}} में नया क्या है"
   },
   "updates": {
-    "about": "GameMate के बारे में",
+    "updates": "अपडेट",
+    "automatic": "अपने आप अपडेट",
     "installedVersion": "इंस्टॉल किया हुआ वर्शन",
     "latestVersion": "नया वर्शन",
     "latestIsInstalled": "{{version}} (इंस्टॉल है)",

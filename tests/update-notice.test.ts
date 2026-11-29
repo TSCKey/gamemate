@@ -96,13 +96,13 @@ describe('the update notice', () => {
 describe('About GameMate in Settings', () => {
   const settings = { autoUpdate: true, autoDownloadUpdates: false, language: 'en' } as never
   const about = async (state: UpdateState): Promise<string> => {
-    const { AboutView } = await import('../src/renderer/src/components/GeneralPanel')
+    const { AboutView } = await import('../src/renderer/src/components/AboutPanel')
     return renderToString(createElement(AboutView, { state, settings, update: () => {} }))
   }
 
   it('shows the installed and latest version, the last check and the update settings', async () => {
     const html = await about({ ...found, checkedAt: Date.UTC(2026, 10, 29, 9, 30) })
-    expect(html).toContain('About GameMate')
+    expect(html).toContain('Automatic updates')
     expect(html).toContain('Installed version')
     expect(html).toContain('>0.5.1</span>')
     expect(html).toContain('>0.7.0</span>')

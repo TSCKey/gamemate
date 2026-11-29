@@ -1,5 +1,5 @@
 // What the windows say about GameMate's own updates (the notice in the main window and Settings →
-// General → About GameMate), from the main process's UpdateState.
+// About GameMate), from the main process's UpdateState.
 import { useEffect, useState } from 'react'
 import type { UpdateState } from '../../preload/index.d'
 import { t } from './i18n'
