@@ -66,6 +66,12 @@ const STOP: Partial<Record<LanguageCode, Set<string>>> = {
     नमस्ते धन्यवाद हो`)
 }
 
+// Words that say nothing about the topic in any of GameMate's languages, for searches that
+// don't know the question's language (the mod index's term search).
+export function stopWords(): Set<string> {
+  return new Set(Object.values(STOP).flatMap((set) => [...(set ?? [])]))
+}
+
 // Words that only say what kind of question it is, in every language (folded).
 const INTENT_WORDS = list(`patch patches patched notes note hotfix hotfixes changelog changelogs
   update updates updated latest newest new recent recently current currently today version
