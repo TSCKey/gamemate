@@ -106,6 +106,8 @@ const DEFAULTS: Settings = {
   // Part of online lookups: read games' official news and patch notes too.
   officialLookups: true,
   webSearch: false,
+  // Off until the player turns it on: DuckDuckGo's terms don't say whether apps may use it.
+  keylessSearch: false,
   detailedAnswers: false,
   language: '',
   termsVersion: 0,
@@ -287,6 +289,7 @@ export function updateSettings(patch: unknown): Settings {
   }
   if (typeof p.webLookup === 'boolean') next.webLookup = p.webLookup
   if (typeof p.webSearch === 'boolean') next.webSearch = p.webSearch
+  if (typeof p.keylessSearch === 'boolean') next.keylessSearch = p.keylessSearch
   if (typeof p.officialLookups === 'boolean') next.officialLookups = p.officialLookups
   if (typeof p.detailedAnswers === 'boolean') next.detailedAnswers = p.detailedAnswers
   if (typeof p.geminiConsent === 'boolean') next.geminiConsent = p.geminiConsent
@@ -347,7 +350,8 @@ function consentDates(next: Settings): Settings['consents'] {
     gemini: date(next.geminiConsent, next.consents.gemini),
     games: date(next.deviceConsent, next.consents.games),
     lookups: date(next.webLookup, next.consents.lookups),
-    search: date(next.webSearch, next.consents.search)
+    search: date(next.webSearch, next.consents.search),
+    keyless: date(next.webLookup && next.keylessSearch, next.consents.keyless)
   }
   return Object.fromEntries(Object.entries(dates).filter(([, d]) => d !== undefined))
 }

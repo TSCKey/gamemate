@@ -75,6 +75,7 @@ export interface ConsentDates {
   lookups?: string
   gemini?: string
   search?: string
+  keyless?: string
 }
 
 // Speech recognition models ('listen') and GameMate's natural voice ('speak').
@@ -149,6 +150,8 @@ export interface Settings {
   officialLookups: boolean
   // Let the AI search the web with Google, through Gemini (needs Gemini).
   webSearch: boolean
+  // With webLookup: search the web without Gemini (DuckDuckGo) and read reviewed pages.
+  keylessSearch: boolean
   // Long, detailed answers instead of short, direct ones.
   detailedAnswers: boolean
   // The Terms of Use version the player accepted (0 = not accepted), and when. Without the

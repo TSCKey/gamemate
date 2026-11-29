@@ -40,6 +40,10 @@ import {
 } from './searchPipeline'
 import type { PackAnswer } from '../games/mods/service'
 import { packMaterial, packToolText } from './packMaterial'
+import { keylessSearch, type KeylessResult } from '../web/keyless'
+import { keylessMaterial } from './keylessMaterial'
+import { buildQuery } from '../search/query'
+import { classifyIntent, TIME_SENSITIVE as CURRENT_INTENTS } from '../search/intent'
 export type { AnsweredBy }
 
 // Stops a confused model from looping on tool calls forever.
@@ -94,6 +98,8 @@ export interface AssistantContext {
   signal?: AbortSignal
   // The player's games, with their wikis, for questions that name one of them.
   library?: { id: string; name: string; wiki?: WikiSite }[]
+  // Search the web without Gemini (DuckDuckGo + GameMate's page reader), with webLookup.
+  keylessSearch?: boolean
   // Searches the files of the modpack in use (games/mods/service.ts), when there is one.
   modpackSearch?: (question: string, signal?: AbortSignal) => Promise<PackAnswer>
 }
@@ -337,8 +343,56 @@ function toolsFor(ctx: AssistantContext): LlmTool[] {
     ...(mc?.modpack ? [MODPACK_TOOL] : []),
     ...(mc?.modpack && ctx.webLookup ? [MOD_INFO_TOOL] : []),
     // Not while Google has paused searches (quota used up): it could only fail.
-    ...(ctx.search && !webSearchPaused() ? [WEB_SEARCH_TOOL] : [])
+    ...((ctx.search && !webSearchPaused()) || keylessAllowed(ctx) ? [WEB_SEARCH_TOOL] : [])
   ]
+}
+
+// Web search without Gemini (DuckDuckGo and GameMate's own page reader): only with the player's
+// online lookups and their choice to use it, and only when Gemini's web search isn't set up.
+const keylessAllowed = (ctx: AssistantContext): boolean =>
+  Boolean(ctx.keylessSearch && ctx.webLookup && !ctx.search)
+
+// The searches for a question: with the game's name, so results are about the right game.
+function keylessQueries(ctx: AssistantContext, question: string, found: Found | null): string[] {
+  const game = found?.result.game.game?.name ?? ctx.game.name
+  const built =
+    found?.result.query ??
+    buildQuery(question, { intent: classifyIntent(question).intent, gameName: game })
+  const named = (q: string): boolean => q.toLowerCase().includes(game.toLowerCase())
+  // For what's current, the question's own key words ("latest patch", "meta") come first: the
+  // topic alone finds the agent's page, not the patch notes.
+  const current = webSearchQuery(question, game)
+  const queries = [
+    ...(current ? [current] : []),
+    ...built.queries.map((q) => (named(q) ? q : `${game} ${q}`))
+  ]
+  if (!queries.length) queries.push(`${game} ${question}`.slice(0, 120))
+  return [...new Set(queries)].slice(0, 2)
+}
+
+async function runKeyless(
+  ctx: AssistantContext,
+  question: string,
+  found: Found | null,
+  queries?: string[]
+): Promise<KeylessResult> {
+  const built =
+    found?.result.query ??
+    buildQuery(question, { intent: classifyIntent(question).intent, gameName: ctx.game.name })
+  const intent = found?.result.intent.intent ?? classifyIntent(question).intent
+  const result = await keylessSearch({
+    queries: queries ?? keylessQueries(ctx, question, found),
+    focus: built.focus,
+    timely: CURRENT_INTENTS.has(intent),
+    language: built.language,
+    game: ctx.game.name,
+    signal: ctx.signal
+  })
+  // Logs what happened, never the question or the searches.
+  console.info(
+    `Keyless search: ${result.status}, ${result.passages.filter((p) => p.kind === 'page').length} pages and ${result.passages.filter((p) => p.kind === 'snippet').length} snippets in ${result.ms} ms${result.notes.length ? ` (${result.notes.join('; ')})` : ''}`
+  )
+  return result
 }
 
 const WEB_SEARCH_TOOL: LlmTool = {
@@ -788,6 +842,12 @@ async function runTool(
       case 'modpack_mods':
         return mc?.modpack ? searchMods(mc.modpack, arg('query')) : 'No modpack in use.'
       case 'web_search': {
+        if (!ctx.search && keylessAllowed(ctx)) {
+          const result = await runKeyless(ctx, arg('query'), null, [arg('query')])
+          const material = keylessMaterial(result)
+          for (const source of material?.sources ?? []) addSource(out, source)
+          return material?.text ?? `The web search found nothing for "${arg('query')}".`
+        }
         if (!ctx.search) return 'Web search is turned off.'
         const result = await runSearch(ctx, out, arg('query'))
         if (!result) return 'Web search is turned off.'
@@ -876,7 +936,24 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
     for (const source of fromPack.sources) addSource(out, source)
   }
   const material = recipes || !found || modThing ? null : sourceMaterial(ctx, found, out)
-  for (const known of [fromPack?.text ?? null, recipes ?? material, web]) {
+  // Without Gemini, the web is searched only when GameMate's own sources didn't answer, or the
+  // question is about what's current or what players think.
+  let fromWeb: string | null = null
+  if (keylessAllowed(ctx) && !recipes && !modThing && question.trim()) {
+    const answered = found?.result.status === 'ok' && found.result.ranked.length > 0
+    if (!answered || WEB_INTENT.test(question)) {
+      const result = await runKeyless(ctx, question, found).catch((error: unknown) => {
+        throwIfStopped(ctx.signal)
+        console.warn('Keyless search failed:', error instanceof Error ? error.message : error)
+        return null
+      })
+      throwIfStopped(ctx.signal)
+      const fromSearch = result ? keylessMaterial(result) : null
+      for (const source of fromSearch?.sources ?? []) addSource(out, source)
+      fromWeb = fromSearch?.text ?? null
+    }
+  }
+  for (const known of [fromPack?.text ?? null, recipes ?? material, web, fromWeb]) {
     if (known) messages.splice(messages.length - 1, 0, { role: 'system', content: known })
   }
   throwIfStopped(ctx.signal)
