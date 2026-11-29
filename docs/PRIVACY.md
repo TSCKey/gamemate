@@ -61,6 +61,10 @@ For a question about something from a Minecraft mod, GameMate also sends the top
 
 When you ask about a game, GameMate also downloads the game's official news pages, next to its wiki: the studio's own site, blog or changelog and the game's announcements on Steam (store.steampowered.com). Only the page is requested; nothing about your question is sent. Like any website, these sites see your IP address and handle it under their own privacy policies. You can turn this part off on its own in **Settings → AI & online**.
 
+### Web search without Gemini (Settings → AI & online)
+
+If you turn on **Search the web without Gemini**, GameMate sends a short search query made from your question's key words and the game's name to DuckDuckGo (html.duckduckgo.com), without an account, and reads some of the pages it finds: only sites reviewed for this (such as game wikis and the games' official sites), and only pages their robots.txt allows. Each of those sites gets only the page's address. Search results and pages are kept in memory for a few hours and are not saved. DuckDuckGo and those sites see your IP address and handle it under their own privacy policies. It is off until you turn it on.
+
 ### Web search (Settings → AI & online)
 
 Only available while Gemini is on. For questions about what is current (the meta, patches, seasons) or what players recommend, and when the wiki has no answer, GameMate or the AI makes a short **search query** from the key words of your question and the game's name (for example "Overwatch characters currently meta"), and GameMate sends only that query to Google through the Gemini API with your API key. Your conversation, screenshots and other questions are not sent with it. Google searches the web (including forums such as Reddit) and returns a summary, the pages it used and its search suggestions, which GameMate shows with the answer. Google processes the query under the Gemini API terms and its privacy policy (see Google Gemini below). Searches count toward your API key's free Google Search allowance; if billing is turned on for your key, Google may charge for searches beyond it.
@@ -78,7 +82,7 @@ Like any connection on the internet, these requests show the service your IP add
 
 ## 7. Who receives data
 
-Only the services you use through GameMate, each as its own controller under its own privacy policy: Google (Gemini), the game wikis you look things up on (for example Fandom, wiki.gg, minecraft.wiki), Modrinth, the official news sites of games (such as Steam, from Valve), Hugging Face and GitHub (which belongs to Microsoft). We do not sell or share your data with anyone, because we never have it.
+Only the services you use through GameMate, each as its own controller under its own privacy policy: Google (Gemini), the game wikis you look things up on (for example Fandom, wiki.gg, minecraft.wiki), Modrinth, DuckDuckGo (if you turn on web search without Gemini), the official news sites of games (such as Steam, from Valve), Hugging Face and GitHub (which belongs to Microsoft). We do not sell or share your data with anyone, because we never have it.
 
 ## 8. Transfers to other countries
 

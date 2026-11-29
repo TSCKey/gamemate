@@ -62,7 +62,9 @@
     "savedPatchNotes": "ملاحظات التحديث المحفوظة",
     "savedPatchNotesHelp": "يحتفظ GameMate بالأخبار الرسمية التي قرأها على هذا الكمبيوتر لمدة تصل إلى 60 يومًا، حتى تعمل الإجابات دون اتصال وتذكر عمر الملاحظات. يمسحها «حذف بياناتي» أيضًا.",
     "clearPatchNotes": "مسح ملاحظات التحديث المحفوظة",
-    "patchNotesCleared": "تم المسح"
+    "patchNotesCleared": "تم المسح",
+    "keylessSearch": "البحث على الويب دون Gemini",
+    "keylessSearchHelp": "عندما لا يجيب ويكي لعبتك وأخبارها الرسمية، يبحث GameMate في DuckDuckGo ببضع كلمات مفتاحية (دون حساب أو مفتاح) ويقرأ صفحات من ويكيات الألعاب والمواقع الرسمية؛ أما المواقع الأخرى فيُكتفى بروابطها. وإذا طلب DuckDuckGo من GameMate الانتظار، يعيد البحث لاحقًا."
   },
   "answeredByLabel": {
     "onThisPc": "💻 على هذا الحاسوب"
@@ -345,7 +347,8 @@
     "wikiLicenses": "<b>مواقع ويكي الألعاب وModrinth:</b> نص كل ويكي يخضع لترخيصه الخاص (يظهر مع كل إجابة تستخدمه، مثل <link>minecraft.wiki</link>)، لذا تتضمن الإجابات رابطًا إلى الصفحة. الصور في الإجابات تُنزَّل من مواقع الويكي نفسها وترتبط بصفحتها هناك.",
     "thirdPartySoftware": "برامج من جهات خارجية",
     "includesThirdPartySoftware": "يتضمن GameMate برامج من جهات خارجية بتراخيصها الخاصة، مثل eSpeak NG (GPL-3.0-or-later) لنطق Kokoro.",
-    "openLicenseFolder": "فتح مجلد التراخيص"
+    "openLicenseFolder": "فتح مجلد التراخيص",
+    "webSearchKeyless": "البحث على الويب دون Gemini ‏(DuckDuckGo)"
   },
   "recipeCard": {
     "craftingGridFor": "شبكة الصنع لـ {{item}}",

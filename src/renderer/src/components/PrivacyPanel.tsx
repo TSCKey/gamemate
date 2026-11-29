@@ -152,6 +152,13 @@ function PrivacyPanel({
           onWithdraw={() => update({ webSearch: false })}
         />
         <ConsentRow
+          label={t('privacyPanel.webSearchKeyless')}
+          given={settings.webLookup && settings.keylessSearch}
+          since={settings.consents.keyless}
+          where={t('privacyPanel.settingsAiOnline')}
+          onWithdraw={() => update({ keylessSearch: false })}
+        />
+        <ConsentRow
           label="Google Gemini"
           given={settings.geminiConsent}
           since={settings.consents.gemini}

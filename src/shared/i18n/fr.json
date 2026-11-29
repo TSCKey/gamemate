@@ -62,7 +62,9 @@
     "savedPatchNotes": "Notes de patch enregistrées",
     "savedPatchNotesHelp": "GameMate garde sur ce PC les actualités officielles lues pendant 60 jours au plus, pour que les réponses fonctionnent hors ligne en indiquant l'âge des notes. « Supprimer mes données » les efface aussi.",
     "clearPatchNotes": "Effacer les notes de patch enregistrées",
-    "patchNotesCleared": "Effacées"
+    "patchNotesCleared": "Effacées",
+    "keylessSearch": "Rechercher sur le web sans Gemini",
+    "keylessSearchHelp": "Quand le wiki et les actualités officielles de votre jeu ne suffisent pas, GameMate cherche sur DuckDuckGo avec quelques mots-clés (sans compte ni clé) et lit des pages de wikis de jeux et de sites officiels ; les autres sites sont seulement indiqués en lien. Si DuckDuckGo demande à GameMate d'attendre, il cherche à nouveau plus tard."
   },
   "answeredByLabel": {
     "onThisPc": "💻 Sur ce PC"
@@ -333,7 +335,8 @@
     "wikiLicenses": "<b>Wikis de jeux et Modrinth :</b> le texte de chaque wiki est sous sa propre licence (indiquée avec chaque réponse qui l’utilise, par exemple <link>minecraft.wiki</link>), c’est pourquoi les réponses renvoient à la page. Les images des réponses sont téléchargées depuis ces mêmes wikis et renvoient à leur page.",
     "thirdPartySoftware": "Logiciels tiers",
     "includesThirdPartySoftware": "GameMate inclut des logiciels tiers distribués sous leurs propres licences, comme eSpeak NG (GPL-3.0-or-later) pour la prononciation de Kokoro.",
-    "openLicenseFolder": "Ouvrir le dossier des licences"
+    "openLicenseFolder": "Ouvrir le dossier des licences",
+    "webSearchKeyless": "Recherche web sans Gemini (DuckDuckGo)"
   },
   "recipeCard": {
     "craftingGridFor": "Grille de fabrication pour {{item}}",

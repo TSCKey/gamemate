@@ -62,7 +62,9 @@
     "savedPatchNotes": "सहेजे गए पैच नोट्स",
     "savedPatchNotesHelp": "GameMate पढ़ी गई आधिकारिक खबरें इस PC पर ज़्यादा से ज़्यादा 60 दिन रखता है, ताकि जवाब ऑफ़लाइन भी काम करें और बताएँ कि नोट्स कितने पुराने हैं। \"मेरा डेटा मिटाएँ\" भी इन्हें मिटा देता है।",
     "clearPatchNotes": "सहेजे गए पैच नोट्स मिटाएँ",
-    "patchNotesCleared": "मिटा दिए गए"
+    "patchNotesCleared": "मिटा दिए गए",
+    "keylessSearch": "Gemini के बिना वेब पर खोजें",
+    "keylessSearchHelp": "जब आपके गेम की विकी और आधिकारिक खबरों से जवाब नहीं मिलता, तो GameMate कुछ मुख्य शब्दों से DuckDuckGo पर खोजता है (बिना अकाउंट या कुंजी के) और गेम विकी और आधिकारिक साइटों के पेज पढ़ता है; बाकी साइटों का सिर्फ़ लिंक दिया जाता है। अगर DuckDuckGo GameMate से रुकने को कहे, तो वह बाद में फिर से खोजता है।"
   },
   "answeredByLabel": {
     "onThisPc": "💻 इस PC पर"
@@ -329,7 +331,8 @@
     "wikiLicenses": "<b>गेम विकी और Modrinth:</b> हर विकी का टेक्स्ट उसके अपने लाइसेंस के तहत है (उसे इस्तेमाल करने वाले हर जवाब के साथ दिखाया जाता है, जैसे <link>minecraft.wiki</link>), इसलिए जवाबों में पेज का लिंक होता है। जवाबों की तस्वीरें उन्हीं विकी से डाउनलोड होती हैं और वहाँ उनके पेज से लिंक होती हैं।",
     "thirdPartySoftware": "तीसरे पक्ष का सॉफ़्टवेयर",
     "includesThirdPartySoftware": "GameMate में तीसरे पक्ष का सॉफ़्टवेयर उनके अपने लाइसेंस के तहत शामिल है, जैसे Kokoro के उच्चारण के लिए eSpeak NG (GPL-3.0-or-later)।",
-    "openLicenseFolder": "लाइसेंस फ़ोल्डर खोलें"
+    "openLicenseFolder": "लाइसेंस फ़ोल्डर खोलें",
+    "webSearchKeyless": "Gemini के बिना वेब सर्च (DuckDuckGo)"
   },
   "recipeCard": {
     "craftingGridFor": "{{item}} के लिए क्राफ़्टिंग ग्रिड",

@@ -62,7 +62,9 @@
     "savedPatchNotes": "Saved patch notes",
     "savedPatchNotesHelp": "GameMate keeps the official news it read on this PC for up to 60 days, so answers still work offline and say how old the notes are. Delete my data also clears them.",
     "clearPatchNotes": "Clear saved patch notes",
-    "patchNotesCleared": "Cleared"
+    "patchNotesCleared": "Cleared",
+    "keylessSearch": "Search the web without Gemini",
+    "keylessSearchHelp": "When your game's wiki and official news don't answer, GameMate searches DuckDuckGo with a few key words (no account or key) and reads pages from game wikis and official sites; other sites are only linked. If DuckDuckGo asks GameMate to wait, it searches again later."
   },
   "answeredByLabel": {
     "onThisPc": "💻 On this PC"
@@ -329,7 +331,8 @@
     "wikiLicenses": "<b>Game wikis and Modrinth:</b> each wiki's text is under its own license (shown with every answer that uses it, for example <link>minecraft.wiki</link>), so answers link to the page. Pictures in answers are downloaded from the same wikis and link to their page there.",
     "thirdPartySoftware": "Third-party software",
     "includesThirdPartySoftware": "GameMate includes third-party software under its own licenses, such as eSpeak NG (GPL-3.0-or-later) for Kokoro's pronunciation.",
-    "openLicenseFolder": "Open license folder"
+    "openLicenseFolder": "Open license folder",
+    "webSearchKeyless": "Web search without Gemini (DuckDuckGo)"
   },
   "recipeCard": {
     "craftingGridFor": "Crafting grid for {{item}}",

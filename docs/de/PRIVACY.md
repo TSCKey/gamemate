@@ -63,6 +63,10 @@ Bei einer Frage zu etwas aus einem Minecraft-Mod sendet GameMate das Thema auße
 
 Wenn du etwas zu einem Spiel fragst, lädt GameMate neben dem Wiki auch die offiziellen News-Seiten des Spiels herunter: die eigene Website, den Blog oder das Changelog des Studios und die Ankündigungen des Spiels auf Steam (store.steampowered.com). Abgerufen wird nur die Seite; nichts von deiner Frage wird gesendet. Wie jede Website sehen diese Seiten deine IP-Adresse und behandeln sie nach ihren eigenen Datenschutzerklärungen. Du kannst diesen Teil in **Einstellungen → KI & online** einzeln ausschalten.
 
+### Websuche ohne Gemini (Einstellungen → KI & Online)
+
+Wenn du **Ohne Gemini im Web suchen** einschaltest, sendet GameMate eine kurze Suchanfrage aus den Stichwörtern deiner Frage und dem Namen des Spiels an DuckDuckGo (html.duckduckgo.com), ohne Konto, und liest einige der gefundenen Seiten: nur von Websites, die dafür geprüft wurden (etwa Spiele-Wikis und die offiziellen Websites der Spiele), und nur Seiten, die ihre robots.txt erlaubt. Diese Websites erhalten nur die Adresse der Seite. Suchergebnisse und Seiten bleiben einige Stunden im Arbeitsspeicher und werden nicht gespeichert. DuckDuckGo und diese Websites sehen deine IP-Adresse und behandeln sie nach ihren eigenen Datenschutzerklärungen. Die Funktion ist aus, bis du sie einschaltest.
+
 ### Websuche (Einstellungen → KI & Online)
 
 Nur verfügbar, solange Gemini an ist. Bei Fragen dazu, was aktuell ist (das Meta, Patches, Seasons) oder was Spieler empfehlen, und wenn das Wiki keine Antwort hat, bildet GameMate oder die KI aus den Schlüsselwörtern deiner Frage und dem Namen des Spiels eine kurze **Suchanfrage** (zum Beispiel „Overwatch characters currently meta“), und GameMate sendet nur diese Anfrage über die Gemini API mit deinem API-Schlüssel an Google. Deine Unterhaltung, Screenshots und andere Fragen werden nicht mitgesendet. Google durchsucht das Web (auch Foren wie Reddit) und liefert eine Zusammenfassung, die verwendeten Seiten und seine Suchvorschläge, die GameMate mit der Antwort anzeigt. Google verarbeitet die Anfrage nach den Bedingungen der Gemini API und seiner Datenschutzerklärung (siehe Google Gemini unten). Suchen zählen zum kostenlosen Google-Search-Kontingent deines API-Schlüssels; wenn für deinen Schlüssel die Abrechnung eingeschaltet ist, kann Google Suchen darüber hinaus berechnen.
@@ -80,7 +84,7 @@ Wie jede Verbindung im Internet zeigen diese Anfragen dem Dienst deine IP-Adress
 
 ## 7. Wer Daten erhält
 
-Nur die Dienste, die du über GameMate nutzt, jeweils als eigener Verantwortlicher nach seiner eigenen Datenschutzerklärung: Google (Gemini), die Spiele-Wikis, in denen du nachschlägst (zum Beispiel Fandom, wiki.gg, minecraft.wiki), Modrinth, die offiziellen News-Seiten von Spielen (etwa Steam von Valve), Hugging Face und GitHub (das zu Microsoft gehört). Wir verkaufen deine Daten nicht und geben sie an niemanden weiter, weil wir sie nie haben.
+Nur die Dienste, die du über GameMate nutzt, jeweils als eigener Verantwortlicher nach seiner eigenen Datenschutzerklärung: Google (Gemini), die Spiele-Wikis, in denen du nachschlägst (zum Beispiel Fandom, wiki.gg, minecraft.wiki), Modrinth, DuckDuckGo (wenn du die Websuche ohne Gemini einschaltest), die offiziellen News-Seiten von Spielen (etwa Steam von Valve), Hugging Face und GitHub (das zu Microsoft gehört). Wir verkaufen deine Daten nicht und geben sie an niemanden weiter, weil wir sie nie haben.
 
 ## 8. Übermittlungen in andere Länder
 
