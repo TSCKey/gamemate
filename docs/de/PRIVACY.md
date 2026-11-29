@@ -2,7 +2,7 @@
 
 Dies ist eine Übersetzung zu deiner Bequemlichkeit. Verbindlich ist die [englische Fassung](../PRIVACY.md).
 
-Version 3 · Zuletzt aktualisiert: 28. November 2026
+Version 3 · Zuletzt aktualisiert: 29. November 2026
 
 Diese Erklärung beschreibt, was mit deinen personenbezogenen Daten geschieht, wenn du GameMate nutzt. Sie ist so geschrieben, dass sie der EU-Datenschutz-Grundverordnung (DSGVO), dem deutschen Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz (TDDDG) und dem Gesetz zum Schutz personenbezogener Daten des Königreichs Saudi-Arabien (PDPL) entspricht.
 
@@ -22,15 +22,16 @@ E-Mail: [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com)
 
 GameMate speichert Folgendes in seinem Ordner in deinem Windows-Benutzerprofil, lesbar nur für dein Windows-Konto. Das Speichern ist nötig, um die Funktionen bereitzustellen, die du nutzt (§ 25 Abs. 2 Nr. 2 TDDDG).
 
-| Was                                                                                                                                   | Warum                                                                 | Wie lange                                                                           |
-| ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Deine Einstellungen, auch wann du diese Dokumente angenommen und jede Einwilligung erteilt hast                                       | Um deine Auswahl zu speichern, und als Nachweis deiner Einwilligungen | Bis du sie änderst oder deine Daten löschst                                         |
-| Dein Gemini-API-Schlüssel, falls du einen hinzufügst, von Windows verschlüsselt                                                       | Um Gemini zu nutzen                                                   | Bis du ihn entfernst, deine Gemini-Einwilligung widerrufst oder deine Daten löschst |
-| KI-Modelle, die KI-Engine von GameMate, Sprachmodelle und Stimmen, die du heruntergeladen hast                                        | Um die KI auf deinem PC auszuführen                                   | Bis du sie entfernst oder deine Daten löschst                                       |
-| Gefundene oder hinzugefügte Spiele: Name, Ordner oder Programm, Wiki-Adresse                                                          | Um dir bei dem Spiel zu helfen, das du gerade spielst                 | Bis du diese Einwilligung widerrufst oder deine Daten löschst                       |
-| Offizielle News und Patchnotes, die GameMate gelesen hat (Seiten von Spiele-Websites, nichts über dich)                               | Um Fragen zum Spiel zu beantworten, etwa zum neuesten Patch, auch offline             | Bis zu 60 Tage; gelöscht in Einstellungen → KI & online oder mit deinen Daten       |
-| Ein Protokoll dessen, was GameMate getan hat (zum Beispiel die KI starten oder nach Updates suchen), ohne deine Fragen oder Antworten | Um Probleme zu finden und zu beheben                                  | Etwa 1 MB, ältere Einträge werden überschrieben; wird mit deinen Daten gelöscht     |
-| Deine Spielernamen, falls du sie einträgst                                                                                            | Um deine eigenen Zeilen im Killfeed eines Spiels zu erkennen          | Bis du sie änderst oder deine Daten löschst                                         |
+| Was                                                                                                                                   | Warum                                                                     | Wie lange                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Deine Einstellungen, auch wann du diese Dokumente angenommen und jede Einwilligung erteilt hast                                       | Um deine Auswahl zu speichern, und als Nachweis deiner Einwilligungen     | Bis du sie änderst oder deine Daten löschst                                               |
+| Dein Gemini-API-Schlüssel, falls du einen hinzufügst, von Windows verschlüsselt                                                       | Um Gemini zu nutzen                                                       | Bis du ihn entfernst, deine Gemini-Einwilligung widerrufst oder deine Daten löschst       |
+| KI-Modelle, die KI-Engine von GameMate, Sprachmodelle und Stimmen, die du heruntergeladen hast                                        | Um die KI auf deinem PC auszuführen                                       | Bis du sie entfernst oder deine Daten löschst                                             |
+| Gefundene oder hinzugefügte Spiele: Name, Ordner oder Programm, Wiki-Adresse                                                          | Um dir bei dem Spiel zu helfen, das du gerade spielst                     | Bis du diese Einwilligung widerrufst oder deine Daten löschst                             |
+| Offizielle News und Patchnotes, die GameMate gelesen hat (Seiten von Spiele-Websites, nichts über dich)                               | Um Fragen zum Spiel zu beantworten, etwa zum neuesten Patch, auch offline | Bis zu 60 Tage; gelöscht in Einstellungen → KI & online oder mit deinen Daten             |
+| Index der Mod-Dateien deines Modpacks (die Namen, Rezepte und Handbuchseiten in deinen Mods, nichts über dich)                        | Um Fragen zu deinem Modpack genau zu beantworten, auch offline            | Bis du ihn in Einstellungen → Spiele oder mit deinen Daten löschst; höchstens etwa 400 MB |
+| Ein Protokoll dessen, was GameMate getan hat (zum Beispiel die KI starten oder nach Updates suchen), ohne deine Fragen oder Antworten | Um Probleme zu finden und zu beheben                                      | Etwa 1 MB, ältere Einträge werden überschrieben; wird mit deinen Daten gelöscht           |
+| Deine Spielernamen, falls du sie einträgst                                                                                            | Um deine eigenen Zeilen im Killfeed eines Spiels zu erkennen              | Bis du sie änderst oder deine Daten löschst                                               |
 
 Deine Unterhaltungen, Screenshots, Sprachaufnahmen und das, was der Begleiter bemerkt hat, werden **nur im Arbeitsspeicher** gehalten und sind weg, wenn du den Chat schließt, den Begleiter ausschaltest oder GameMate beendest. Screenshots und Sprachaufnahmen werden nie auf der Festplatte gespeichert.
 
@@ -51,9 +52,13 @@ Diese Funktionen sind aus, bis du sie einschaltest. Wenn du eine einschaltest, w
 
 GameMate liest die Spielelisten von Steam, Epic Games, Battle.net und Riot auf deinem PC, deine CurseForge-Modpack-Ordner und den Namen des Programms im Vordergrund. Das bleibt auf deinem PC. Um das Wiki jedes Spiels zu finden, wird **nur der Name des Spiels** an wiki.gg und Fandom gesendet. Wenn du diese Einwilligung widerrufst, wird auch die Liste der Spiele gelöscht, die GameMate gefunden hat.
 
+Für das Minecraft-Modpack, das du nutzt, liest GameMate außerdem die Dateien seiner Mods (die Namen, Rezepte und Handbücher darin) sowie seine Rezept-Skripte und Datenpakete, damit Antworten für dein Pack genau stimmen. Auch das bleibt auf deinem PC; du kannst es in **Einstellungen → Spiele** ausschalten.
+
 ### Online-Nachschlagen (Einstellungen → KI & Online)
 
 Wenn eine Frage etwas in einem Spiel betrifft, sendet GameMate **das Thema** (zum Beispiel „Ender Dragon“) an das Wiki dieses Spiels (etwa minecraft.wiki, ein Fandom-Wiki oder ein wiki.gg-Wiki), bei Minecraft-Mods den Namen des Mods an Modrinth, und lädt den Seitentext und die Bilder herunter, die es dir zeigt. Deine Frage selbst wird nicht gesendet. Bei Hollow Knight: Silksong fragt GameMate außerdem das Wiki des Spiels nach seinen Listen der Bosse und Gebiete, damit es deren Namen auf deinem Bildschirm erkennen kann; über dich wird nichts gesendet.
+
+Bei einer Frage zu etwas aus einem Minecraft-Mod sendet GameMate das Thema außerdem an das eigene Wiki dieses Mods, wenn es eines hat (zum Beispiel das Create Wiki auf Fandom), sonst an das Feed The Beast Wiki (ftbwiki.org). Um die Mods in deinem Pack mit ihren Modrinth-Seiten zu verknüpfen, sendet es Modrinth einmal pro Pack die Fingerabdrücke (SHA-1-Prüfsummen) deiner Mod-Dateien: Sie verraten nur, welche Mod-Dateien du hast.
 
 Wenn du etwas zu einem Spiel fragst, lädt GameMate neben dem Wiki auch die offiziellen News-Seiten des Spiels herunter: die eigene Website, den Blog oder das Changelog des Studios und die Ankündigungen des Spiels auf Steam (store.steampowered.com). Abgerufen wird nur die Seite; nichts von deiner Frage wird gesendet. Wie jede Website sehen diese Seiten deine IP-Adresse und behandeln sie nach ihren eigenen Datenschutzerklärungen. Du kannst diesen Teil in **Einstellungen → KI & online** einzeln ausschalten.
 

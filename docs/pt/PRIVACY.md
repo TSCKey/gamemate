@@ -2,7 +2,7 @@
 
 Esta é uma tradução para sua conveniência. A [versão em inglês](../PRIVACY.md) é a vinculativa.
 
-Versão 3 · Última atualização: 28 de novembro de 2026
+Versão 3 · Última atualização: 29 de novembro de 2026
 
 Esta política explica o que acontece com os seus dados pessoais quando você usa o GameMate. Ela foi escrita para atender ao Regulamento Geral sobre a Proteção de Dados da UE (RGPD), à lei alemã de proteção de dados em telecomunicações e serviços digitais (TDDDG) e à Lei de Proteção de Dados Pessoais do Reino da Arábia Saudita (PDPL).
 
@@ -22,15 +22,16 @@ E-mail: [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com)
 
 O GameMate guarda o seguinte na pasta dele no seu perfil de usuário do Windows, que só a sua conta do Windows pode ler. Guardar isso é necessário para oferecer os recursos que você usa (§ 25 (2) n.º 2 TDDDG).
 
-| O quê                                                                                                                   | Por quê                                                            | Por quanto tempo                                                                 |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
-| Suas configurações, inclusive quando você aceitou estes documentos e deu cada consentimento                             | Para lembrar suas escolhas e como registro dos seus consentimentos | Até você mudá-las ou apagar seus dados                                           |
-| Sua chave de API do Gemini, se você adicionar uma, criptografada pelo Windows                                           | Para usar o Gemini                                                 | Até você removê-la, retirar seu consentimento ao Gemini ou apagar seus dados     |
-| Modelos de IA, o motor de IA do GameMate, modelos de fala e vozes que você baixou                                       | Para rodar a IA no seu PC                                          | Até você removê-los ou apagar seus dados                                         |
-| Jogos encontrados ou adicionados: nome, pasta ou programa, endereço da wiki                                             | Para ajudar no jogo que você está jogando                          | Até você retirar esse consentimento ou apagar seus dados                         |
-| Notícias e notas de patch oficiais que o GameMate leu (páginas de sites de jogos, nada sobre você)                      | Para responder perguntas sobre o jogo, como o último patch, também off-line     | Até 60 dias; apagadas em Configurações → IA e on-line ou com os seus dados       |
-| Um registro do que o GameMate fez (por exemplo, iniciar a IA ou procurar atualizações), sem suas perguntas ou respostas | Para encontrar e corrigir problemas                                | Cerca de 1 MB; as entradas mais antigas são sobrescritas; apagado com seus dados |
-| Seus nomes nos jogos, se você os informar                                                                               | Para reconhecer suas próprias linhas no feed de abates de um jogo  | Até você alterá-los ou apagar seus dados                                         |
+| O quê                                                                                                                   | Por quê                                                                      | Por quanto tempo                                                                           |
+| ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Suas configurações, inclusive quando você aceitou estes documentos e deu cada consentimento                             | Para lembrar suas escolhas e como registro dos seus consentimentos           | Até você mudá-las ou apagar seus dados                                                     |
+| Sua chave de API do Gemini, se você adicionar uma, criptografada pelo Windows                                           | Para usar o Gemini                                                           | Até você removê-la, retirar seu consentimento ao Gemini ou apagar seus dados               |
+| Modelos de IA, o motor de IA do GameMate, modelos de fala e vozes que você baixou                                       | Para rodar a IA no seu PC                                                    | Até você removê-los ou apagar seus dados                                                   |
+| Jogos encontrados ou adicionados: nome, pasta ou programa, endereço da wiki                                             | Para ajudar no jogo que você está jogando                                    | Até você retirar esse consentimento ou apagar seus dados                                   |
+| Notícias e notas de patch oficiais que o GameMate leu (páginas de sites de jogos, nada sobre você)                      | Para responder perguntas sobre o jogo, como o último patch, também off-line  | Até 60 dias; apagadas em Configurações → IA e on-line ou com os seus dados                 |
+| Índice dos arquivos de mods do seu modpack (os nomes, receitas e páginas de guia dos seus mods, nada sobre você)        | Para responder com exatidão a perguntas sobre o seu modpack, também off-line | Até você apagá-lo em Configurações → Jogos ou com os seus dados; no máximo cerca de 400 MB |
+| Um registro do que o GameMate fez (por exemplo, iniciar a IA ou procurar atualizações), sem suas perguntas ou respostas | Para encontrar e corrigir problemas                                          | Cerca de 1 MB; as entradas mais antigas são sobrescritas; apagado com seus dados           |
+| Seus nomes nos jogos, se você os informar                                                                               | Para reconhecer suas próprias linhas no feed de abates de um jogo            | Até você alterá-los ou apagar seus dados                                                   |
 
 Suas conversas, capturas de tela, gravações de voz e o que o companheiro percebeu ficam **somente na memória** e somem quando você fecha o chat, desliga o companheiro ou sai do GameMate. Capturas de tela e gravações de voz nunca são salvas no disco.
 
@@ -51,9 +52,13 @@ Estes recursos ficam desativados até que você os ative. Ativar um deles é o s
 
 O GameMate lê as listas de jogos do Steam, Epic Games, Battle.net e Riot no seu PC, suas pastas de modpacks do CurseForge e o nome do programa em primeiro plano. Isso fica no seu PC. Para encontrar a wiki de cada jogo, **somente o nome do jogo** é enviado ao wiki.gg e ao Fandom. Retirar esse consentimento também apaga a lista de jogos que o GameMate encontrou.
 
+Para o modpack de Minecraft que você usa, o GameMate também lê os arquivos dos mods dele (os nomes, receitas e livros de guia que eles contêm) e os scripts de receitas e datapacks, para que as respostas sejam exatas para o seu pack. Isso também fica no seu PC; você pode desativar em **Configurações → Jogos**.
+
 ### Consultas on-line (Configurações → IA e on-line)
 
 Quando uma pergunta é sobre algo em um jogo, o GameMate envia **o tema** (por exemplo, "Ender Dragon") à wiki desse jogo (como minecraft.wiki, uma wiki do Fandom ou uma wiki do wiki.gg) e, para mods de Minecraft, o nome do mod ao Modrinth, e baixa o texto da página e as imagens que mostra a você. A sua pergunta em si não é enviada. No Hollow Knight: Silksong, o GameMate também consulta a wiki do jogo para obter suas listas de chefes e áreas, a fim de reconhecer os nomes na sua tela; nada sobre você é enviado.
+
+Para uma pergunta sobre algo de um mod de Minecraft, o GameMate também envia o tema à wiki própria desse mod, se houver (por exemplo, a Create Wiki no Fandom), ou, se não houver, à Feed The Beast Wiki (ftbwiki.org). Para ligar os mods do seu pack às páginas deles no Modrinth, ele envia ao Modrinth, uma vez por pack, as impressões digitais (somas de verificação SHA-1) dos seus arquivos de mods: elas só dizem quais arquivos de mods você tem.
 
 Quando você pergunta sobre um jogo, o GameMate também baixa, além da wiki, as páginas de notícias oficiais do jogo: o site, o blog ou o registro de mudanças do próprio estúdio e os anúncios do jogo na Steam (store.steampowered.com). Só a página é pedida; nada da sua pergunta é enviado. Como qualquer site, esses sites veem o seu endereço IP e o tratam de acordo com as próprias políticas de privacidade. Você pode desativar esta parte separadamente em **Configurações → IA e on-line**.
 

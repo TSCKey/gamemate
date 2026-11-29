@@ -2,15 +2,101 @@ import { useEffect, useState } from 'react'
 import type {
   GameInfo,
   GamesState,
+  ModIndexStatus,
   ModpackSummary,
   RunningApp,
   Settings,
   WikiChoice
 } from '../../../preload/index.d'
 import { errorMessage } from '../hooks/useSettings'
+import { formatSize } from '../hooks/useLocalModels'
 import { Field, Section, Toggle } from './ui'
 import { Trans } from 'react-i18next'
 import { t } from '../i18n'
+
+// Reading the modpack's mod files for exact answers: on or off, how far it is, read again, forget.
+function ModIndexFields({
+  settings,
+  update,
+  pack
+}: {
+  settings: Settings
+  update: (patch: Partial<Settings>) => void
+  pack: ModpackSummary | null
+}): React.JSX.Element {
+  const [status, setStatus] = useState<ModIndexStatus | null>(null)
+  const [busy, setBusy] = useState(false)
+  const on = settings.modpackIndex
+  useEffect(() => {
+    let stopped = false
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const poll = async (): Promise<void> => {
+      const next = await window.api.modpacks.indexStatus()
+      if (stopped) return
+      setStatus(next)
+      // While the files are being read, show how far it is.
+      if (next.state === 'building') timer = setTimeout(poll, 1500)
+    }
+    void poll()
+    return () => {
+      stopped = true
+      clearTimeout(timer)
+    }
+  }, [on, pack?.path, busy])
+  const megabytes = Math.max(1, Math.round((status?.bytes ?? 0) / 1_000_000))
+  const help = !on
+    ? t('gamesPanel.modIndexOffHelp')
+    : !pack
+      ? t('gamesPanel.modIndexNoPack')
+      : status?.state === 'building'
+        ? t('gamesPanel.modIndexReading', {
+            done: status.progress?.done ?? 0,
+            total: status.progress?.total ?? pack.modCount
+          })
+        : status?.state === 'ready'
+          ? t('gamesPanel.modIndexReady', { count: status.mods, size: formatSize(megabytes) })
+          : status?.state === 'failed'
+            ? t('gamesPanel.modIndexFailed')
+            : t('gamesPanel.modIndexNotYet')
+  const act = async (work: () => Promise<void>): Promise<void> => {
+    setBusy(true)
+    try {
+      await work()
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <>
+      <Field label={t('gamesPanel.modIndex')} help={`${t('gamesPanel.modIndexHelp')} ${help}`}>
+        <Toggle
+          label={t('gamesPanel.modIndex')}
+          checked={on}
+          onChange={(modpackIndex) => update({ modpackIndex })}
+        />
+      </Field>
+      {on && (
+        <div className="button-row">
+          <button
+            type="button"
+            disabled={!pack || busy || status?.state === 'building'}
+            onClick={() => act(() => window.api.modpacks.rebuildIndex())}
+          >
+            {t('gamesPanel.modIndexRebuild')}
+          </button>
+          <button
+            type="button"
+            className="danger"
+            disabled={busy || !status?.bytes}
+            onClick={() => act(() => window.api.modpacks.clearIndex())}
+          >
+            {t('gamesPanel.modIndexClear')}
+          </button>
+        </div>
+      )}
+    </>
+  )
+}
 
 const launcherName = (launcher: GameInfo['launcher']): string =>
   ({
@@ -394,6 +480,7 @@ function GamesPanel({
               )}
             </select>
           </Field>
+          <ModIndexFields settings={settings} update={update} pack={current} />
         </Section>
       )}
     </>

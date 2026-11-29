@@ -20,23 +20,38 @@ function Sources({ sources }: { sources?: WikiSource[] }): React.JSX.Element | n
       {t('sources.source')}{' '}
       {sources.map((s, i) => {
         const date = s.published ? dateOf(s.published) : ''
+        // Found in the player's own modpack files: marked as such, with the mod's installed
+        // version and what the thing is; the link (if any) is the mod's wiki or page.
+        const pack = s.pack
         return (
-          <span key={s.url}>
+          <span key={`${s.url}|${s.title}|${s.wiki}`}>
             {i > 0 && ' · '}
             {s.official && <span className="source-badge">{t('sources.official')}</span>}
-            <a
-              href={s.url}
-              onClick={(e) => {
-                e.preventDefault()
-                window.api.openSource(s.url)
-              }}
-            >
-              {s.title}
-            </a>{' '}
+            {pack && <span className="source-badge pack">{t('sources.pack')}</span>}
+            {s.url ? (
+              <a
+                href={s.url}
+                onClick={(e) => {
+                  e.preventDefault()
+                  window.api.openSource(s.url)
+                }}
+              >
+                {s.title}
+              </a>
+            ) : (
+              <span>{s.title}</span>
+            )}{' '}
             (
-            {s.official
-              ? [s.wiki, date ? t('sources.published', { date }) : ''].filter(Boolean).join(', ')
-              : `${s.wiki}${s.license ? `, ${s.license}` : ''}`}
+            {pack
+              ? [
+                  [pack.mod, pack.version].filter(Boolean).join(' '),
+                  t(`sources.kinds.${pack.kind}`, { defaultValue: '' })
+                ]
+                  .filter(Boolean)
+                  .join(', ')
+              : s.official
+                ? [s.wiki, date ? t('sources.published', { date }) : ''].filter(Boolean).join(', ')
+                : `${s.wiki}${s.license ? `, ${s.license}` : ''}`}
             )
           </span>
         )

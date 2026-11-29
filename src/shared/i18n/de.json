@@ -12,7 +12,7 @@
     "turnOnWebSearch": "Websuche einschalten",
     "cancel": "Abbrechen",
     "ifYouTurnOnOnline": "Wenn du das Nachschlagen online einschaltest:",
-    "whenAQuestionIsAbout": "Geht es in einer Frage um etwas in einem Spiel, sendet GameMate das Thema (zum Beispiel „Ender Dragon“) an das Wiki dieses Spiels und bei Minecraft-Mods den Namen des Mods an Modrinth. Deine Frage selbst wird nicht gesendet.",
+    "whenAQuestionIsAbout": "Wenn eine Frage etwas in einem Spiel betrifft, sendet GameMate das Thema (zum Beispiel „Ender Dragon“) an das Wiki dieses Spiels, bei Minecraft-Mods das Thema an das eigene Wiki des Mods und den Namen des Mods an Modrinth. Um deine Mods mit ihren Seiten zu verknüpfen, gehen die Fingerabdrücke deiner Mod-Dateien an Modrinth. Deine Frage selbst wird nicht gesendet.",
     "gamemateDownloadsThePageAnd": "GameMate lädt die Seite und ihre Bilder herunter, um sie dir zu zeigen. Die Wikis sehen deine IP-Adresse wie jede Website, die du besuchst, und behandeln sie nach ihren eigenen Datenschutzrichtlinien.",
     "officialPagesToo": "Wenn du etwas zu einem Spiel fragst, lädt GameMate neben dem Wiki auch die offiziellen News-Seiten des Spiels herunter (seine Website und seine Steam-Ankündigungen). Abgerufen wird nur die Seite, nie deine Frage.",
     "youCanTurnLookupsOff": "Du kannst das Nachschlagen jederzeit hier oder unter Einstellungen → Datenschutz & Rechtliches ausschalten.",
@@ -165,7 +165,18 @@
     "usingModpack_one": "{{pack}} wird verwendet, {{count}} Mod.",
     "usingModpack_other": "{{pack}} wird verwendet, {{count}} Mods.",
     "mods_one": "{{count}} Mod",
-    "mods_other": "{{count}} Mods"
+    "mods_other": "{{count}} Mods",
+    "modIndex": "Meine Mods für genaue Antworten lesen",
+    "modIndexHelp": "GameMate liest die Namen, Rezepte und Handbücher in den Mod-Dateien deines Modpacks auf diesem PC, damit Antworten zu Gegenständen, Ritualen und Maschinen für deine Versionen genau stimmen. Es wird nichts gesendet.",
+    "modIndexOffHelp": "Aus: Antworten zu Mods nutzen nur, was online über die Mods steht.",
+    "modIndexNoPack": "Starte ein Modpack oder wähle oben eins aus.",
+    "modIndexReading": "Deine Mods werden gelesen … {{done}} von {{total}}.",
+    "modIndexReady_one": "{{count}} Mod gelesen, {{size}} gespeichert.",
+    "modIndexReady_other": "{{count}} Mods gelesen, {{size}} gespeichert.",
+    "modIndexFailed": "Einige Dateien konnten nicht gelesen werden. Versuch es mit „Erneut lesen“.",
+    "modIndexNotYet": "Noch nicht gelesen: Das passiert im Hintergrund, während das Pack läuft.",
+    "modIndexRebuild": "Erneut lesen",
+    "modIndexClear": "Gelesenes vergessen"
   },
   "generalPanel": {
     "runningFromSourceCodeUpdates": "Läuft aus dem Quellcode: Updates kommen über git.",
@@ -350,7 +361,20 @@
   "sources": {
     "source": "Quelle:",
     "official": "Offiziell",
-    "published": "veröffentlicht am {{date}}"
+    "published": "veröffentlicht am {{date}}",
+    "pack": "Dein Modpack",
+    "kinds": {
+      "item": "Gegenstand",
+      "block": "Block",
+      "entity": "Kreatur",
+      "ritual": "Ritual",
+      "process": "Maschinenvorgang",
+      "multiblock": "Multiblock",
+      "guide": "Handbuch",
+      "advancement": "Fortschritt",
+      "mod": "Mod",
+      "concept": "Begriff im Spiel"
+    }
   },
   "voicePanel": {
     "remove": "Entfernen",

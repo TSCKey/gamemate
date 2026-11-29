@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Version 3 · Last updated: 28 November 2026
+Version 3 · Last updated: 29 November 2026
 
 This policy explains what happens to your personal data when you use GameMate. It is written to meet the EU General Data Protection Regulation (GDPR), the German Telecommunications Digital Services Data Protection Act (TDDDG) and the Personal Data Protection Law of the Kingdom of Saudi Arabia (PDPL).
 
@@ -20,15 +20,16 @@ Email: [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com)
 
 GameMate stores the following in its folder in your Windows user profile, readable only by your Windows account. Storing it is necessary to provide the features you use (§ 25 (2) no. 2 TDDDG).
 
-| What                                                                                                                | Why                                                          | How long                                                              |
-| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------- |
-| Your settings, including when you accepted these documents and gave each consent                                    | To remember your choices, and as the record of your consents | Until you change them or delete your data                             |
-| Your Gemini API key, if you add one, encrypted by Windows                                                           | To use Gemini                                                | Until you remove it, withdraw your Gemini consent or delete your data |
-| AI models, GameMate's AI engine, speech models and voices you downloaded                                            | To run the AI on your PC                                     | Until you remove them or delete your data                             |
-| Games found or added: name, folder or program, wiki address                                                         | To help with the game you are playing                        | Until you withdraw that consent or delete your data                   |
-| Official news and patch notes GameMate read (pages from game sites, nothing about you)                              | To answer questions about the game, such as the latest patch, also offline     | Up to 60 days; cleared in Settings → AI & online or with your data    |
-| A log of what GameMate did (for example starting the AI or checking for updates), without your questions or answers | To find and fix problems                                     | About 1 MB, older entries are overwritten; deleted with your data     |
-| Your in-game names, if you enter them                                                                               | To recognize your own lines in a game's kill feed            | Until you change them or delete your data                             |
+| What                                                                                                                | Why                                                                        | How long                                                                         |
+| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Your settings, including when you accepted these documents and gave each consent                                    | To remember your choices, and as the record of your consents               | Until you change them or delete your data                                        |
+| Your Gemini API key, if you add one, encrypted by Windows                                                           | To use Gemini                                                              | Until you remove it, withdraw your Gemini consent or delete your data            |
+| AI models, GameMate's AI engine, speech models and voices you downloaded                                            | To run the AI on your PC                                                   | Until you remove them or delete your data                                        |
+| Games found or added: name, folder or program, wiki address                                                         | To help with the game you are playing                                      | Until you withdraw that consent or delete your data                              |
+| Official news and patch notes GameMate read (pages from game sites, nothing about you)                              | To answer questions about the game, such as the latest patch, also offline | Up to 60 days; cleared in Settings → AI & online or with your data               |
+| Index of your modpack's mod files (the names, recipes and guide-book pages inside your mods, nothing about you)     | To answer questions about your modpack exactly, also offline               | Until you clear it in Settings → Games or delete your data; at most about 400 MB |
+| A log of what GameMate did (for example starting the AI or checking for updates), without your questions or answers | To find and fix problems                                                   | About 1 MB, older entries are overwritten; deleted with your data                |
+| Your in-game names, if you enter them                                                                               | To recognize your own lines in a game's kill feed                          | Until you change them or delete your data                                        |
 
 Your conversations, screenshots, voice recordings and what the companion noticed are **kept in memory only** and are gone when you close the chat, switch the companion off or quit GameMate. Screenshots and voice recordings are never saved to disk.
 
@@ -49,9 +50,13 @@ These features are off until you turn them on. Turning one on is your consent to
 
 GameMate reads the game lists of Steam, Epic Games, Battle.net and Riot on your PC, your CurseForge modpack folders and the name of the program in front. This stays on your PC. To find each game's wiki, **only the game's name** is sent to wiki.gg and Fandom. Withdrawing this consent also deletes the list of games GameMate found.
 
+For the Minecraft modpack you use, GameMate also reads the files of its mods (the names, recipes and guide books inside them) and its recipe scripts and datapacks, so answers can be exact for your pack. This also stays on your PC; you can turn it off in **Settings → Games**.
+
 ### Online lookups (Settings → AI & online)
 
 When a question is about something in a game, GameMate sends **the topic** (for example "Ender Dragon") to that game's wiki (such as minecraft.wiki, a Fandom wiki or a wiki.gg wiki), and for Minecraft mods the mod's name to Modrinth, and downloads the page text and pictures it shows you. Your question itself is not sent. For Hollow Knight: Silksong, GameMate also asks the game's wiki for its lists of bosses and areas, so it can recognize their names on your screen; nothing about you is sent.
+
+For a question about something from a Minecraft mod, GameMate also sends the topic to that mod's own wiki when it has one (for example the Create Wiki on Fandom), or else to the Feed The Beast Wiki (ftbwiki.org). To link the mods in your pack to their Modrinth pages, it sends Modrinth the fingerprints (SHA-1 checksums) of your mod files, once per pack: they only say which mod files you have.
 
 When you ask about a game, GameMate also downloads the game's official news pages, next to its wiki: the studio's own site, blog or changelog and the game's announcements on Steam (store.steampowered.com). Only the page is requested; nothing about your question is sent. Like any website, these sites see your IP address and handle it under their own privacy policies. You can turn this part off on its own in **Settings → AI & online**.
 

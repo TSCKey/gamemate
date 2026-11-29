@@ -12,7 +12,7 @@
     "turnOnWebSearch": "Turn on web search",
     "cancel": "Cancel",
     "ifYouTurnOnOnline": "If you turn on online lookups:",
-    "whenAQuestionIsAbout": "When a question is about something in a game, GameMate sends the topic (for example \"Ender Dragon\") to that game's wiki, and for Minecraft mods the mod's name to Modrinth. Your question itself is not sent.",
+    "whenAQuestionIsAbout": "When a question is about something in a game, GameMate sends the topic (for example \"Ender Dragon\") to that game's wiki, and for Minecraft mods the topic to the mod's own wiki and the mod's name to Modrinth. To link your mods to their pages, the fingerprints of your mod files go to Modrinth. Your question itself is not sent.",
     "gamemateDownloadsThePageAnd": "GameMate downloads the page and its pictures to show them to you. The wikis see your IP address, like any website you visit, and handle it under their own privacy policies.",
     "officialPagesToo": "When you ask about a game, GameMate also downloads its official news pages (its website and its Steam announcements), next to its wiki. Only the page is requested, never your question.",
     "youCanTurnLookupsOff": "You can turn lookups off any time here or in Settings → Privacy & legal.",
@@ -165,7 +165,18 @@
     "usingModpack_one": "Using {{pack}}, {{count}} mod.",
     "usingModpack_other": "Using {{pack}}, {{count}} mods.",
     "mods_one": "{{count}} mod",
-    "mods_other": "{{count}} mods"
+    "mods_other": "{{count}} mods",
+    "modIndex": "Read my mods for exact answers",
+    "modIndexHelp": "GameMate reads the names, recipes and guide books inside your modpack's mod files on this PC, so answers about items, rituals and machines are exact for your versions. Nothing is sent.",
+    "modIndexOffHelp": "Off: answers about mods only use what the mods say online.",
+    "modIndexNoPack": "Start a modpack or pick one above.",
+    "modIndexReading": "Reading your mods… {{done}} of {{total}}.",
+    "modIndexReady_one": "{{count}} mod read, {{size}} saved.",
+    "modIndexReady_other": "{{count}} mods read, {{size}} saved.",
+    "modIndexFailed": "Some files couldn't be read. Try Read again.",
+    "modIndexNotYet": "Not read yet: it happens in the background while the pack is in use.",
+    "modIndexRebuild": "Read again",
+    "modIndexClear": "Forget what was read"
   },
   "generalPanel": {
     "runningFromSourceCodeUpdates": "Running from source code: updates come from git.",
@@ -350,7 +361,20 @@
   "sources": {
     "source": "Source:",
     "official": "Official",
-    "published": "published {{date}}"
+    "published": "published {{date}}",
+    "pack": "Your modpack",
+    "kinds": {
+      "item": "item",
+      "block": "block",
+      "entity": "mob",
+      "ritual": "ritual",
+      "process": "machine process",
+      "multiblock": "multiblock",
+      "guide": "guide book",
+      "advancement": "advancement",
+      "mod": "mod",
+      "concept": "in-game term"
+    }
   },
   "voicePanel": {
     "remove": "Remove",

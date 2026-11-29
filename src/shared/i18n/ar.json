@@ -12,7 +12,7 @@
     "turnOnWebSearch": "تفعيل البحث على الويب",
     "cancel": "إلغاء",
     "ifYouTurnOnOnline": "إذا فعّلت البحث عبر الإنترنت:",
-    "whenAQuestionIsAbout": "عندما يكون السؤال عن شيء في لعبة، يرسل GameMate الموضوع (مثل \"Ender Dragon\") إلى ويكي تلك اللعبة، وفي تعديلات Minecraft يرسل اسم التعديل إلى Modrinth. أما سؤالك نفسه فلا يُرسَل.",
+    "whenAQuestionIsAbout": "عندما يتعلق سؤال بشيء في لعبة، يرسل GameMate الموضوع (مثل \"Ender Dragon\") إلى ويكي تلك اللعبة، وفي تعديلات Minecraft يرسل الموضوع إلى ويكي التعديل نفسه واسم التعديل إلى Modrinth. ولربط تعديلاتك بصفحاتها، تُرسَل بصمات ملفات تعديلاتك إلى Modrinth. لا يُرسَل سؤالك نفسه.",
     "gamemateDownloadsThePageAnd": "ينزّل GameMate الصفحة وصورها ليعرضها لك. ترى مواقع الويكي عنوان IP الخاص بك كأي موقع تزوره، وتتعامل معه وفق سياسات الخصوصية الخاصة بها.",
     "officialPagesToo": "عند سؤالك عن لعبة، ينزّل GameMate أيضًا صفحات الأخبار الرسمية للعبة (موقعها وإعلاناتها على Steam) إلى جانب الويكي الخاص بها. يُطلب نص الصفحة فقط، ولا يُرسل سؤالك أبدًا.",
     "youCanTurnLookupsOff": "يمكنك إيقاف البحث في أي وقت من هنا أو من الإعدادات ← الخصوصية والقانون.",
@@ -177,7 +177,22 @@
     "mods_two": "تعديلان",
     "mods_few": "{{count}} تعديلات",
     "mods_many": "{{count}} تعديلًا",
-    "mods_other": "{{count}} تعديل"
+    "mods_other": "{{count}} تعديل",
+    "modIndex": "قراءة تعديلاتي لإجابات دقيقة",
+    "modIndexHelp": "يقرأ GameMate الأسماء والوصفات وكتب الإرشاد داخل ملفات التعديلات في حزمتك على هذا الحاسوب، لتكون الإجابات عن العناصر والطقوس والآلات دقيقة لإصداراتك. لا يُرسَل أي شيء.",
+    "modIndexOffHelp": "مُطفأ: تعتمد الإجابات عن التعديلات على ما هو منشور عنها على الإنترنت فقط.",
+    "modIndexNoPack": "شغّل حزمة تعديلات أو اختر واحدة من الأعلى.",
+    "modIndexReading": "جارٍ قراءة تعديلاتك… {{done}} من {{total}}.",
+    "modIndexReady_one": "قُرئ تعديل واحد، وحُفظ {{size}}.",
+    "modIndexReady_other": "قُرئ {{count}} تعديلًا، وحُفظ {{size}}.",
+    "modIndexFailed": "تعذّرت قراءة بعض الملفات. جرّب «إعادة القراءة».",
+    "modIndexNotYet": "لم تُقرأ بعد: يحدث ذلك في الخلفية أثناء استخدام الحزمة.",
+    "modIndexRebuild": "إعادة القراءة",
+    "modIndexClear": "نسيان ما قُرئ",
+    "modIndexReady_zero": "قُرئ {{count}} تعديلًا، وحُفظ {{size}}.",
+    "modIndexReady_two": "قُرئ {{count}} تعديلًا، وحُفظ {{size}}.",
+    "modIndexReady_few": "قُرئ {{count}} تعديلًا، وحُفظ {{size}}.",
+    "modIndexReady_many": "قُرئ {{count}} تعديلًا، وحُفظ {{size}}."
   },
   "generalPanel": {
     "runningFromSourceCodeUpdates": "يعمل من الشيفرة المصدرية: التحديثات تأتي من git.",
@@ -362,7 +377,20 @@
   "sources": {
     "source": "المصدر:",
     "official": "رسمي",
-    "published": "نُشر في {{date}}"
+    "published": "نُشر في {{date}}",
+    "pack": "حزمة تعديلاتك",
+    "kinds": {
+      "item": "عنصر",
+      "block": "مكعب",
+      "entity": "مخلوق",
+      "ritual": "طقس",
+      "process": "عملية آلة",
+      "multiblock": "بناء متعدد المكعبات",
+      "guide": "كتاب إرشاد",
+      "advancement": "إنجاز",
+      "mod": "تعديل",
+      "concept": "مصطلح في اللعبة"
+    }
   },
   "voicePanel": {
     "remove": "إزالة",
