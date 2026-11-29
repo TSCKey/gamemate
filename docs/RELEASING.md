@@ -96,8 +96,21 @@ who opt in. The release workflow would need to build those files too.
 
 ## Testing an update by hand
 
-The update logic is covered by `tests/self-update.test.ts` (with a fake updater and feed), but a
-real update can only be tried with packaged builds:
+The update logic is covered by `tests/self-update.test.ts` (with a fake updater and feed).
+
+To see the notice and Settings → About GameMate in a copy run from source, start it with a
+pretend update (`src/main/system/fakeUpdater.ts`; an installed GameMate ignores this). GameMate
+then pretends 0.4.0 is installed and finds 0.5.1, with the real 0.5.0 and 0.5.1 patch notes from
+GitHub. Nothing is downloaded or installed: the download is a timer.
+
+```powershell
+$env:GAMEMATE_FAKE_UPDATE = '1'; npx.cmd electron-vite dev -- --user-data-dir="$env:TEMP\gamemate-update-test"
+```
+
+Use `drop` instead of `1` for a download that breaks off twice and then finishes, `corrupt` for
+one that fails the checksum check, or `offline` for no connection.
+
+A real update can only be tried with packaged builds:
 
 1. Build and install an older version (for example, set `version` to `0.5.0` locally and run
    `npm run build` and `npx electron-builder --win --publish never`, then run the installer in

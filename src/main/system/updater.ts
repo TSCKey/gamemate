@@ -8,12 +8,14 @@ import { readFileSync, renameSync, rmSync, writeFileSync } from 'fs'
 import { join } from 'path'
 import { getSettings, onSettingsChanged, termsAccepted, type Settings } from './settings'
 import { foregroundGame } from '../games/current'
+import { FAKE_INSTALLED, fakeUpdater } from './fakeUpdater'
 import { isLanguageCode } from '../../shared/languages'
 import { isVersion, patchNotesUrl } from '../../shared/updates'
 import type { UpdateState } from '../../shared/types'
 import {
   createUpdateController,
   type FoundRelease,
+  type Updater,
   type UpdateController,
   type UpdateRecord
 } from './updateController'
@@ -106,9 +108,14 @@ export function dismissUpdate(): UpdateState {
 }
 
 export function startUpdater(): void {
-  // Running from source (npm start, electron-vite dev): updates come from git, never from here.
+  // Running from source (npm start, electron-vite dev): updates come from git, never from here
+  // (GAMEMATE_FAKE_UPDATE shows a pretend one, see fakeUpdater.ts).
   if (!app.isPackaged) {
-    devState = { status: 'dev', version: app.getVersion() }
+    const fake = process.env.GAMEMATE_FAKE_UPDATE
+    if (fake) {
+      console.info(`Fake update (${fake}): pretending GameMate ${FAKE_INSTALLED} is installed.`)
+      run(FAKE_INSTALLED, fakeUpdater(fake))
+    } else devState = { status: 'dev', version: app.getVersion() }
     return
   }
   autoUpdater.logger = null
@@ -126,22 +133,26 @@ export function startUpdater(): void {
   let progress: ((p: { percent: number; transferred: number; total: number }) => void) | null = null
   autoUpdater.on('download-progress', (p) => progress?.(p))
 
-  controller = createUpdateController({
-    installed: app.getVersion(),
-    updater: {
-      check: async () => {
-        const result = await autoUpdater.checkForUpdates()
-        if (!result) return null
-        return { available: result.isUpdateAvailable, release: result.updateInfo as FoundRelease }
-      },
-      download: (onProgress) => {
-        progress = onProgress
-        const token = new CancellationToken()
-        return { done: autoUpdater.downloadUpdate(token), cancel: () => token.cancel() }
-      },
-      // Silent install, then GameMate starts again.
-      install: () => setImmediate(() => autoUpdater.quitAndInstall(true, true))
+  run(app.getVersion(), {
+    check: async () => {
+      const result = await autoUpdater.checkForUpdates()
+      if (!result) return null
+      return { available: result.isUpdateAvailable, release: result.updateInfo as FoundRelease }
     },
+    download: (onProgress) => {
+      progress = onProgress
+      const token = new CancellationToken()
+      return { done: autoUpdater.downloadUpdate(token), cancel: () => token.cancel() }
+    },
+    // Silent install, then GameMate starts again.
+    install: () => setImmediate(() => autoUpdater.quitAndInstall(true, true))
+  })
+}
+
+function run(installed: string, updater: Updater): void {
+  controller = createUpdateController({
+    installed,
+    updater,
     load: loadRecord,
     save: saveRecord,
     fetchNotes,
