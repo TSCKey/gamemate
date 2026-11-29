@@ -88,7 +88,10 @@ const api: Api = {
   },
   modpacks: {
     list: () => ipcRenderer.invoke('modpacks:list'),
-    current: () => ipcRenderer.invoke('modpacks:current')
+    current: () => ipcRenderer.invoke('modpacks:current'),
+    indexStatus: () => ipcRenderer.invoke('modpacks:index-status'),
+    rebuildIndex: () => ipcRenderer.invoke('modpacks:rebuild-index'),
+    clearIndex: () => ipcRenderer.invoke('modpacks:clear-index')
   },
   localModels: {
     list: () => ipcRenderer.invoke('local-models:list'),

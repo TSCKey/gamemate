@@ -122,7 +122,9 @@ const DEFAULTS: Settings = {
   currentGame: 'minecraft',
   autoDetectGame: true,
   games: [],
-  minecraftModpack: 'auto'
+  minecraftModpack: 'auto',
+  // Part of finding games: read the modpack's mod files on this PC (nothing is sent).
+  modpackIndex: true
 }
 
 const listeners: ((settings: Settings) => void)[] = []
@@ -315,6 +317,7 @@ export function updateSettings(patch: unknown): Settings {
   ) {
     next.minecraftModpack = p.minecraftModpack
   }
+  if (typeof p.modpackIndex === 'boolean') next.modpackIndex = p.modpackIndex
   // Taking back consent forgets everything GameMate found on this PC.
   if (!next.deviceConsent) {
     next.games = []

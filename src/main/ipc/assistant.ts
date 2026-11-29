@@ -2,6 +2,7 @@
 import { ask, type AssistantReply } from '../ai/assistant'
 import { isUnreachable, routeQuestion } from '../ai/engines'
 import { allGames, gameContext } from '../games/current'
+import { indexAllowed, searchModpack } from '../games/mods/service'
 import type { LlmEngine } from '../ai/llm'
 import { listModels, type ChatMessage } from '../ai/ollamaClient'
 import { recentObservations } from '../companion/observer'
@@ -90,6 +91,7 @@ async function answerQuestion(
   const apiKey = webSearch && geminiConsent && geminiModel ? getGeminiKey() : null
   const search = apiKey ? { apiKey, model: geminiModel } : undefined
   const game = await gameContext(history.at(-1)?.content)
+  const modpack = game.minecraft?.modpack ?? null
   const last = history.at(-1)
   const route = routeQuestion(last?.content ?? '', Boolean(last?.images?.length), history.length)
   const askWith = async (engine: LlmEngine, reason?: string): Promise<AssistantReply> => {
@@ -107,6 +109,12 @@ async function answerQuestion(
         search,
         observations: recentObservations(),
         library: allGames().map((g) => ({ id: g.id, name: g.name, wiki: g.wiki })),
+        ...(modpack && indexAllowed()
+          ? {
+              modpackSearch: (query: string, stop?: AbortSignal) =>
+                searchModpack(modpack.path, query, { signal: stop, webLookup })
+            }
+          : {}),
         onText,
         signal
       },

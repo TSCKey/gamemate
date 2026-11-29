@@ -11,6 +11,8 @@ import { t } from '../system/i18n'
 import { officialSourcesFor } from '../games/officialSources'
 import { clearOfficialCache } from '../games/officialCache'
 import { clearSearchCache } from '../search/pipeline'
+import { clearModIndex, rebuildIndex, savedIndexStatus } from '../games/mods/service'
+import type { ModIndexStatus } from '../../shared/types'
 
 // What the game menus and settings need to know about each game.
 function gamesState(): GamesState {
@@ -142,6 +144,18 @@ export function registerGameHandlers(): void {
     clearOfficialCache()
     clearSearchCache()
   })
+  // Reading the modpack's mod files: how far it is, read again, or forget what was read.
+  handle('modpacks:index-status', async (): Promise<ModIndexStatus> => {
+    const pack = await currentModpack()
+    const { pack: _path, ...status } = await savedIndexStatus(pack?.path ?? null)
+    void _path
+    return status
+  })
+  handle('modpacks:rebuild-index', async () => {
+    const pack = await currentModpack()
+    if (pack) await rebuildIndex(pack.path)
+  })
+  handle('modpacks:clear-index', () => clearModIndex())
   handle('modpacks:list', () => (getSettings().deviceConsent ? cachedModpackList() : []))
   handle('modpacks:current', async (): Promise<ModpackSummary | null> => {
     const pack = await currentModpack()

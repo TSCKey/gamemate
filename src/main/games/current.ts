@@ -82,6 +82,12 @@ async function cachedModpack(dir: string): Promise<Modpack | null> {
   if (packs.has(dir)) return packs.get(dir) ?? null
   const pack = await readModpack(dir)
   packs.set(dir, pack)
+  // Reads the pack's mod files in the background, so its first question finds them ready.
+  if (pack) {
+    void import('./mods/service')
+      .then((index) => index.ensureIndex(pack.path))
+      .catch(() => undefined)
+  }
   return pack
 }
 

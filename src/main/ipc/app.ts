@@ -27,6 +27,7 @@ import { checkForUpdates, installUpdate, updateState } from '../system/updater'
 import { removeSpeechModel, speechModelStatuses } from '../voice/voiceModels'
 import { systemLanguage } from '../system/language'
 import { clearOfficialCache } from '../games/officialCache'
+import { clearModIndex } from '../games/mods/service'
 import { clearSearchCache } from '../search/pipeline'
 
 function senderWindow(event: IpcMainInvokeEvent): BrowserWindow {
@@ -62,6 +63,7 @@ export function registerAppHandlers(
     deleteLogs()
     clearOfficialCache()
     clearSearchCache()
+    await clearModIndex()
     clearGeminiKey()
     clearEvents()
     clearSession()

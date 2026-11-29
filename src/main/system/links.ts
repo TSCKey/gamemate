@@ -26,6 +26,16 @@ export function allowWiki(site: WikiSite): void {
   otherWikis.add(new URL(site.articlePath.replace('$1', '')).origin)
 }
 
+// The wiki and mod pages of the player's mods, which answers about their modpack link to.
+export function allowModPage(url: string): void {
+  try {
+    const target = new URL(url)
+    if (target.protocol === 'https:') otherWikis.add(target.origin)
+  } catch {
+    // Not an address: nothing to allow.
+  }
+}
+
 // Pages from web search: Google's links to the results, and its Search Suggestions.
 const SEARCH_LINKS = [
   'https://vertexaisearch.cloud.google.com/grounding-api-redirect/',
