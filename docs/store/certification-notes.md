@@ -18,7 +18,7 @@ GameMate is a desktop gaming companion. Thank you for testing it.
 
 INSTALL: Per-user, no administrator rights. Silent install: GameMate-Setup-<version>.exe /S. The installer downloads nothing; the AI engine is inside it.
 
-FIRST RUN: 1) Choose a language. 2) Read the privacy summary and the AI notice, tick "I am 16 or older..." and "I accept the Terms...", then Accept and continue. 3) An optional screen offers features (finding games, online lookups, voice, a natural voice, screenshots, tray). Nothing is ticked; "Later" skips it.
+FIRST RUN: 1) Choose a language. 2) Read the privacy summary and the AI notice, tick "I am 16 or older..." and "I accept the Terms...", then Accept and continue. 3) An optional screen offers features (finding games, online lookups, voice, a natural voice, screenshots, tray). Nothing is ticked; "Remind me later" skips it.
 
 ONE-TIME MODEL DOWNLOAD: To get AI answers, click "Download Qwen3.5 2B (1.9 GB)" on the main screen (or Settings > Models). It downloads model data from Hugging Face, checks the checksum, and then works offline. Without a model, the app opens but cannot answer.
 
