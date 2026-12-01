@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SignPath artifact configuration "app": the folder electron-builder builds (dist/win-unpacked),
+     uploaded by .github/workflows/release.yml. Signs GameMate's own program. Copy it into the
+     SignPath project's artifact configuration with the slug "app" (docs/CODE-SIGNING.md). -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <pe-file path="GameMate.exe">
+      <authenticode-sign />
+    </pe-file>
+  </zip-file>
+</artifact-configuration>
