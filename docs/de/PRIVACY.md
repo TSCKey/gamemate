@@ -92,7 +92,7 @@ Nach der DSGVO hast du das Recht auf Auskunft über deine Daten (Art. 15), auf B
 
 Weil alles, was GameMate speichert, auf deinem eigenen PC liegt, kannst du die meisten dieser Rechte direkt in GameMate ausüben: deine Auswahl in den Einstellungen ansehen und ändern, optionale Funktionen ausschalten und **Meine Daten löschen** nutzen. Für Daten bei Google, den Wikis, Hugging Face oder GitHub wende dich an diese Dienste. Für alles andere schreib uns an [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
 
-Wenn du GameMate deinstallierst, wird das Programm entfernt, deine Daten bleiben aber erhalten, damit sie bei einer erneuten Installation wieder da sind. Um auch deine Daten zu entfernen, nutze vor dem Deinstallieren **Meine Daten löschen** oder lösche den Ordner %APPDATA%\GameMate.
+Wenn du GameMate deinstallierst, wird das Programm entfernt, deine Daten bleiben aber erhalten, damit sie bei einer erneuten Installation wieder da sind. Um auch deine Daten zu entfernen, nutze vor dem Deinstallieren **Meine Daten löschen** oder lösche den Ordner %APPDATA%\gamemate.
 
 ## 10. Beschwerden
 

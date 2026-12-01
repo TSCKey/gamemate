@@ -90,7 +90,7 @@ Under the GDPR you have the right to access your data (Art. 15), to correct it (
 
 Because everything GameMate stores is on your own PC, you can use most of these rights directly in GameMate: see and change your choices in Settings, turn optional features off, and use **Delete my data**. For data held by Google, the wikis, Hugging Face or GitHub, contact those services. For anything else, email us at [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
 
-Uninstalling GameMate removes the program but keeps your data, so that it's there if you install GameMate again. To remove your data as well, use **Delete my data** before uninstalling, or delete the folder %APPDATA%\GameMate.
+Uninstalling GameMate removes the program but keeps your data, so that it's there if you install GameMate again. To remove your data as well, use **Delete my data** before uninstalling, or delete the folder %APPDATA%\gamemate.
 
 ## 10. Complaints
 

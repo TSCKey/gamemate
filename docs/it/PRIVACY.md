@@ -92,7 +92,7 @@ In base al GDPR hai il diritto di accedere ai tuoi dati (art. 15), di rettificar
 
 Poiché tutto ciò che GameMate conserva si trova sul tuo PC, puoi esercitare la maggior parte di questi diritti direttamente in GameMate: vedere e modificare le tue scelte nelle Impostazioni, disattivare le funzioni facoltative e usare **Cancella i miei dati**. Per i dati detenuti da Google, dalle wiki, da Hugging Face o da GitHub, contatta questi servizi. Per tutto il resto, scrivici a [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
 
-Disinstallare GameMate rimuove il programma ma conserva i tuoi dati, così li ritrovi se reinstalli GameMate. Per rimuovere anche i tuoi dati, usa **Cancella i miei dati** prima di disinstallare, oppure elimina la cartella %APPDATA%\GameMate.
+Disinstallare GameMate rimuove il programma ma conserva i tuoi dati, così li ritrovi se reinstalli GameMate. Per rimuovere anche i tuoi dati, usa **Cancella i miei dati** prima di disinstallare, oppure elimina la cartella %APPDATA%\gamemate.
 
 ## 10. Reclami
 
