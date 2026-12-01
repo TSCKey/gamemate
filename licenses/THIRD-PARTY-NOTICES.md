@@ -18,6 +18,22 @@ this folder. GameMate itself is free software under the GNU General Public Licen
   Emscripten 3.1.50, with the dictionaries of those five languages. The build script is
   `scripts/espeak/build.sh` in GameMate's source code.
 
+## llama.cpp (build b11960)
+
+- What it does in GameMate: the built-in AI engine (`llama-server.exe` and its libraries, in the
+  `engine` folder next to this one). It runs the AI models on your PC.
+- Project: https://github.com/ggml-org/llama.cpp, release b11960 (commit 8642541b2), the
+  Windows x64 Vulkan build published by the project, unchanged. The files and their SHA-256
+  hashes are listed in `scripts/engine/manifest.json` in GameMate's source code.
+- Copyright (c) 2023-2026 The ggml authors.
+- License: MIT License. See `llama.cpp-MIT.txt`.
+
+## LLVM OpenMP runtime (libomp.dll)
+
+- Comes with llama.cpp's Windows build and lets it use several processor cores.
+- Project: https://github.com/llvm/llvm-project (folder `openmp`)
+- License: Apache License 2.0 with LLVM Exceptions. See `LLVM-OpenMP.txt`.
+
 ## kokoro-js 1.2.1
 
 - Runs the Kokoro voice model, by hexgrad.

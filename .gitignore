@@ -4,3 +4,7 @@ out
 .DS_Store
 .eslintcache
 *.log*
+
+# GameMate's AI engine, put there by scripts/engine/fetch-engine.mjs (pinned in its manifest.json).
+vendor/llama.cpp
+vendor/llama.cpp.partial

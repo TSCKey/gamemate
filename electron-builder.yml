@@ -27,6 +27,14 @@ extraResources:
     filter:
       - ort-wasm-simd-threaded.mjs
       - ort-wasm-simd-threaded.wasm
+  # GameMate's AI engine, llama.cpp's llama-server (scripts/engine/manifest.json), put into
+  # vendor/llama.cpp by `npm run engine`. It ships in the installer so GameMate never downloads a
+  # program; outside the archive, because Windows runs it as its own process.
+  - from: vendor/llama.cpp
+    to: engine
+    filter:
+      - '*.exe'
+      - '*.dll'
   # Third-party notices and license texts (eSpeak NG is GPL-licensed), next to the app where
   # Settings → Privacy & legal opens them.
   - from: licenses
