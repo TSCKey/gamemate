@@ -25,8 +25,10 @@ describe('the signed release', () => {
     run('refresh-latest-yml.mjs', exe)
     const sha512 = createHash('sha512').update('signed bytes').digest('base64')
     const latest = readFileSync(join(dir, 'latest.yml'), 'utf8')
-    expect(latest.split(`sha512: ${sha512}
-`)).toHaveLength(3)
+    expect(
+      latest.split(`sha512: ${sha512}
+`)
+    ).toHaveLength(3)
     expect(latest).toContain(`size: ${'signed bytes'.length}`)
     expect(existsSync(`${exe}.blockmap`)).toBe(false)
   })

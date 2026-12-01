@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/explicit-function-return-type -- plain Node script */
 // After the installer is signed (which changes its bytes), writes its new size and sha512 into
 // latest.yml, so installed copies accept the signed file as the update. The blockmap of the
 // unsigned installer no longer matches and is deleted: updates then download the whole file.

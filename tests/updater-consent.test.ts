@@ -16,7 +16,10 @@ vi.mock('electron', () => ({
 vi.mock('electron-updater', () => ({
   autoUpdater: { on: vi.fn(), checkForUpdates, downloadUpdate, quitAndInstall: vi.fn() },
   CancellationToken: class {
-    cancel(): void {}
+    cancelled = false
+    cancel(): void {
+      this.cancelled = true
+    }
   }
 }))
 vi.mock('../src/main/games/current', () => ({ foregroundGame: () => null }))
