@@ -1,6 +1,6 @@
 # Terms of Use
 
-Version 3 · Last updated: 27 November 2026
+Version 3 · Last updated: 1 December 2026
 
 These terms are an agreement between you and the provider of GameMate. Please read them before you use GameMate. You accept them when you first start GameMate, and you can withdraw your acceptance at any time in **Settings → Privacy & legal**.
 
@@ -31,6 +31,8 @@ Please don't use GameMate to break the law or the rights of others.
 
 GameMate's answers are written by an AI model. They can be incomplete, out of date or simply wrong, even when they sound sure, and the pictures and pages GameMate shows come from community wikis that can contain mistakes. Check important information yourself. GameMate's answers are not professional advice of any kind.
 
+GameMate uses generative AI: an AI model that runs on your PC with GameMate's built-in engine or, if you turn it on, Google Gemini. GameMate shows which AI wrote each answer. The answers don't come from the makers or publishers of your games, and they don't speak for them.
+
 ## 6. Games and their rules
 
 Some games, especially competitive online games, do not allow outside help during matches or forbid programs that capture the screen. GameMate does not change or read any game's files or memory, but it is **your responsibility** to follow the rules of the games you play. GameMate warns you about known competitive games, but it cannot know every game's rules. We are not responsible for actions a game publisher takes against your account.
@@ -41,7 +43,7 @@ Some features connect to services of other companies. Each of them has its own t
 
 - **Google Gemini and web search** (only if you turn them on): [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) and [Google Privacy Policy](https://policies.google.com/privacy). Web search results come from websites run by others, which GameMate does not check.
 - **Game wikis and Modrinth** (only if you turn on online lookups): each wiki's text and pictures are shared by their authors under the wiki's own license, which GameMate shows with every answer that uses them.
-- **Hugging Face** (AI models, speech models and the natural voices) and **GitHub** (GameMate's AI engine and updates): only when you download something or check for updates.
+- **Hugging Face** (AI models, speech models and the natural voices) and **GitHub** (updates): only when you download something or check for updates.
 
 GameMate is not affiliated with, endorsed by or sponsored by any game publisher. Game names and other trademarks belong to their owners; for example, Minecraft is a trademark of Mojang Synergies AB.
 

@@ -2,7 +2,7 @@
 
 Esta é uma tradução para sua conveniência. A [versão em inglês](../TERMS.md) é a vinculativa.
 
-Versão 3 · Última atualização: 27 de novembro de 2026
+Versão 3 · Última atualização: 1º de dezembro de 2026
 
 Estes termos são um acordo entre você e o fornecedor do GameMate. Leia-os antes de usar o GameMate. Você os aceita ao abrir o GameMate pela primeira vez e pode retirar sua aceitação a qualquer momento em **Configurações → Privacidade e aspectos legais**.
 
@@ -33,6 +33,8 @@ Não use o GameMate para violar a lei ou os direitos de outras pessoas.
 
 As respostas do GameMate são escritas por um modelo de IA. Elas podem estar incompletas, desatualizadas ou simplesmente erradas, mesmo quando parecem seguras, e as imagens e páginas que o GameMate mostra vêm de wikis da comunidade, que podem conter erros. Confira você mesmo as informações importantes. As respostas do GameMate não são aconselhamento profissional de nenhum tipo.
 
+O GameMate usa IA generativa: um modelo de IA que roda no seu PC com o motor integrado do GameMate ou, se você ativá-lo, o Google Gemini. O GameMate mostra qual IA escreveu cada resposta. As respostas não vêm dos criadores nem das publicadoras dos seus jogos e não falam em nome deles.
+
 ## 6. Os jogos e as suas regras
 
 Alguns jogos, especialmente jogos on-line competitivos, não permitem ajuda externa durante as partidas ou proíbem programas que capturam a tela. O GameMate não altera nem lê os arquivos ou a memória de nenhum jogo, mas é **sua responsabilidade** seguir as regras dos jogos que você joga. O GameMate avisa você sobre jogos competitivos conhecidos, mas não pode conhecer as regras de todos os jogos. Não somos responsáveis por medidas que uma publicadora de jogos tome contra a sua conta.
@@ -43,7 +45,7 @@ Alguns recursos se conectam a serviços de outras empresas. Cada uma tem os pró
 
 - **Google Gemini e pesquisa na web** (somente se você os ativar): [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) e [Política de Privacidade do Google](https://policies.google.com/privacy). Os resultados da pesquisa vêm de sites mantidos por terceiros, que o GameMate não verifica.
 - **Wikis de jogos e Modrinth** (somente se você ativar as consultas on-line): os textos e imagens de cada wiki são compartilhados pelos autores sob a licença do próprio wiki, que o GameMate mostra em cada resposta que os usa.
-- **Hugging Face** (modelos de IA, modelos de fala e as vozes naturais) e **GitHub** (o motor de IA do GameMate e as atualizações): somente quando você baixa algo ou procura atualizações.
+- **Hugging Face** (modelos de IA, modelos de fala e as vozes naturais) e **GitHub** (as atualizações): somente quando você baixa algo ou procura atualizações.
 
 O GameMate não é afiliado a nenhuma publicadora de jogos nem é endossado ou patrocinado por ela. Nomes de jogos e outras marcas pertencem aos seus donos; por exemplo, Minecraft é uma marca da Mojang Synergies AB.
 

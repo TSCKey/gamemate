@@ -306,7 +306,7 @@
     "onlyInYourWindowsUser": "Solo en tu carpeta de usuario de Windows, legible únicamente por tu cuenta de Windows.",
     "yourSettings": "Tus ajustes.",
     "yourGeminiApiKeyIf": "Tu clave de API de Gemini, si añadiste una, cifrada por Windows.",
-    "aiModelsGamemateSAi": "Los modelos de IA, el motor de IA de GameMate, y los modelos de voz y las voces que descargaste.",
+    "aiModelsGamemateSAi": "Los modelos de IA, y los modelos de voz y las voces que descargaste.",
     "gamesFoundOrAddedTheir": "Los juegos encontrados o añadidos: su nombre, carpeta o programa, y la dirección de la wiki.",
     "openLogFolder": "Abrir la carpeta de registros",
     "whenYouUseOnlineFeatures": "Cuando usas funciones en línea",

@@ -2,7 +2,7 @@
 
 Esta é uma tradução para sua conveniência. A [versão em inglês](../PRIVACY.md) é a vinculativa.
 
-Versão 3 · Última atualização: 29 de novembro de 2026
+Versão 3 · Última atualização: 1º de dezembro de 2026
 
 Esta política explica o que acontece com os seus dados pessoais quando você usa o GameMate. Ela foi escrita para atender ao Regulamento Geral sobre a Proteção de Dados da UE (RGPD), à lei alemã de proteção de dados em telecomunicações e serviços digitais (TDDDG) e à Lei de Proteção de Dados Pessoais do Reino da Arábia Saudita (PDPL).
 
@@ -26,7 +26,7 @@ O GameMate guarda o seguinte na pasta dele no seu perfil de usuário do Windows,
 | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | Suas configurações, inclusive quando você aceitou estes documentos e deu cada consentimento                                                          | Para lembrar suas escolhas e como registro dos seus consentimentos           | Até você mudá-las ou apagar seus dados                                                          |
 | Sua chave de API do Gemini, se você adicionar uma, criptografada pelo Windows                                                                        | Para usar o Gemini                                                           | Até você removê-la, retirar seu consentimento ao Gemini ou apagar seus dados                    |
-| Modelos de IA, o motor de IA do GameMate, modelos de fala e vozes que você baixou                                                                    | Para rodar a IA no seu PC                                                    | Até você removê-los ou apagar seus dados                                                        |
+| Modelos de IA, modelos de fala e vozes que você baixou                                                                                               | Para rodar a IA no seu PC                                                    | Até você removê-los ou apagar seus dados                                                        |
 | Jogos encontrados ou adicionados: nome, pasta ou programa, endereço da wiki                                                                          | Para ajudar no jogo que você está jogando                                    | Até você retirar esse consentimento ou apagar seus dados                                        |
 | Notícias e notas de patch oficiais que o GameMate leu (páginas de sites de jogos, nada sobre você)                                                   | Para responder perguntas sobre o jogo, como o último patch, também off-line  | Até 60 dias; apagadas em Configurações → IA e on-line ou com os seus dados                      |
 | Índice dos arquivos de mods do seu modpack (os nomes, receitas e páginas de guia dos seus mods, nada sobre você)                                     | Para responder com exatidão a perguntas sobre o seu modpack, também off-line | Até você apagá-lo em Configurações → Jogos ou com os seus dados; no máximo cerca de 400 MB      |
@@ -43,7 +43,7 @@ Suas conversas, capturas de tela, gravações de voz e o que o companheiro perce
 - **Os dados de partida do próprio jogo:** se você ativar a Stats API do Rocket League no arquivo de configurações do jogo, o GameMate recebe os dados da partida do jogo (como nomes dos jogadores, gols, defesas e o relógio) por uma conexão somente no seu PC. Ele nunca envia nada ao jogo, e os dados ficam na memória como o restante do que o companheiro percebeu.
 - **Seu microfone** só é usado enquanto a entrada de voz está ativada e você pressiona o atalho de voz ou 🎤. Sua fala é transformada em texto no seu PC.
 - **Leitura em voz alta:** a voz natural que você baixou (Kokoro ou Supertonic) transforma as respostas e os comentários em fala no seu PC. Para o Kokoro, o eSpeak NG, que vem com o GameMate, determina a pronúncia, também no seu PC. Nenhum texto é enviado para lugar nenhum para ser lido em voz alta.
-- **O modelo de IA** que roda no seu PC (o motor do próprio GameMate, ou o Ollama, se você usá-lo) recebe suas perguntas e capturas de tela somente no seu PC.
+- **O modelo de IA** que roda no seu PC (o motor do próprio GameMate, que é instalado com ele, ou o Ollama, se você usá-lo) recebe suas perguntas e capturas de tela somente no seu PC.
 
 ## 5. Recursos opcionais que precisam do seu consentimento
 
@@ -73,8 +73,8 @@ Se você escolher o Gemini para as respostas ou para o companheiro, o GameMate e
 
 ## 6. Conexões que não são consentimentos opcionais
 
-- **Os downloads que você inicia** (modelos de IA, modelos de fala e as vozes naturais Kokoro (cerca de 345 MB) e Supertonic (401 MB) do Hugging Face, o motor de IA do GameMate do GitHub) se conectam a esses serviços quando você clica em **Baixar**, porque você os pediu (art. 6 (1) (b) RGPD). Marcar um download nessa tela e clicar em **Continuar** também o inicia.
-- **A busca por atualizações** pergunta ao GitHub qual é a versão mais recente do GameMate e as notas dela, logo depois de ele iniciar e a cada poucas horas. Uma nova versão só é baixada quando você clica em **Baixar**, ou sozinha se você ativar **Baixar atualizações automaticamente**, e é instalada quando você reinicia ou fecha o GameMate. Fazemos isso para entregar correções de segurança e melhorias (nosso interesse legítimo, art. 6 (1) (f) RGPD). Você pode desativar a busca em **Configurações → Sobre o GameMate**. O GameMate não procura atualizações antes de você aceitar os Termos de uso.
+- **Os downloads que você inicia** (modelos de IA, modelos de fala e as vozes naturais Kokoro (cerca de 345 MB) e Supertonic (401 MB) do Hugging Face) se conectam a esses serviços quando você clica em **Baixar**, porque você os pediu (art. 6 (1) (b) RGPD). Marcar um download nessa tela e clicar em **Continuar** também o inicia. O GameMate baixa apenas dados (modelos e vozes), nunca programas, e verifica cada arquivo antes de usá-lo.
+- **A busca por atualizações** pergunta ao GitHub qual é a versão mais recente do GameMate e as notas dela, logo depois de ele iniciar e a cada poucas horas. Uma nova versão só é baixada quando você clica em **Baixar**, ou sozinha se você ativar **Baixar atualizações automaticamente**, e é instalada quando você reinicia ou fecha o GameMate. Fazemos isso para entregar correções de segurança e melhorias (nosso interesse legítimo, art. 6 (1) (f) RGPD). Você pode desativar a busca em **Configurações → Sobre o GameMate**. O GameMate não procura atualizações antes de você aceitar os Termos de uso. Uma atualização só é instalada se corresponder à soma de verificação publicada com ela no GitHub.
 
 Como qualquer conexão na internet, essas solicitações mostram ao serviço o seu endereço IP e informações técnicas básicas (como o nome e a versão do aplicativo). Nós nunca recebemos essas informações.
 
@@ -92,6 +92,8 @@ Pelo RGPD, você tem direito de acessar seus dados (art. 15), de corrigi-los (ar
 
 Como tudo o que o GameMate guarda está no seu próprio PC, você pode exercer a maioria desses direitos diretamente no GameMate: ver e mudar suas escolhas nas Configurações, desativar recursos opcionais e usar **Apagar meus dados**. Para dados mantidos pelo Google, pelas wikis, pelo Hugging Face ou pelo GitHub, entre em contato com esses serviços. Para qualquer outra coisa, escreva para [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
 
+Desinstalar o GameMate remove o programa, mas mantém seus dados, para que estejam lá se você instalar o GameMate de novo. Para remover também seus dados, use **Apagar meus dados** antes de desinstalar, ou apague a pasta %APPDATA%\GameMate.
+
 ## 10. Reclamações
 
 Você pode reclamar a uma autoridade de proteção de dados, em especial a do lugar onde você mora ou trabalha:
@@ -101,7 +103,7 @@ Você pode reclamar a uma autoridade de proteção de dados, em especial a do lu
 
 ## 11. Crianças e adolescentes
 
-O GameMate se destina a pessoas a partir de 16 anos, ou mais novas com a permissão de um dos pais ou de um responsável legal. O Gemini é só para pessoas a partir de 18 anos, como o Google exige.
+O GameMate se destina a pessoas a partir de 16 anos, ou mais novas com a permissão de um dos pais ou de um responsável legal. O Gemini é só para pessoas a partir de 18 anos, como o Google exige. O GameMate não nos envia nada, então não recebemos dados de ninguém, nem de crianças.
 
 ## 12. Nenhuma decisão automatizada
 
