@@ -62,4 +62,12 @@ describe('the bundled AI engine', () => {
     }
     expect(offenders).toEqual([])
   })
+
+  it('isn’t described to the player as a download', () => {
+    const en = readFileSync(join(root, 'src', 'shared', 'i18n', 'en.json'), 'utf8')
+    expect(en).not.toMatch(/engine[^."]*GitHub|installs GameMate's AI engine/i)
+    for (const doc of ['PRIVACY.md', 'TERMS.md']) {
+      expect(readFileSync(join(root, 'docs', doc), 'utf8')).not.toMatch(/AI engine[^.]*GitHub/)
+    }
+  })
 })

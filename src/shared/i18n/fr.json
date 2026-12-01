@@ -236,7 +236,7 @@
   },
   "modelsPanel": {
     "aiModelsOnThisPc": "Modèles d’IA sur ce PC",
-    "theyRunOnYourGraphics": "Ils tournent sur votre carte graphique et fonctionnent hors ligne : rien de ce que vous demandez ne quitte ce PC. Le premier téléchargement installe aussi le moteur d’IA de GameMate (37 Mo).",
+    "theyRunOnYourGraphics": "Ils tournent sur votre carte graphique et fonctionnent hors ligne : rien de ce que vous demandez ne quitte ce PC.",
     "recommended": "Recommandé",
     "cancel": "Annuler",
     "keep": "Garder",
@@ -326,7 +326,7 @@
       "findingYourGames": "<b>La recherche de vos jeux</b> n’a lieu qu’après votre autorisation dans Paramètres → Jeux. GameMate lit alors les listes de jeux de vos launchers (Steam, Epic Games, Battle.net, Riot), vos modpacks CurseForge et le nom du programme au premier plan. Tout reste sur votre PC ; pour trouver les wikis, seuls les noms des jeux sont envoyés à wiki.gg et Fandom.",
       "yourMicrophone": "<b>Votre micro</b> n’est utilisé que si la saisie vocale est activée et que vous appuyez sur le raccourci vocal ou sur 🎤. La parole est transcrite en texte sur ce PC.",
       "chatsAndTheCompanionLog": "<b>Les conversations et le journal du compagnon</b> ne sont conservés que tant que GameMate est ouvert.",
-      "onlineFeaturesAreOffUntil": "<b>Les fonctions en ligne sont désactivées jusqu’à ce que vous les activiez :</b> la recherche sur le wiki de votre jeu ou Modrinth (seul le sujet est envoyé) et Google Gemini (vos questions et captures sont envoyées à Google). Les téléchargements n’ont lieu qu’une fois, à votre demande : les modèles d’IA et vocaux viennent de Hugging Face, et le moteur d’IA de GameMate de GitHub. La recherche de mises à jour interroge GitHub sur la dernière version de GameMate (vous pouvez la désactiver)."
+      "onlineFeaturesAreOffUntil": "<b>Les fonctions en ligne sont désactivées jusqu’à ce que vous les activiez :</b> la recherche sur le wiki de votre jeu ou Modrinth (seul le sujet est envoyé) et Google Gemini (vos questions et captures sont envoyées à Google). Les téléchargements n’ont lieu qu’une fois, à votre demande : les modèles d’IA et vocaux viennent de Hugging Face. Le moteur d’IA est inclus dans GameMate. La recherche de mises à jour interroge GitHub sur la dernière version de GameMate (vous pouvez la désactiver)."
     },
     "aLogOfWhatGamemate": "Un journal de ce que GameMate a fait (comme démarrer l’IA ou rechercher des mises à jour), pour trouver les problèmes. Il ne contient jamais vos questions ni les réponses et n’est jamais envoyé nulle part.",
     "geminiTerms": "<b>Google Gemini :</b> <terms>conditions de l’API Gemini</terms> et <privacy>règles de confidentialité de Google</privacy>.",
