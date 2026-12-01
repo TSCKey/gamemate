@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Settings } from '../../../preload/index.d'
 import { PrivacySummary } from '../components/PrivacyPanel'
+import { AiNotice } from '../components/AiNotice'
 import { errorMessage } from '../hooks/useSettings'
 import { LegalReader, type LegalDoc } from './LegalReader'
 import { legalText } from './texts'
@@ -57,6 +58,7 @@ function TermsGate({ settings }: { settings: Settings }): React.JSX.Element {
             {changed ? t('termsGate.pleaseReadAndAcceptThe') : t('termsGate.beforeYouStartHereIs')}
           </p>
           <PrivacySummary />
+          <AiNotice />
           <p className="terms-read">
             <Trans
               i18nKey="termsGate.pleaseReadTheFull"

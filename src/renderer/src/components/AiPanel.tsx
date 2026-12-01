@@ -4,6 +4,7 @@ import { errorMessage } from '../hooks/useSettings'
 import { LINKS } from '../constants'
 import { ExternalLink, Field, Section, Toggle } from './ui'
 import { Trans } from 'react-i18next'
+import { AiNotice } from './AiNotice'
 import { t } from '../i18n'
 
 // A sensible default from the player's model list: a regular Flash model if there is one.
@@ -198,6 +199,7 @@ function AiPanel({
         title={t('aiPanel.whichAiAnswers')}
         description={t('aiPanel.everythingRunsOnThisPc')}
       >
+        <AiNotice />
         <Field
           label={t('aiPanel.yourQuestions')}
           help={

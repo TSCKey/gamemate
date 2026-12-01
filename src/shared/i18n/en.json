@@ -837,5 +837,8 @@
       "download": "The download didn’t finish. Try again.",
       "corrupt": "The download was damaged, so it was thrown away. Try again."
     }
+  },
+  "aiNotice": {
+    "text": "Answers and comments are written by AI models: one that runs on your PC, or Google Gemini if you turn it on. They can be wrong, and they don't come from the makers of your games."
   }
 }

@@ -841,5 +841,8 @@
       "download": "Il download non è stato completato. Riprova.",
       "corrupt": "Il download era danneggiato ed è stato eliminato. Riprova."
     }
+  },
+  "aiNotice": {
+    "text": "Le risposte e i commenti sono scritti da modelli di IA: uno che funziona sul tuo PC, oppure Google Gemini se lo attivi. Possono essere sbagliati e non provengono dai creatori dei tuoi giochi."
   }
 }

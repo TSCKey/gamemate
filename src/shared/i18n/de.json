@@ -837,5 +837,8 @@
       "download": "Der Download wurde nicht fertig. Versuch es erneut.",
       "corrupt": "Der Download war beschädigt und wurde verworfen. Versuch es erneut."
     }
+  },
+  "aiNotice": {
+    "text": "Antworten und Kommentare schreiben KI-Modelle: eines, das auf deinem PC läuft, oder Google Gemini, wenn du es einschaltest. Sie können falsch sein und stammen nicht von den Herstellern deiner Spiele."
   }
 }

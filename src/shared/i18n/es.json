@@ -841,5 +841,8 @@
       "download": "La descarga no terminó. Inténtalo de nuevo.",
       "corrupt": "La descarga estaba dañada, así que se descartó. Inténtalo de nuevo."
     }
+  },
+  "aiNotice": {
+    "text": "Las respuestas y los comentarios los escriben modelos de IA: uno que funciona en tu PC, o Google Gemini si lo activas. Pueden equivocarse y no vienen de los creadores de tus juegos."
   }
 }
