@@ -25,7 +25,9 @@ says how a release has to be published for that to work, and what the app does w
    ```
 
 4. `.github/workflows/release.yml` runs on the tag. It checks the tag matches `package.json`, runs
-   the tests, builds the installer and publishes a release titled `GameMate <version>` with:
+   the tests, puts the pinned AI engine into the build (`npm run engine`: llama.cpp from
+   `scripts/engine/manifest.json`, the zip and every file checked against their SHA-256), builds
+   the installer (signed, once [code signing](CODE-SIGNING.md) is set up) and publishes a release titled `GameMate <version>` with:
    - `GameMate-Setup-<version>.exe`: the installer, also what updates download;
    - `GameMate-Setup-<version>.exe.blockmap`: lets an update download only the changed parts;
    - `latest.yml`: the newest version, the installer's file name, size and **sha512**, and the
@@ -36,9 +38,15 @@ Things that break updates:
 - **A draft or pre-release.** GameMate only looks at full releases (`releaseType: release` in
   `electron-builder.yml`, and the app doesn't accept pre-releases).
 - **Replacing the installer without `latest.yml`, or the other way round.** The sha512 in
-  `latest.yml` must match the `.exe`; otherwise every download is rejected as damaged. Re-running
-  the workflow for a tag (Actions → Release → Run workflow) replaces all three files together,
-  which is fine; anyone downloading at that moment retries.
+  `latest.yml` must match the `.exe`; otherwise every download is rejected as damaged.
+
+A published installer is **never replaced**: the Microsoft Store listing and installed copies rely
+on `https://github.com/TSCKey/gamemate/releases/download/v<version>/GameMate-Setup-<version>.exe`
+always giving the same file. Re-running the workflow for a tag (Actions → Release → Run workflow)
+only uploads files the release doesn't have yet and refreshes the release text. To fix a bad
+release, publish a new version. Turn on GitHub's **immutable releases** (Settings → General →
+Releases) so that not even a person with write access can swap a published file.
+
 - **Deleting a release's files**, renaming the repository, or changing `publish` in
   `electron-builder.yml`. Installed copies keep asking the repository they were built for.
 - **Going back to a lower version.** To undo a bad release, publish a new, higher version.
@@ -81,11 +89,10 @@ GitHub's wait) in `updates.json` in its data folder; **Delete my data** removes 
 
 ## Code signing
 
-The installer isn't code-signed yet, so the only integrity check is the sha512 from
-`latest.yml` (served over HTTPS from the same release). If GameMate is signed later, set
-`win.signtoolOptions.publisherName` in `electron-builder.yml`: electron-updater then also refuses
-an update that isn't signed by that publisher. Changing the publisher name later stops older
-installs from updating.
+See [CODE-SIGNING.md](CODE-SIGNING.md). Once the release workflow signs, every installed copy
+built by it refuses an update that isn't signed by the same publisher (`publisherName` in the
+app's `app-update.yml`), on top of the sha512 check. Changing the publisher later stops those
+copies from updating, so pick the signing service before the first signed release.
 
 ## Not built: a beta channel
 

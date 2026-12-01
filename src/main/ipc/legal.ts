@@ -30,6 +30,7 @@ export const AFTER_TERMS = new Set([
   'gemini:set-key',
   'gemini:models',
   'updates:check',
+  'updates:download',
   'updates:install',
   'features:apply'
 ])

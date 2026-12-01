@@ -3,8 +3,13 @@
 # match the version in package.json, and the version's English patch notes
 # (src/shared/patchNotes/<version>/en.md) become the release notes:
 #   git tag -a v1.0.2 -m "GameMate 1.0.2" && git push origin v1.0.2
-# It can also be run by hand (Actions → Release → Run workflow) to rebuild an existing tag's
-# release, replacing its files and its release text (edits made on GitHub are overwritten).
+# It can also be run by hand (Actions → Release → Run workflow) for a tag: that fills in a
+# release's missing files and its release text (edits made on GitHub are overwritten), but it
+# never replaces a file a release already has. A published installer is never changed (the
+# Microsoft Store and installed copies rely on it): publish a new version instead.
+#
+# Code signing (docs/CODE-SIGNING.md) runs when the repository variable SIGNPATH_ORGANIZATION_ID
+# is set, with the secret SIGNPATH_API_TOKEN. Without them the installer is built unsigned.
 name: Release
 
 on:
@@ -18,9 +23,14 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 env:
   TAG: ${{ inputs.tag || github.ref_name }}
+  SIGNED: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+  # The publisher name in the signing certificate. Installed copies built with it refuse any
+  # update that isn't signed by this publisher, so it can never change once released.
+  PUBLISHER: SignPath Foundation
 
 jobs:
   release:
@@ -41,11 +51,87 @@ jobs:
             echo "Tag $TAG doesn't match package.json ($version)." && exit 1
           fi
       - run: npm ci
+      # GameMate's AI engine (llama.cpp), pinned in scripts/engine/manifest.json: the release zip
+      # and every file in it are checked against their SHA-256 before they go into the installer.
+      - run: npm run engine
+      - run: node scripts/engine/fetch-engine.mjs --check
       - run: npm test
-      # Build only; the files are uploaded below in one step. (electron-builder's own publishing
-      # uploads each file separately and lost the installer when they raced.)
       - run: npm run build
-      - run: npx electron-builder --win --publish never
+
+      # Unsigned: one step, as before signing was set up.
+      - name: Build the installer (unsigned)
+        if: env.SIGNED != 'true'
+        run: npx electron-builder --win --publish never
+
+      # Signed: the app's own programs are signed first, then the installer is built from them and
+      # signed itself. SignPath signs on its servers; the certificate never reaches this runner.
+      - name: Build the app folder
+        if: env.SIGNED == 'true'
+        run: npx electron-builder --win --dir --publish never "-c.win.signtoolOptions.publisherName=${{ env.PUBLISHER }}"
+      - name: Upload the app folder for signing
+        if: env.SIGNED == 'true'
+        id: unsigned-app
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-app
+          path: dist/win-unpacked
+      - name: Sign the app's programs
+        if: env.SIGNED == 'true'
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: gamemate
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: app
+          github-artifact-id: ${{ steps.unsigned-app.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: dist/win-unpacked
+      # Where installed copies look for updates, with the publisher an update must be signed by
+      # (a build from a prepackaged folder doesn't write it itself).
+      - name: Point updates at signed releases
+        if: env.SIGNED == 'true'
+        run: node scripts/sign/write-app-update-yml.mjs dist/win-unpacked "${{ env.PUBLISHER }}"
+      - name: Build the installer from the signed app
+        if: env.SIGNED == 'true'
+        run: npx electron-builder --win nsis --prepackaged dist/win-unpacked --publish never "-c.win.signtoolOptions.publisherName=${{ env.PUBLISHER }}"
+      - name: Upload the installer for signing
+        if: env.SIGNED == 'true'
+        id: unsigned-installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-installer
+          path: dist/GameMate-Setup-*.exe
+      - name: Sign the installer
+        if: env.SIGNED == 'true'
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: gamemate
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: installer
+          github-artifact-id: ${{ steps.unsigned-installer.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: dist
+      - name: Describe the signed installer in latest.yml
+        if: env.SIGNED == 'true'
+        shell: bash
+        run: node scripts/sign/refresh-latest-yml.mjs "dist/GameMate-Setup-${TAG#v}.exe"
+      # signtool's own check: a valid signature chaining to a trusted root, with a timestamp.
+      - name: Verify the signatures
+        if: env.SIGNED == 'true'
+        shell: pwsh
+        run: |
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1
+          $version = $env:TAG.TrimStart('v')
+          foreach ($file in @("dist/GameMate-Setup-$version.exe", 'dist/win-unpacked/GameMate.exe')) {
+            & $signtool.FullName verify /pa /tw /v $file
+            if ($LASTEXITCODE -ne 0) { throw "$file isn't validly signed." }
+          }
+          $publisher = (Get-AuthenticodeSignature "dist/GameMate-Setup-$version.exe").SignerCertificate.Subject
+          if ($publisher -notmatch [regex]::Escape("CN=$env:PUBLISHER")) { throw "Signed by $publisher, not $env:PUBLISHER." }
+
       # GameMate's eSpeak NG (GPL-3.0-or-later) is its own build (vendor/espeak-ng, checked against
       # its manifest by npm test above). Its complete source at the commit it was built from, and
       # the script that built it, are published beside the installer
@@ -68,12 +154,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="${TAG#v}"
-          files=(dist/GameMate-Setup-$version.exe dist/GameMate-Setup-$version.exe.blockmap dist/latest.yml dist/sources/espeak-ng-1.52.0-source.tar.gz dist/sources/gamemate-espeak-build.tar.gz)
+          files=(dist/GameMate-Setup-$version.exe dist/latest.yml dist/sources/espeak-ng-1.52.0-source.tar.gz dist/sources/gamemate-espeak-build.tar.gz)
+          # The blockmap only exists for an unsigned build (signing changes the installer).
+          [ -f "dist/GameMate-Setup-$version.exe.blockmap" ] && files+=("dist/GameMate-Setup-$version.exe.blockmap")
           notes=src/shared/patchNotes/$version/en.md
           { cat "$notes"; sed "s/<version>/$version/g" .github/release-install-note.md; } > dist/release-notes.md
           ls -l "${files[@]}"
           if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" "${files[@]}" --clobber
+            # Never replace a published file: its download address must always give the same bytes.
+            have=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+            missing=()
+            for f in "${files[@]}"; do
+              if grep -qxF "$(basename "$f")" <<< "$have"; then
+                echo "Keeping the published $(basename "$f")."
+              else
+                missing+=("$f")
+              fi
+            done
+            if [ ${#missing[@]} -gt 0 ]; then gh release upload "$TAG" "${missing[@]}"; fi
             gh release edit "$TAG" --notes-file dist/release-notes.md
           else
             gh release create "$TAG" "${files[@]}" --title "GameMate $version" --notes-file dist/release-notes.md

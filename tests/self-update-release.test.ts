@@ -89,4 +89,21 @@ describe('the release setup', () => {
     }
     expect(read('electron-builder.yml')).toContain('artifactName: GameMate-Setup-${version}.${ext}')
   })
+
+  it('never replaces a published installer, so its download address always gives the same file', () => {
+    const workflow = read('.github/workflows/release.yml')
+    expect(workflow).not.toContain('--clobber')
+    expect(workflow).toContain('Never replace a published file')
+  })
+
+  it('bundles the checked engine, and verifies signatures and their publisher when signing', () => {
+    const workflow = read('.github/workflows/release.yml')
+    expect(workflow).toMatch(/npm run engine[\s\S]*fetch-engine\.mjs --check[\s\S]*npm test/)
+    expect(workflow).toContain('verify /pa /tw /v')
+    expect(workflow).toContain('write-app-update-yml.mjs')
+    expect(workflow).toContain('refresh-latest-yml.mjs')
+    // No certificate, password or token is written into the workflow itself.
+    expect(workflow).toContain('secrets.SIGNPATH_API_TOKEN')
+    expect(workflow).not.toMatch(/api-token: (?!\$\{\{ secrets\.)/)
+  })
 })
