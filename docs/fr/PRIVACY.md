@@ -2,7 +2,7 @@
 
 Ceci est une traduction fournie pour votre confort. Seule la [version anglaise](../PRIVACY.md) fait foi.
 
-Version 3 · Dernière mise à jour : 1er décembre 2026
+Version 3 · Dernière mise à jour : 4 décembre 2026
 
 Cette politique explique ce qu'il advient de vos données personnelles lorsque vous utilisez GameMate. Elle est rédigée pour respecter le Règlement général sur la protection des données de l'UE (RGPD), la loi allemande sur la protection des données dans les télécommunications et les services numériques (TDDDG) et la loi sur la protection des données personnelles du Royaume d'Arabie saoudite (PDPL).
 
@@ -74,7 +74,7 @@ Si vous choisissez Gemini pour les réponses ou pour le compagnon, GameMate envo
 ## 6. Connexions qui ne sont pas des consentements facultatifs
 
 - **Les téléchargements que vous lancez** (modèles d'IA, modèles vocaux et les voix naturelles Kokoro (environ 345 Mo) et Supertonic (401 Mo) depuis Hugging Face) se connectent à ces services lorsque vous cliquez sur **Télécharger**, parce que vous les avez demandés (art. 6 (1) (b) RGPD). Cocher un téléchargement sur cet écran et cliquer sur **Continuer** le lance aussi. GameMate ne télécharge que des données (modèles et voix), jamais de programmes, et vérifie chaque fichier avant de l'utiliser.
-- **La recherche de mises à jour** demande à GitHub la dernière version de GameMate et ses notes de version, peu après le démarrage puis toutes les quelques heures. Une nouvelle version n'est téléchargée que lorsque vous cliquez sur **Télécharger**, ou d'elle-même si vous activez **Télécharger les mises à jour automatiquement**, et elle s'installe lorsque vous redémarrez ou quittez GameMate. Nous le faisons pour fournir des correctifs de sécurité et des améliorations (notre intérêt légitime, art. 6 (1) (f) RGPD). Vous pouvez désactiver la recherche dans **Paramètres → À propos de GameMate**. GameMate ne recherche aucune mise à jour avant que vous ayez accepté les Conditions d'utilisation. Une mise à jour n'est installée que si elle correspond à la somme de contrôle publiée avec elle sur GitHub.
+- **La recherche de mises à jour** demande à GitHub la dernière version de GameMate et ses notes de version, peu après le démarrage puis toutes les quelques heures. Une nouvelle version n'est téléchargée que lorsque vous cliquez sur **Télécharger**, ou d'elle-même si vous activez **Télécharger les mises à jour automatiquement**, et elle s'installe lorsque vous redémarrez ou quittez GameMate. Nous le faisons pour fournir des correctifs de sécurité et des améliorations (notre intérêt légitime, art. 6 (1) (f) RGPD). Vous pouvez désactiver la recherche dans **Paramètres → À propos de GameMate**. GameMate ne recherche aucune mise à jour avant que vous ayez accepté les Conditions d'utilisation. Une mise à jour n'est installée que si elle correspond à la somme de contrôle publiée avec elle sur GitHub. Dans la version du Microsoft Store, c'est le Store qui installe les mises à jour, et GameMate ne recherche pas de mises à jour lui-même.
 
 Comme toute connexion sur internet, ces requêtes montrent au service votre adresse IP et des informations techniques de base (comme le nom et la version de l'application). Nous ne recevons jamais ces informations.
 
@@ -92,7 +92,7 @@ En vertu du RGPD, vous avez le droit d'accéder à vos données (art. 15), de le
 
 Comme tout ce que GameMate conserve se trouve sur votre propre PC, vous pouvez exercer la plupart de ces droits directement dans GameMate : voir et modifier vos choix dans les Paramètres, désactiver les fonctions facultatives et utiliser **Supprimer mes données**. Pour les données détenues par Google, les wikis, Hugging Face ou GitHub, contactez ces services. Pour toute autre question, écrivez-nous à [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
 
-La désinstallation de GameMate supprime le programme mais conserve vos données, pour qu'elles soient là si vous réinstallez GameMate. Pour supprimer aussi vos données, utilisez **Supprimer mes données** avant de désinstaller, ou supprimez le dossier %APPDATA%\gamemate.
+La désinstallation de GameMate supprime le programme mais conserve vos données, pour qu'elles soient là si vous réinstallez GameMate. Pour supprimer aussi vos données, utilisez **Supprimer mes données** avant de désinstaller, ou supprimez le dossier %APPDATA%\gamemate. Désinstaller la version du Microsoft Store supprime aussi les données qu'elle a enregistrées.
 
 ## 10. Réclamations
 

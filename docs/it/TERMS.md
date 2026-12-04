@@ -2,7 +2,7 @@
 
 Questa è una traduzione per tua comodità. Fa fede la [versione inglese](../TERMS.md).
 
-Versione 3 · Ultimo aggiornamento: 1º dicembre 2026
+Versione 3 · Ultimo aggiornamento: 4 dicembre 2026
 
 Queste condizioni sono un accordo tra te e il fornitore di GameMate. Leggile prima di usare GameMate. Le accetti al primo avvio di GameMate e puoi revocare la tua accettazione in qualsiasi momento in **Impostazioni → Privacy e note legali**.
 
@@ -46,6 +46,7 @@ Alcune funzioni si collegano a servizi di altre aziende. Ognuna ha le proprie co
 - **Google Gemini e ricerca sul web** (solo se li attivi): [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) e [Norme sulla privacy di Google](https://policies.google.com/privacy). I risultati della ricerca provengono da siti web gestiti da altri, che GameMate non controlla.
 - **Wiki dei giochi e Modrinth** (solo se attivi le ricerche online): testi e immagini di ogni wiki sono condivisi dai loro autori con la licenza della wiki, che GameMate mostra con ogni risposta che li usa.
 - **Hugging Face** (modelli di IA, modelli vocali e le voci naturali) e **GitHub** (gli aggiornamenti): solo quando scarichi qualcosa o cerchi aggiornamenti.
+- **Microsoft Store** (se hai ottenuto GameMate lì): i termini di Microsoft per lo Store si applicano al modo in cui GameMate ti viene fornito e aggiornato.
 
 GameMate non è affiliato ad alcun editore di giochi né da questi approvato o sponsorizzato. I nomi dei giochi e gli altri marchi appartengono ai rispettivi titolari; per esempio, Minecraft è un marchio di Mojang Synergies AB.
 
@@ -81,7 +82,7 @@ In breve: non devi usare la voce Supertonic per violare la legge; per danneggiar
 
 ## 9. Disponibilità e modifiche di GameMate
 
-GameMate è offerto così com'è. Possiamo modificare, aggiornare o interrompere lo sviluppo di GameMate in qualsiasi momento. Gli aggiornamenti sono offerti tramite la funzione di aggiornamento di GameMate, e puoi disattivare la ricerca automatica degli aggiornamenti.
+GameMate è offerto così com'è. Possiamo modificare, aggiornare o interrompere lo sviluppo di GameMate in qualsiasi momento. Gli aggiornamenti sono offerti tramite la funzione di aggiornamento di GameMate, e puoi disattivare la ricerca automatica degli aggiornamenti. Se hai ottenuto GameMate dal Microsoft Store, gli aggiornamenti arrivano invece tramite lo Store.
 
 ## 10. Responsabilità
 

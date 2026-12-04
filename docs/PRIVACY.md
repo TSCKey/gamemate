@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Version 3 · Last updated: 1 December 2026
+Version 3 · Last updated: 4 December 2026
 
 This policy explains what happens to your personal data when you use GameMate. It is written to meet the EU General Data Protection Regulation (GDPR), the German Telecommunications Digital Services Data Protection Act (TDDDG) and the Personal Data Protection Law of the Kingdom of Saudi Arabia (PDPL).
 
@@ -72,7 +72,7 @@ If you choose Gemini for answers or for the companion, GameMate sends to Google:
 ## 6. Connections that are not optional consents
 
 - **Downloads you start** (AI models, speech models and the natural voices Kokoro (about 345 MB) and Supertonic (401 MB) from Hugging Face) connect to those services when you click **Download**, because you asked for them (Art. 6 (1) (b) GDPR). Ticking a download on that screen and pressing **Continue** also starts it. GameMate downloads only data (models and voices), never programs, and checks each file before using it.
-- **Update checks** ask GitHub for the latest version of GameMate and its patch notes, shortly after GameMate starts and every few hours. A new version is downloaded only when you click **Download**, or by itself if you turn on **Download updates automatically**, and it installs when you restart or quit GameMate. We do this to deliver security fixes and improvements (our legitimate interest, Art. 6 (1) (f) GDPR). You can turn the checks off in **Settings → About GameMate**. GameMate makes no update check before you have accepted the Terms of Use. An update is installed only if it matches the checksum published with it on GitHub.
+- **Update checks** ask GitHub for the latest version of GameMate and its patch notes, shortly after GameMate starts and every few hours. A new version is downloaded only when you click **Download**, or by itself if you turn on **Download updates automatically**, and it installs when you restart or quit GameMate. We do this to deliver security fixes and improvements (our legitimate interest, Art. 6 (1) (f) GDPR). You can turn the checks off in **Settings → About GameMate**. GameMate makes no update check before you have accepted the Terms of Use. An update is installed only if it matches the checksum published with it on GitHub. In the version from the Microsoft Store, the Store installs updates and GameMate makes no update checks of its own.
 
 Like any connection on the internet, these requests show the service your IP address and basic technical information (such as the app's name and version). We never receive this information.
 
@@ -90,7 +90,7 @@ Under the GDPR you have the right to access your data (Art. 15), to correct it (
 
 Because everything GameMate stores is on your own PC, you can use most of these rights directly in GameMate: see and change your choices in Settings, turn optional features off, and use **Delete my data**. For data held by Google, the wikis, Hugging Face or GitHub, contact those services. For anything else, email us at [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
 
-Uninstalling GameMate removes the program but keeps your data, so that it's there if you install GameMate again. To remove your data as well, use **Delete my data** before uninstalling, or delete the folder %APPDATA%\gamemate.
+Uninstalling GameMate removes the program but keeps your data, so that it's there if you install GameMate again. To remove your data as well, use **Delete my data** before uninstalling, or delete the folder %APPDATA%\gamemate. Uninstalling the version from the Microsoft Store also removes the data it stored.
 
 ## 10. Complaints
 

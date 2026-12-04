@@ -2,7 +2,7 @@
 
 Esta é uma tradução para sua conveniência. A [versão em inglês](../PRIVACY.md) é a vinculativa.
 
-Versão 3 · Última atualização: 1º de dezembro de 2026
+Versão 3 · Última atualização: 4 de dezembro de 2026
 
 Esta política explica o que acontece com os seus dados pessoais quando você usa o GameMate. Ela foi escrita para atender ao Regulamento Geral sobre a Proteção de Dados da UE (RGPD), à lei alemã de proteção de dados em telecomunicações e serviços digitais (TDDDG) e à Lei de Proteção de Dados Pessoais do Reino da Arábia Saudita (PDPL).
 
@@ -74,7 +74,7 @@ Se você escolher o Gemini para as respostas ou para o companheiro, o GameMate e
 ## 6. Conexões que não são consentimentos opcionais
 
 - **Os downloads que você inicia** (modelos de IA, modelos de fala e as vozes naturais Kokoro (cerca de 345 MB) e Supertonic (401 MB) do Hugging Face) se conectam a esses serviços quando você clica em **Baixar**, porque você os pediu (art. 6 (1) (b) RGPD). Marcar um download nessa tela e clicar em **Continuar** também o inicia. O GameMate baixa apenas dados (modelos e vozes), nunca programas, e verifica cada arquivo antes de usá-lo.
-- **A busca por atualizações** pergunta ao GitHub qual é a versão mais recente do GameMate e as notas dela, logo depois de ele iniciar e a cada poucas horas. Uma nova versão só é baixada quando você clica em **Baixar**, ou sozinha se você ativar **Baixar atualizações automaticamente**, e é instalada quando você reinicia ou fecha o GameMate. Fazemos isso para entregar correções de segurança e melhorias (nosso interesse legítimo, art. 6 (1) (f) RGPD). Você pode desativar a busca em **Configurações → Sobre o GameMate**. O GameMate não procura atualizações antes de você aceitar os Termos de uso. Uma atualização só é instalada se corresponder à soma de verificação publicada com ela no GitHub.
+- **A busca por atualizações** pergunta ao GitHub qual é a versão mais recente do GameMate e as notas dela, logo depois de ele iniciar e a cada poucas horas. Uma nova versão só é baixada quando você clica em **Baixar**, ou sozinha se você ativar **Baixar atualizações automaticamente**, e é instalada quando você reinicia ou fecha o GameMate. Fazemos isso para entregar correções de segurança e melhorias (nosso interesse legítimo, art. 6 (1) (f) RGPD). Você pode desativar a busca em **Configurações → Sobre o GameMate**. O GameMate não procura atualizações antes de você aceitar os Termos de uso. Uma atualização só é instalada se corresponder à soma de verificação publicada com ela no GitHub. Na versão da Microsoft Store, a Store instala as atualizações e o GameMate não procura atualizações por conta própria.
 
 Como qualquer conexão na internet, essas solicitações mostram ao serviço o seu endereço IP e informações técnicas básicas (como o nome e a versão do aplicativo). Nós nunca recebemos essas informações.
 
@@ -92,7 +92,7 @@ Pelo RGPD, você tem direito de acessar seus dados (art. 15), de corrigi-los (ar
 
 Como tudo o que o GameMate guarda está no seu próprio PC, você pode exercer a maioria desses direitos diretamente no GameMate: ver e mudar suas escolhas nas Configurações, desativar recursos opcionais e usar **Apagar meus dados**. Para dados mantidos pelo Google, pelas wikis, pelo Hugging Face ou pelo GitHub, entre em contato com esses serviços. Para qualquer outra coisa, escreva para [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
 
-Desinstalar o GameMate remove o programa, mas mantém seus dados, para que estejam lá se você instalar o GameMate de novo. Para remover também seus dados, use **Apagar meus dados** antes de desinstalar, ou apague a pasta %APPDATA%\gamemate.
+Desinstalar o GameMate remove o programa, mas mantém seus dados, para que estejam lá se você instalar o GameMate de novo. Para remover também seus dados, use **Apagar meus dados** antes de desinstalar, ou apague a pasta %APPDATA%\gamemate. Desinstalar a versão da Microsoft Store também remove os dados que ela guardou.
 
 ## 10. Reclamações
 

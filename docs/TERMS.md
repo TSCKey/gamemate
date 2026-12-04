@@ -1,6 +1,6 @@
 # Terms of Use
 
-Version 3 · Last updated: 1 December 2026
+Version 3 · Last updated: 4 December 2026
 
 These terms are an agreement between you and the provider of GameMate. Please read them before you use GameMate. You accept them when you first start GameMate, and you can withdraw your acceptance at any time in **Settings → Privacy & legal**.
 
@@ -44,6 +44,7 @@ Some features connect to services of other companies. Each of them has its own t
 - **Google Gemini and web search** (only if you turn them on): [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) and [Google Privacy Policy](https://policies.google.com/privacy). Web search results come from websites run by others, which GameMate does not check.
 - **Game wikis and Modrinth** (only if you turn on online lookups): each wiki's text and pictures are shared by their authors under the wiki's own license, which GameMate shows with every answer that uses them.
 - **Hugging Face** (AI models, speech models and the natural voices) and **GitHub** (updates): only when you download something or check for updates.
+- **Microsoft Store** (if you got GameMate there): Microsoft's terms for the Store apply to how GameMate is delivered to you and updated.
 
 GameMate is not affiliated with, endorsed by or sponsored by any game publisher. Game names and other trademarks belong to their owners; for example, Minecraft is a trademark of Mojang Synergies AB.
 
@@ -77,7 +78,7 @@ You agree not to use the Supertonic voice, or anything made from it:
 
 ## 9. Availability and changes to GameMate
 
-GameMate is offered as it is. We may change, update or stop developing GameMate at any time. Updates are offered through GameMate's update function, and you can turn automatic update checks off.
+GameMate is offered as it is. We may change, update or stop developing GameMate at any time. Updates are offered through GameMate's update function, and you can turn automatic update checks off. If you got GameMate from the Microsoft Store, updates come through the Store instead.
 
 ## 10. Liability
 

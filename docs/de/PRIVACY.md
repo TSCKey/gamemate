@@ -2,7 +2,7 @@
 
 Dies ist eine Übersetzung zu deiner Bequemlichkeit. Verbindlich ist die [englische Fassung](../PRIVACY.md).
 
-Version 3 · Zuletzt aktualisiert: 1. Dezember 2026
+Version 3 · Zuletzt aktualisiert: 4. Dezember 2026
 
 Diese Erklärung beschreibt, was mit deinen personenbezogenen Daten geschieht, wenn du GameMate nutzt. Sie ist so geschrieben, dass sie der EU-Datenschutz-Grundverordnung (DSGVO), dem deutschen Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz (TDDDG) und dem Gesetz zum Schutz personenbezogener Daten des Königreichs Saudi-Arabien (PDPL) entspricht.
 
@@ -74,7 +74,7 @@ Wenn du Gemini für Antworten oder für den Begleiter wählst, sendet GameMate a
 ## 6. Verbindungen, die keine optionalen Einwilligungen sind
 
 - **Downloads, die du startest** (KI-Modelle, Sprachmodelle und die natürlichen Stimmen Kokoro (etwa 345 MB) und Supertonic (401 MB) von Hugging Face), verbinden sich mit diesen Diensten, wenn du auf **Herunterladen** klickst, weil du sie angefordert hast (Art. 6 Abs. 1 lit. b DSGVO). Wenn du auf diesem Bildschirm einen Download ankreuzt und auf **Weiter** klickst, startet er ebenfalls. GameMate lädt nur Daten herunter (Modelle und Stimmen), nie Programme, und prüft jede Datei, bevor es sie nutzt.
-- **Die Suche nach Updates** fragt GitHub nach der neuesten Version von GameMate und ihren Patchnotes, kurz nach dem Start und alle paar Stunden. Eine neue Version wird nur heruntergeladen, wenn du auf **Herunterladen** klickst, oder von selbst, wenn du **Updates automatisch herunterladen** einschaltest, und sie wird installiert, wenn du GameMate neu startest oder beendest. Wir tun das, um Sicherheitskorrekturen und Verbesserungen auszuliefern (unser berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Du kannst die Suche unter **Einstellungen → Über GameMate** ausschalten. GameMate sucht nicht nach Updates, bevor du die Nutzungsbedingungen angenommen hast. Ein Update wird nur installiert, wenn es zu der Prüfsumme passt, die mit ihm auf GitHub veröffentlicht wurde.
+- **Die Suche nach Updates** fragt GitHub nach der neuesten Version von GameMate und ihren Patchnotes, kurz nach dem Start und alle paar Stunden. Eine neue Version wird nur heruntergeladen, wenn du auf **Herunterladen** klickst, oder von selbst, wenn du **Updates automatisch herunterladen** einschaltest, und sie wird installiert, wenn du GameMate neu startest oder beendest. Wir tun das, um Sicherheitskorrekturen und Verbesserungen auszuliefern (unser berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Du kannst die Suche unter **Einstellungen → Über GameMate** ausschalten. GameMate sucht nicht nach Updates, bevor du die Nutzungsbedingungen angenommen hast. Ein Update wird nur installiert, wenn es zu der Prüfsumme passt, die mit ihm auf GitHub veröffentlicht wurde. In der Version aus dem Microsoft Store installiert der Store die Updates, und GameMate sucht selbst nicht nach Updates.
 
 Wie jede Verbindung im Internet zeigen diese Anfragen dem Dienst deine IP-Adresse und grundlegende technische Angaben (etwa den Namen und die Version der App). Wir erhalten diese Angaben nie.
 
@@ -92,7 +92,7 @@ Nach der DSGVO hast du das Recht auf Auskunft über deine Daten (Art. 15), auf B
 
 Weil alles, was GameMate speichert, auf deinem eigenen PC liegt, kannst du die meisten dieser Rechte direkt in GameMate ausüben: deine Auswahl in den Einstellungen ansehen und ändern, optionale Funktionen ausschalten und **Meine Daten löschen** nutzen. Für Daten bei Google, den Wikis, Hugging Face oder GitHub wende dich an diese Dienste. Für alles andere schreib uns an [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
 
-Wenn du GameMate deinstallierst, wird das Programm entfernt, deine Daten bleiben aber erhalten, damit sie bei einer erneuten Installation wieder da sind. Um auch deine Daten zu entfernen, nutze vor dem Deinstallieren **Meine Daten löschen** oder lösche den Ordner %APPDATA%\gamemate.
+Wenn du GameMate deinstallierst, wird das Programm entfernt, deine Daten bleiben aber erhalten, damit sie bei einer erneuten Installation wieder da sind. Um auch deine Daten zu entfernen, nutze vor dem Deinstallieren **Meine Daten löschen** oder lösche den Ordner %APPDATA%\gamemate. Wenn du die Version aus dem Microsoft Store deinstallierst, werden auch die Daten entfernt, die sie gespeichert hat.
 
 ## 10. Beschwerden
 
