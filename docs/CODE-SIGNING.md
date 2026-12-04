@@ -1,5 +1,10 @@
 # Code signing GameMate
 
+> **Not needed for the Microsoft Store.** GameMate goes into the Store as an MSIX package, which
+> Microsoft signs (see [store/README.md](store/README.md)). This page is about signing the
+> installer on GitHub: it removes Windows' "unknown publisher" warning there, and it's required
+> only for the Store's other route, an EXE submission ([store/exe-installer.md](store/exe-installer.md)).
+
 The Microsoft Store takes GameMate as an EXE installer only if the installer, and the programs
 in it, are signed with a certificate that chains to the
 [Microsoft Trusted Root Program](https://learn.microsoft.com/security/trusted-root/participants-list).

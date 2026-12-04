@@ -47,7 +47,7 @@ All of these are data files (weights, settings, vocabularies). GameMate never do
    generated list and outside this branch's scope.)
 2. **Supertonic (OpenRAIL-M)** may be redistributed, but every user must be bound by its use
    restrictions. GameMate does this in the Terms (§8), which users accept before downloading.
-3. **LFM Open License** isn't OSI-approved. GameMate's own fine-tunings under it are bundled in the
+3. **LFM Open License** isn't OSI-approved (this only matters for SignPath, i.e. the EXE route). GameMate's own fine-tunings under it are bundled in the
    installer. SignPath Foundation asks that all components use OSI-approved licenses: tell
    SignPath about these files when applying, or ship them as a download instead.
 4. Nothing found that can't be redistributed.

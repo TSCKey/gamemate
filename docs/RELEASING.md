@@ -53,6 +53,14 @@ Releases) so that not even a person with write access can swap a published file.
   Installs of the old 1.x builds can't update to 0.x for the same reason; they need the
   installer from the release page.
 
+## The Microsoft Store package
+
+The same workflow also builds the Store's package (`GameMate-<version>.appx`) once
+`build/store-identity.json` has Partner Center's product identity. It isn't attached to the
+release: download it from the run's artifacts (`microsoft-store-package`) and upload it in
+Partner Center, which signs it. The Store version doesn't update itself; the Store updates it.
+See [store/README.md](store/README.md).
+
 ## What an installed GameMate does
 
 - **Checking.** About 10 seconds after it starts (never delaying start-up), then every 6 hours,

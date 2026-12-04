@@ -40,8 +40,14 @@ connection. Google Gemini is optional and uses your own API key.
 Settings → Privacy & legal → Delete my data removes everything GameMate stored on your PC.
 
 **How do I uninstall GameMate?**
-Windows Settings → Apps → Installed apps → GameMate → Uninstall. Uninstalling keeps your settings
-and downloaded models in case you reinstall; use Delete my data first to remove them too.
+Windows Settings → Apps → Installed apps → GameMate → Uninstall. The version from the Microsoft
+Store removes everything it stored when you uninstall it. The version from GitHub keeps your
+settings and downloaded models in case you reinstall; use Delete my data first to remove them
+too.
+
+**How do I update GameMate?**
+The version from the Microsoft Store is updated by the Store. The version from GitHub tells you
+when a new version is out (Settings → About GameMate).
 
 ## Legal
 
