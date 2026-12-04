@@ -1,0 +1,6 @@
+{
+  "//": "The product identity from Partner Center (Apps and games → GameMate → Product identity). These values are public: Windows shows them for every installed package. Fill them in once the name is reserved; until then `npm run build:store` refuses to build an upload, and `npm run build:store -- --test` builds a package with test values for trying it locally.",
+  "identityName": null,
+  "publisher": null,
+  "publisherDisplayName": "Omar Abulebda"
+}

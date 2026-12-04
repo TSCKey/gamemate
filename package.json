@@ -21,6 +21,7 @@
     "engine": "node scripts/engine/fetch-engine.mjs",
     "build:unpack": "npm run engine && npm run build && electron-builder --dir",
     "build:win": "npm run engine && npm run build && electron-builder --win",
+    "build:store": "npm run engine && npm run build && node scripts/store/build-msix.mjs",
     "build:mac": "electron-vite build && electron-builder --mac",
     "build:linux": "electron-vite build && electron-builder --linux"
   },
