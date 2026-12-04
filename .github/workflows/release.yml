@@ -176,3 +176,16 @@ jobs:
           else
             gh release create "$TAG" "${files[@]}" --title "GameMate $version" --notes-file dist/release-notes.md
           fi
+
+      # The Microsoft Store package (MSIX), once build/store-identity.json has Partner Center's
+      # product identity. It isn't attached to the release: download it from this run's artifacts
+      # and upload it in Partner Center, which signs it. Built last, so it can't touch the files
+      # published above.
+      - name: Build the Microsoft Store package
+        run: node scripts/store/build-msix.mjs --if-ready
+      - name: Keep the Microsoft Store package with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: microsoft-store-package
+          path: dist/GameMate-*.appx
+          if-no-files-found: ignore

@@ -54,4 +54,11 @@ describe('the Microsoft Store package', () => {
     const scripts = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).scripts
     expect(scripts['build:store']).toMatch(/^npm run engine && npm run build && /)
   })
+
+  it('is built by the release workflow once the identity is filled in, never published', () => {
+    const workflow = readFileSync(join(root, '.github', 'workflows', 'release.yml'), 'utf8')
+    expect(workflow).toContain('build-msix.mjs --if-ready')
+    expect(workflow).toContain('name: microsoft-store-package')
+    expect(workflow).not.toMatch(/files=\([^)]*appx/)
+  })
 })

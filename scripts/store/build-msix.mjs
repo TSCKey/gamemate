@@ -3,6 +3,7 @@
 //
 //   node scripts/store/build-msix.mjs          for uploading to Partner Center
 //   node scripts/store/build-msix.mjs --test   with test values, for installing on this PC
+//   node scripts/store/build-msix.mjs --if-ready   skips quietly until the identity is filled in
 //
 // The product identity comes from build/store-identity.json (Partner Center → Product identity).
 import { existsSync, readFileSync, readdirSync } from 'fs'
@@ -14,6 +15,10 @@ const test = process.argv.includes('--test')
 const saved = JSON.parse(readFileSync(join('build', 'store-identity.json'), 'utf8'))
 const identity = test ? { ...saved, ...TEST_IDENTITY } : saved
 const problems = identityProblems(identity)
+if (problems.length && process.argv.includes('--if-ready')) {
+  console.log('No Microsoft Store package: build/store-identity.json isn’t filled in yet.')
+  process.exit(0)
+}
 if (problems.length) {
   console.error(
     `build/store-identity.json isn't filled in yet: ${problems.join(', ')}.\n` +
