@@ -21,7 +21,8 @@ export function AboutView({
 }): React.JSX.Element {
   const { i18n } = useTranslation()
   const [notes, setNotes] = useState<(PatchNotes & { language?: string })[] | null>(null)
-  const dev = state.status === 'dev'
+  // Running from source or installed from the Microsoft Store: GameMate doesn't update itself.
+  const dev = state.status === 'dev' || state.status === 'store'
   const busy = state.status === 'checking' || state.status === 'downloading'
   const checked = formatDate(state.checkedAt, i18n.language, true)
   const latest = state.latest
@@ -72,28 +73,30 @@ export function AboutView({
           </button>
         </Field>
       </Section>
-      <Section title={t('updates.automatic')}>
-        <Field
-          label={t('generalPanel.checkForUpdatesAutomatically')}
-          help={t('updates.checkAutomaticallyHelp')}
-        >
-          <Toggle
+      {state.status !== 'store' && (
+        <Section title={t('updates.automatic')}>
+          <Field
             label={t('generalPanel.checkForUpdatesAutomatically')}
-            checked={settings.autoUpdate}
-            onChange={(autoUpdate) => update({ autoUpdate })}
-          />
-        </Field>
-        <Field
-          label={t('updates.downloadAutomatically')}
-          help={t('updates.downloadAutomaticallyHelp')}
-        >
-          <Toggle
+            help={t('updates.checkAutomaticallyHelp')}
+          >
+            <Toggle
+              label={t('generalPanel.checkForUpdatesAutomatically')}
+              checked={settings.autoUpdate}
+              onChange={(autoUpdate) => update({ autoUpdate })}
+            />
+          </Field>
+          <Field
             label={t('updates.downloadAutomatically')}
-            checked={settings.autoDownloadUpdates}
-            onChange={(autoDownloadUpdates) => update({ autoDownloadUpdates })}
-          />
-        </Field>
-      </Section>
+            help={t('updates.downloadAutomaticallyHelp')}
+          >
+            <Toggle
+              label={t('updates.downloadAutomatically')}
+              checked={settings.autoDownloadUpdates}
+              onChange={(autoDownloadUpdates) => update({ autoDownloadUpdates })}
+            />
+          </Field>
+        </Section>
+      )}
       {notes && <PatchNotesWindow notes={notes} onClose={() => setNotes(null)} />}
     </>
   )

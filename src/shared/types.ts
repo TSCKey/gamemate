@@ -441,9 +441,11 @@ export interface ReleaseNotes {
 export type UpdateProblem = 'offline' | 'rateLimited' | 'check' | 'download' | 'corrupt'
 
 export interface UpdateState {
-  // 'dev' when running from source (no updates). 'available': a newer version was found and isn't
+  // 'dev' when running from source (no updates); 'store' when installed from the Microsoft Store,
+  // which updates GameMate itself. 'available': a newer version was found and isn't
   // downloaded yet; 'ready': it's downloaded and verified, and installs on restart.
-  status: 'dev' | 'idle' | 'checking' | 'none' | 'available' | 'downloading' | 'ready' | 'error'
+  status:
+    'dev' | 'store' | 'idle' | 'checking' | 'none' | 'available' | 'downloading' | 'ready' | 'error'
   // The installed version.
   version: string
   // The newest published version, when it's newer than the installed one; its release's title

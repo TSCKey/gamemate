@@ -836,7 +836,8 @@
       "check": "Die Suche nach Updates hat nicht geklappt. GameMate versucht es später erneut.",
       "download": "Der Download wurde nicht fertig. Versuch es erneut.",
       "corrupt": "Der Download war beschädigt und wurde verworfen. Versuch es erneut."
-    }
+    },
+    "fromStore": "Updates kommen aus dem Microsoft Store."
   },
   "aiNotice": {
     "text": "Antworten und Kommentare schreiben KI-Modelle: eines, das auf deinem PC läuft, oder Google Gemini, wenn du es einschaltest. Sie können falsch sein und stammen nicht von den Herstellern deiner Spiele."

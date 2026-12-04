@@ -840,7 +840,8 @@
       "check": "Impossibile cercare aggiornamenti. GameMate riproverà più tardi.",
       "download": "Il download non è stato completato. Riprova.",
       "corrupt": "Il download era danneggiato ed è stato eliminato. Riprova."
-    }
+    },
+    "fromStore": "Gli aggiornamenti arrivano dal Microsoft Store."
   },
   "aiNotice": {
     "text": "Le risposte e i commenti sono scritti da modelli di IA: uno che funziona sul tuo PC, oppure Google Gemini se lo attivi. Possono essere sbagliati e non provengono dai creatori dei tuoi giochi."

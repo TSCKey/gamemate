@@ -840,7 +840,8 @@
       "check": "Não foi possível procurar atualizações. O GameMate tentará de novo mais tarde.",
       "download": "O download não terminou. Tente de novo.",
       "corrupt": "O download estava corrompido e foi descartado. Tente de novo."
-    }
+    },
+    "fromStore": "As atualizações vêm da Microsoft Store."
   },
   "aiNotice": {
     "text": "As respostas e os comentários são escritos por modelos de IA: um que roda no seu PC, ou o Google Gemini, se você ativá-lo. Eles podem estar errados e não vêm dos criadores dos seus jogos."

@@ -84,4 +84,19 @@ describe('update checks and the Terms of Use', () => {
       expect(list).toContain(`'${channel}'`)
     }
   })
+
+  it('are never made by a copy installed from the Microsoft Store, which updates it itself', async () => {
+    Object.defineProperty(process, 'windowsStore', { value: true, configurable: true })
+    try {
+      const updater = await import('../src/main/system/updater')
+      updater.startUpdater()
+      change({ termsVersion: 3 })
+      await vi.advanceTimersByTimeAsync(7 * 24 * 60 * 60 * 1000)
+      expect(await updater.checkForUpdates()).toEqual({ status: 'store', version: '0.5.2' })
+      expect(checkForUpdates).not.toHaveBeenCalled()
+      expect(downloadUpdate).not.toHaveBeenCalled()
+    } finally {
+      Object.defineProperty(process, 'windowsStore', { value: undefined, configurable: true })
+    }
+  })
 })

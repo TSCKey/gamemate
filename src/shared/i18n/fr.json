@@ -840,7 +840,8 @@
       "check": "Impossible de rechercher des mises à jour. GameMate réessaiera plus tard.",
       "download": "Le téléchargement n’a pas abouti. Réessayez.",
       "corrupt": "Le téléchargement était endommagé, il a donc été supprimé. Réessayez."
-    }
+    },
+    "fromStore": "Les mises à jour viennent du Microsoft Store."
   },
   "aiNotice": {
     "text": "Les réponses et les commentaires sont écrits par des modèles d’IA : un modèle qui fonctionne sur votre PC, ou Google Gemini si vous l’activez. Ils peuvent se tromper et ne viennent pas des éditeurs de vos jeux."
