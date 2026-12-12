@@ -186,6 +186,46 @@ For a game the player doesn't have, only its official posts are read up front; i
 to the AI's `game_wiki` tool, as before. The Privacy Policy therefore needs no change, and there
 are no new settings or texts to translate.
 
+## Modpacks: what the pack itself defines (2026-12-12)
+
+The mod index (`src/main/games/mods`) read only the mods' jars, recipe scripts and datapack recipes.
+It now also reads what the pack adds (`packContent.ts`): FTB Quests (SNBT and JSON5, texts in the
+quest, in `lang/` or as `{key}`), `kubejs/assets` and other resource folders, KubeJS display names
+(as text), datapack definitions with a title (StoneBlock 4's Echoes), and names in configs (never
+the values). Each entry keeps its kind and source file; the pack's name and version are kept once.
+Only the part whose files changed is read again, and the jars aren't touched.
+
+Order for a question in a pack: the pack's index, the mod's wiki (skipped when the pack's own quests
+say how and no recipe does) or its Modrinth page, then the web with the pack's name in the query.
+`search/fuzzy.ts` holds the matching rules: typos by word length (under 4 letters none, 4-7 one,
+8-11 two, 12 and up three), filler words ignored, any word order, exact names first.
+`ai/honest.ts` writes "couldn't find it" when every source is empty, without asking the AI, and
+catches replies that claim something doesn't exist.
+
+`scripts/search-bench/packs.bench.test.ts`, 45 questions on the installed packs:
+
+|                                     | Before | After |
+| ----------------------------------- | ------ | ----- |
+| Right thing given to the AI         | 9/45   | 45/45 |
+| StoneBlock 4                        | 1/19   | 19/19 |
+| All the Mods 10                     | 3/13   | 13/13 |
+| Prominence II                       | 5/13   | 13/13 |
+| With typos                          | 5/15   | 15/15 |
+| Made-up names answered with nothing | 0/3    | 3/3   |
+
+The rules were tuned on these questions. For two of them, whose names only appear as a quest's task,
+the expected quest was corrected during the work; "before" couldn't find either. A fairer check:
+120 random quest names from four other packs (All the Mods 11, Craft to Exile 2, Architect's Exodus,
+Roguelike Adventures and Dungeons 2) were found 113 times as written and 109 times with one wrong
+letter.
+
+StoneBlock 4 (437 mods) on the owner's laptop: 8 s for the first build, 1 s when nothing changed,
+30 MB on disk, of which 0.9 MB is the pack's own content; about 2 MB more memory than before while
+a question uses it, and none when idle.
+
+Not read: quest books other than FTB Quests (Better Questing, Heracles, Vault Hunters' own), and
+resource packs the player added.
+
 ## Extending it
 
 - **A question to the test set:** an entry in `scripts/search-bench/questions.json` with the

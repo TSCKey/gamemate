@@ -18,6 +18,10 @@ export type EntryType =
   | 'mechanic'
   | 'recipe'
   | 'mod'
+  // Defined by the pack itself, not by a mod.
+  | 'quest'
+  | 'chapter'
+  | 'npc'
 
 export interface ModLinks {
   homepage?: string
@@ -118,4 +122,40 @@ export interface JarIndex {
   sha1?: string
 }
 
+// Where in the pack's own files something was found.
+export type PackOrigin = 'quests' | 'lang' | 'data' | 'scripts' | 'config' | 'guide'
+
+// Something the pack itself defines: a quest, an NPC, a place, a module of its machines.
+export interface PackEntry {
+  type: EntryType
+  id: string
+  title: string
+  local?: string
+  // What the pack's files say about it, plain text ('' when they only name it).
+  text: string
+  from: PackOrigin
+  // The file it is in, inside the pack's folder.
+  source: string
+  // A quest's chapter, the quests before it, and the items it asks for and gives (ids).
+  group?: string
+  after?: string[]
+  items?: string[]
+  rewards?: string[]
+}
+
+// An item, block or mob the pack names, and the file that names it.
+export type PackNamed = NameEntry & { source: string; from: PackOrigin }
+
+export interface PackContent {
+  // The pack's name and version, as its launcher has them ('' if unknown).
+  name: string
+  version: string
+  entries: PackEntry[]
+  // Files that couldn't be read (names only).
+  problems: string[]
+}
+
 export const INDEX_FORMAT = 1
+// The pack's summary has its own format: a new one is put together from the saved jar indexes,
+// without reading the jars again.
+export const PACK_FORMAT = 2

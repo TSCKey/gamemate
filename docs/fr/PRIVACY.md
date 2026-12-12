@@ -2,7 +2,7 @@
 
 Ceci est une traduction fournie pour votre confort. Seule la [version anglaise](../PRIVACY.md) fait foi.
 
-Version 3 · Dernière mise à jour : 29 novembre 2026
+Version 3 · Dernière mise à jour : 12 décembre 2026
 
 Cette politique explique ce qu'il advient de vos données personnelles lorsque vous utilisez GameMate. Elle est rédigée pour respecter le Règlement général sur la protection des données de l'UE (RGPD), la loi allemande sur la protection des données dans les télécommunications et les services numériques (TDDDG) et la loi sur la protection des données personnelles du Royaume d'Arabie saoudite (PDPL).
 
@@ -53,15 +53,19 @@ Ces fonctions sont désactivées jusqu'à ce que vous les activiez. En activer u
 
 GameMate lit les listes de jeux de Steam, Epic Games, Battle.net et Riot sur votre PC, vos dossiers de modpacks CurseForge et le nom du programme au premier plan. Cela reste sur votre PC. Pour trouver le wiki de chaque jeu, **seul le nom du jeu** est envoyé à wiki.gg et Fandom. Retirer ce consentement supprime aussi la liste des jeux trouvés par GameMate.
 
-Pour le modpack Minecraft que vous utilisez, GameMate lit aussi les fichiers de ses mods (les noms, recettes et livres de guide qu'ils contiennent) ainsi que ses scripts de recettes et ses datapacks, afin que les réponses soient exactes pour votre pack. Cela reste aussi sur votre PC ; vous pouvez le désactiver dans **Paramètres → Jeux**.
+Pour le modpack Minecraft que vous utilisez, GameMate lit aussi les fichiers de ses mods (les noms, recettes et livres de guide qu'ils contiennent) ainsi que ses scripts de recettes et ses datapacks, afin que les réponses soient exactes pour votre pack. Cela reste aussi sur votre PC ; vous pouvez le désactiver dans **Paramètres → Jeux**. Il lit aussi les fichiers du pack lui-même : ses quêtes, textes, pages de guide et définitions (de personnages, par exemple), les noms donnés par ses scripts et les noms présents dans ses fichiers de réglages, mais jamais la valeur d'un réglage. Les scripts sont seulement lus comme du texte, jamais exécutés.
 
 ### Recherches en ligne (Paramètres → IA et en ligne)
 
 Lorsqu'une question porte sur un élément d'un jeu, GameMate envoie **le sujet** (par exemple « Ender Dragon ») au wiki de ce jeu (comme minecraft.wiki, un wiki Fandom ou un wiki wiki.gg) et, pour les mods Minecraft, le nom du mod à Modrinth, puis télécharge le texte de la page et les images qu'il vous montre. Votre question elle-même n'est pas envoyée. Pour Hollow Knight: Silksong, GameMate interroge aussi le wiki du jeu pour obtenir ses listes de boss et de zones, afin de reconnaître leurs noms sur votre écran ; aucune information vous concernant n'est envoyée.
 
-Pour une question sur un élément d'un mod Minecraft, GameMate envoie aussi le sujet au wiki propre à ce mod s'il en a un (par exemple le Create Wiki sur Fandom), sinon au Feed The Beast Wiki (ftbwiki.org). Pour relier les mods de votre pack à leurs pages Modrinth, il envoie à Modrinth, une fois par pack, les empreintes (sommes de contrôle SHA-1) de vos fichiers de mods : elles indiquent seulement quels fichiers de mods vous avez.
+Pour une question sur un élément d'un mod Minecraft, GameMate envoie aussi le sujet au wiki propre à ce mod s'il en a un (par exemple le Create Wiki sur Fandom), sinon au Feed The Beast Wiki (ftbwiki.org). Pour relier les mods de votre pack à leurs pages Modrinth, il envoie à Modrinth, une fois par pack, les empreintes (sommes de contrôle SHA-1) de vos fichiers de mods : elles indiquent seulement quels fichiers de mods vous avez. Quand rien dans les fichiers du pack ne correspond à une question qui cherche quelque chose, le nom recherché est aussi envoyé au Feed The Beast Wiki et à Modrinth.
 
 Quand vous posez une question sur un jeu, GameMate télécharge aussi, en plus de son wiki, les pages d'actualités officielles du jeu : le site, le blog ou le journal des modifications du studio et les annonces du jeu sur Steam (store.steampowered.com). Seule la page est demandée ; rien de votre question n'est envoyé. Comme tout site web, ces sites voient votre adresse IP et la traitent selon leurs propres politiques de confidentialité. Vous pouvez désactiver cette partie séparément dans **Paramètres → IA et en ligne**.
+
+### Recherche sur le web sans Gemini (Paramètres → IA et en ligne)
+
+Si vous activez **Rechercher sur le web sans Gemini**, GameMate envoie à DuckDuckGo (html.duckduckgo.com), sans compte, une courte requête faite des mots-clés de votre question et du nom du jeu, et lit certaines des pages trouvées : seulement sur des sites examinés à cette fin (comme les wikis de jeux et les sites officiels des jeux), et seulement les pages que leur robots.txt autorise. Ces sites ne reçoivent que l'adresse de la page. Les résultats et les pages restent quelques heures en mémoire et ne sont pas enregistrés. DuckDuckGo et ces sites voient votre adresse IP et la traitent selon leurs propres politiques de confidentialité. Cette fonction est désactivée tant que vous ne l'activez pas. Pour un modpack Minecraft, les recherches, avec ou sans Gemini, nomment le pack au lieu du jeu. Le nom d'un pack que vous avez composé vous-même avec CurseForge n'est pas envoyé.
 
 ### Recherche sur le web (Paramètres → IA et en ligne)
 
@@ -80,7 +84,7 @@ Comme toute connexion sur internet, ces requêtes montrent au service votre adre
 
 ## 7. Qui reçoit des données
 
-Uniquement les services que vous utilisez via GameMate, chacun en tant que responsable de traitement distinct selon sa propre politique de confidentialité : Google (Gemini), les wikis de jeux que vous consultez (par exemple Fandom, wiki.gg, minecraft.wiki), Modrinth, les sites d’actualités officiels des jeux (comme Steam, de Valve), Hugging Face et GitHub (qui appartient à Microsoft). Nous ne vendons ni ne partageons vos données avec qui que ce soit, car nous ne les avons jamais.
+Uniquement les services que vous utilisez via GameMate, chacun en tant que responsable de traitement distinct selon sa propre politique de confidentialité : Google (Gemini), les wikis de jeux que vous consultez (par exemple Fandom, wiki.gg, minecraft.wiki), Modrinth, DuckDuckGo (si vous activez la recherche web sans Gemini), les sites d’actualités officiels des jeux (comme Steam, de Valve), Hugging Face et GitHub (qui appartient à Microsoft). Nous ne vendons ni ne partageons vos données avec qui que ce soit, car nous ne les avons jamais.
 
 ## 8. Transferts vers d'autres pays
 

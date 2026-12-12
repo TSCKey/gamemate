@@ -27,6 +27,7 @@ import {
   jarCacheName,
   launcherInfo,
   loadJarIndex,
+  loadPackManifest,
   loadPackSummary,
   type PackSummary
 } from '../src/main/games/mods/packIndex'
@@ -280,7 +281,7 @@ describe('a pack index', () => {
     )
     expect(s.overrides.recipes.map((r) => r.id)).toEqual(['gearworks:brass'])
     expect(await loadPackSummary(cacheDir, instance)).toMatchObject({ recipeCount: s.recipeCount })
-    expect(await isCurrent(s, cacheDir)).toBe(true)
+    expect(await isCurrent((await loadPackManifest(cacheDir, instance))!)).toBe(true)
   })
 
   it('reads again only the jars that changed', async () => {
@@ -290,7 +291,7 @@ describe('a pack index', () => {
     // Gearworks is updated: same name, new date.
     const gear = join(instance, 'mods', 'gearworks-1.3.0.jar')
     utimesSync(gear, new Date(), new Date(Date.now() + 60_000))
-    expect(await isCurrent(first, cacheDir)).toBe(false)
+    expect(await isCurrent((await loadPackManifest(cacheDir, instance))!)).toBe(false)
     const second = await build()
     expect(second.jars[1].cache).not.toBe(first.jars[1].cache)
     expect(second.jars[0].cache).toBe(first.jars[0].cache)

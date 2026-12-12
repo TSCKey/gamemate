@@ -4,7 +4,7 @@ import type { ChatMessage } from './ollamaClient'
 import { complete, type LlmEngine, type LlmMessage, type LlmTool } from './llm'
 import { findMentionedItems, lookupRecipe, searchItems, type RecipeView } from '../games/minecraft'
 import type { GameContext } from '../games/current'
-import { modInfo, searchMods } from '../games/modpacks'
+import { modInfo, packSearchName, searchMods } from '../games/modpacks'
 import {
   findPages,
   findWikiForGame,
@@ -39,7 +39,21 @@ import {
   type SearchIntent
 } from './searchPipeline'
 import type { PackAnswer } from '../games/mods/service'
-import { packMaterial, packToolText } from './packMaterial'
+import { packExplains, packMaterial, packToolText } from './packMaterial'
+import {
+  claimsNonexistence,
+  HONEST_AGAIN,
+  HONEST_RULE,
+  mentions,
+  notFoundText,
+  withoutMeant
+} from './honest'
+import { isLookup } from '../search/lookup'
+import { words } from '../search/text'
+import { keylessSearch, type KeylessResult } from '../web/keyless'
+import { keylessMaterial } from './keylessMaterial'
+import { buildQuery } from '../search/query'
+import { classifyIntent, TIME_SENSITIVE as CURRENT_INTENTS } from '../search/intent'
 export type { AnsweredBy }
 
 // Stops a confused model from looping on tool calls forever.
@@ -94,6 +108,8 @@ export interface AssistantContext {
   signal?: AbortSignal
   // The player's games, with their wikis, for questions that name one of them.
   library?: { id: string; name: string; wiki?: WikiSite }[]
+  // Search the web without Gemini (DuckDuckGo + GameMate's page reader), with webLookup.
+  keylessSearch?: boolean
   // Searches the files of the modpack in use (games/mods/service.ts), when there is one.
   modpackSearch?: (question: string, signal?: AbortSignal) => Promise<PackAnswer>
 }
@@ -112,7 +128,7 @@ function minecraftRules(ctx: AssistantContext): string {
   const pack = mc.modpack
   if (pack) {
     rules.push(
-      `The player uses the modpack "${pack.name}"${pack.loader ? ` (${pack.loader})` : ''} with ${pack.mods.length} mods, so there are items, blocks and mechanics that aren't in plain Minecraft. ${ctx.modpackSearch ? "For anything from a mod (items, rituals, machines, multiblocks, how to progress), use the pack data GameMate gives below, or call modpack_search: it reads the player's installed mod files, so it is exact for their versions. " : ''}Call modpack_mods to check whether a mod is installed${ctx.webLookup ? ', and mod_info to read what a mod does and how to start with it' : ''}.`
+      `The player uses the modpack "${pack.name}"${pack.loader ? ` (${pack.loader})` : ''} with ${pack.mods.length} mods, so there are items, blocks and mechanics that aren't in plain Minecraft. ${ctx.modpackSearch ? "For anything from a mod or the pack itself (items, rituals, machines, multiblocks, quests, characters, places, how to progress), use the pack data GameMate gives below, or call modpack_search: it reads the player's installed mod files and the pack's own quests and texts, so it is exact for their versions. " : ''}Call modpack_mods to check whether a mod is installed${ctx.webLookup ? ', and mod_info to read what a mod does and how to start with it' : ''}.`
     )
   }
   if (mc.recipeVersion) {
@@ -185,6 +201,7 @@ function systemPrompt(ctx: AssistantContext): string {
     ...(ctx.detailed ? DETAILED_STYLE : DIRECT_STYLE),
     answerLanguageRule(ctx.language ?? 'en', ctx.webLookup && !!ctx.game.wiki),
     NO_ANSWER_RULE,
+    HONEST_RULE,
     'Write plain text: no Markdown, headings or bold.',
     'When the user attaches a screenshot, it shows their screen right now: base your answer on what is actually visible in it, and say so if something is unclear or not visible.',
     minecraftRules(ctx),
@@ -192,8 +209,8 @@ function systemPrompt(ctx: AssistantContext): string {
     officialAllowed(ctx)
       ? 'For questions about the latest patch, update, balance changes (nerfs and buffs) or news, call official_news: answer from the official posts, name the patch or version and its date, and say plainly when nothing official was found.'
       : '',
-    ctx.search
-      ? 'When the wiki has no answer, or the question is about what is current (the meta, tier lists, the latest patch or season, nerfs and buffs) or what players recommend (strategies, builds, tips), call web_search with a short query that names the game.'
+    canSearchWeb(ctx)
+      ? 'When the wiki has no answer, or the question is about what is current (the meta, tier lists, the latest patch or season, nerfs and buffs) or what players recommend (strategies, builds, tips), call web_search with a short query that names the game (in a modpack, the pack).'
       : '',
     'Never invent game facts you are unsure about.'
   ]
@@ -282,7 +299,7 @@ const MODPACK_TOOL: LlmTool = {
 const MODPACK_SEARCH_TOOL: LlmTool = {
   name: 'modpack_search',
   description:
-    "Search the player's installed modpack files for anything from a mod: an item, block, mob, ritual, spell, machine, multiblock or progression step. Returns its mod and version, its recipes (including the mod's own kinds, such as rituals), its guide-book page and what the pack changes.",
+    "Search the player's installed modpack files for anything from a mod or the pack itself: an item, block, mob, ritual, spell, machine, multiblock, quest, character (NPC), place or progression step. Typos are fine. Returns its mod and version or the pack file it is in, its recipes (including the mod's own kinds, such as rituals), its guide-book page and what the pack changes.",
   parameters: {
     type: 'object',
     properties: {
@@ -336,15 +353,108 @@ function toolsFor(ctx: AssistantContext): LlmTool[] {
     ...(mc?.modpack && ctx.modpackSearch ? [MODPACK_SEARCH_TOOL] : []),
     ...(mc?.modpack ? [MODPACK_TOOL] : []),
     ...(mc?.modpack && ctx.webLookup ? [MOD_INFO_TOOL] : []),
-    // Not while Google has paused searches (quota used up): it could only fail.
-    ...(ctx.search && !webSearchPaused() ? [WEB_SEARCH_TOOL] : [])
+    ...(canSearchWeb(ctx) ? [WEB_SEARCH_TOOL] : [])
   ]
+}
+
+// Web search without Gemini (DuckDuckGo and GameMate's own page reader): only with the player's
+// online lookups and their choice to use it, and only when Gemini's web search isn't set up or
+// Google has paused it (quota used up). It works with every AI, local or online.
+const keylessAllowed = (ctx: AssistantContext): boolean =>
+  Boolean(ctx.keylessSearch && ctx.webLookup && !googleReady(ctx))
+const googleReady = (ctx: AssistantContext): boolean => Boolean(ctx.search && !webSearchPaused())
+const canSearchWeb = (ctx: AssistantContext): boolean => googleReady(ctx) || keylessAllowed(ctx)
+
+// What searches online are about: the modpack in use by name ("StoneBlock 4"), else the game.
+function searchGame(ctx: AssistantContext, found: Found | null = null): string {
+  const pack = ctx.game.minecraft?.modpack
+  if (found?.result.game.other) return found.result.game.game?.name ?? ctx.game.name
+  if (pack) return (pack.searchName ?? packSearchName(pack.name)) || 'Minecraft modpack'
+  return found?.result.game.game?.name ?? ctx.game.name
+}
+
+const hasName = (query: string, name: string): boolean =>
+  ` ${words(query).join(' ')} `.includes(` ${words(name).join(' ')} `)
+
+// A search the AI wrote, with the modpack's name added when it left it out ("StoneBlock 4 Echo
+// of the Machinist"), unless it is about another game.
+function withPackName(ctx: AssistantContext, out: Collected, query: string): string {
+  if (!ctx.game.minecraft?.modpack || out.otherGame) return query
+  const named = officialGameNamed(query)
+  if (named && !/minecraft/i.test(named.name)) return query
+  const name = searchGame(ctx)
+  return hasName(query, name) ? query : `${name} ${query}`.slice(0, 160)
+}
+
+// The searches for something in a modpack: the pack's name and the thing, by its right name when
+// the pack's files gave it.
+function packQueries(ctx: AssistantContext, question: string, pack: PackAnswer): string[] {
+  const name = searchGame(ctx)
+  const first = pack.findings[0]
+  const thing = pack.meant ?? (first && first.match !== 'near' ? first.title : '') ?? ''
+  const topic = thing || pack.topic || searchTerms(question).join(' ')
+  const mod = first?.match !== 'near' ? first?.mod?.name : undefined
+  return [
+    ...new Set([
+      `${name} ${topic}`,
+      // Something from a mod is often only explained for the mod.
+      ...(mod && first?.mod?.id !== 'minecraft' ? [`${name} ${mod} ${topic}`] : [])
+    ])
+  ].map((q) => q.replace(/["\n]/g, ' ').slice(0, 140))
+}
+
+// The searches for a question: with the game's name, so results are about the right game.
+function keylessQueries(ctx: AssistantContext, question: string, found: Found | null): string[] {
+  const game = searchGame(ctx, found)
+  const built =
+    found?.result.query ??
+    buildQuery(question, { intent: classifyIntent(question).intent, gameName: game })
+  const named = (q: string): boolean => hasName(q, game)
+  // For what's current, the question's own key words ("latest patch", "meta") come first: the
+  // topic alone finds the agent's page, not the patch notes.
+  const current = webSearchQuery(question, game)
+  const queries = [
+    ...(current ? [current] : []),
+    ...built.queries.map((q) => {
+      if (named(q)) return q
+      // In a modpack, the pack's name takes the place of the game's.
+      const rest = ctx.game.minecraft?.modpack ? q.replace(/^\s*minecraft\s+/i, '') : q
+      return `${game} ${rest}`
+    })
+  ]
+  if (!queries.length) queries.push(`${game} ${question}`.slice(0, 120))
+  return [...new Set(queries)].slice(0, 2)
+}
+
+async function runKeyless(
+  ctx: AssistantContext,
+  question: string,
+  found: Found | null,
+  queries?: string[]
+): Promise<KeylessResult> {
+  const built =
+    found?.result.query ??
+    buildQuery(question, { intent: classifyIntent(question).intent, gameName: ctx.game.name })
+  const intent = found?.result.intent.intent ?? classifyIntent(question).intent
+  const result = await keylessSearch({
+    queries: queries ?? keylessQueries(ctx, question, found),
+    focus: built.focus,
+    timely: CURRENT_INTENTS.has(intent),
+    language: built.language,
+    game: ctx.game.name,
+    signal: ctx.signal
+  })
+  // Logs what happened, never the question or the searches.
+  console.info(
+    `Keyless search: ${result.status}, ${result.passages.filter((p) => p.kind === 'page').length} pages and ${result.passages.filter((p) => p.kind === 'snippet').length} snippets in ${result.ms} ms${result.notes.length ? ` (${result.notes.join('; ')})` : ''}`
+  )
+  return result
 }
 
 const WEB_SEARCH_TOOL: LlmTool = {
   name: 'web_search',
   description:
-    "Search the web with Google for what the game's wiki doesn't cover: recent patches and changes, community strategies, builds and tips (for example from Reddit), or games without a wiki.",
+    "Search the web for what the game's wiki doesn't cover: recent patches and changes, community strategies, builds and tips (for example from Reddit), or games without a wiki.",
   parameters: {
     type: 'object',
     properties: {
@@ -691,8 +801,17 @@ async function prefetchSearch(
   question: string,
   out: Collected
 ): Promise<string | null> {
-  const query = ctx.search ? webSearchQuery(question, ctx.game.name) : null
+  const query = googleReady(ctx) ? webSearchQuery(question, searchGame(ctx)) : null
   if (!query) return null
+  return searchFirst(ctx, query, out)
+}
+
+// A web search with Google before the AI is asked, skipped when it takes too long.
+async function searchFirst(
+  ctx: AssistantContext,
+  query: string,
+  out: Collected
+): Promise<string | null> {
   const timeout = new Promise<null>((resolve) =>
     setTimeout(() => resolve(null), PREFETCH_SEARCH_MS)
   )
@@ -788,10 +907,17 @@ async function runTool(
       case 'modpack_mods':
         return mc?.modpack ? searchMods(mc.modpack, arg('query')) : 'No modpack in use.'
       case 'web_search': {
+        const query = withPackName(ctx, out, arg('query'))
+        if (keylessAllowed(ctx)) {
+          const result = await runKeyless(ctx, query, null, [query])
+          const material = keylessMaterial(result)
+          for (const source of material?.sources ?? []) addSource(out, source)
+          return material?.text ?? `The web search found nothing for "${query}".`
+        }
         if (!ctx.search) return 'Web search is turned off.'
-        const result = await runSearch(ctx, out, arg('query'))
+        const result = await runSearch(ctx, out, query)
         if (!result) return 'Web search is turned off.'
-        return `Web search results for "${arg('query')}":\n\n${result.text}`
+        return `Web search results for "${query}":\n\n${result.text}`
       }
       case 'mod_info': {
         if (!ctx.webLookup) return 'Online lookups are turned off.'
@@ -854,7 +980,7 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
   const recipes = prefetchRecipes(ctx, question, out)
   // In a modpack, the pack's own mod files are read first (local and exact for its versions).
   const pack = ctx.game.minecraft?.modpack
-  const [found, web, packFound] = await Promise.all([
+  const [found, current, packFound] = await Promise.all([
     recipes ? Promise.resolve(null) : searchFor(ctx, question),
     prefetchSearch(ctx, question, out),
     pack && ctx.modpackSearch && question.trim()
@@ -866,28 +992,155 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
       : Promise.resolve(null)
   ])
   throwIfStopped(ctx.signal)
-  const fromPack = packFound && pack ? packMaterial(packFound, pack.name) : null
-  // Something from a mod: plain Minecraft's wiki doesn't know it.
-  const modThing = fromPack !== null && packFound!.findings[0]?.mod?.id !== 'minecraft'
+  const other = Boolean(found?.result.game.other)
+  // Plain Minecraft's wiki has a page of just the name asked about ("Nether Portal").
+  const vanillaPage = Boolean(
+    found?.result.ranked[0] && hasName(question, found.result.ranked[0].passage.title)
+  )
+  const match = packFound?.findings[0]?.match
+  // Then something in the pack that only has those words in its name isn't what is meant.
+  const fromPack =
+    packFound && pack && !other && !(vanillaPage && match !== 'exact')
+      ? packMaterial(packFound, pack.name)
+      : null
+  // Something from a mod or the pack itself: plain Minecraft's wiki doesn't know it, unless it
+  // has that page too (a quest called "Nether Portal").
+  const modThing =
+    fromPack !== null &&
+    packFound!.findings[0]?.mod?.id !== 'minecraft' &&
+    !(vanillaPage && !packFound!.findings[0]?.mod)
   if (fromPack) {
     console.info(
-      `Modpack search: ${packFound!.findings.map((f) => f.kind).join(', ')} in ${packFound!.ms} ms`
+      `Modpack search: ${packFound!.findings.map((f) => f.kind).join(', ') || 'only pages'} in ${packFound!.ms} ms`
     )
     for (const source of fromPack.sources) addSource(out, source)
   }
-  const material = recipes || !found || modThing ? null : sourceMaterial(ctx, found, out)
-  for (const known of [fromPack?.text ?? null, recipes ?? material, web]) {
-    if (known) messages.splice(messages.length - 1, 0, { role: 'system', content: known })
+  // A name the question has that nothing in the pack is called: pages that don't have it either
+  // are about something else.
+  const unknown = !other && packFound?.status === 'nothing' ? (packFound.unknown ?? []) : []
+  const onTopic =
+    !unknown.length ||
+    Boolean(
+      found?.result.ranked.some((p) => mentions(`${p.passage.title} ${p.passage.text}`, unknown))
+    )
+  const web = current && mentions(current, unknown) ? current : null
+  const material =
+    recipes || !found || modThing || !onTopic ? null : sourceMaterial(ctx, found, out)
+  // The web, when GameMate's own sources didn't answer; with the search that needs no account
+  // also when the question is about what's current or what players think (Google was asked above).
+  const answered = found?.result.status === 'ok' && found.result.ranked.length > 0 && onTopic
+  const inPack = pack && packFound && !other ? packFound : null
+  const unanswered = inPack?.status === 'ok' && modThing ? !packExplains(inPack) : !answered
+  const wantsWeb =
+    !recipes &&
+    question.trim() !== '' &&
+    (unanswered
+      ? !inPack || isLookup(question)
+      : WEB_INTENT.test(question) && (!modThing || packFound!.findings[0]?.match !== 'exact'))
+  const queries =
+    inPack && (inPack.status === 'ok' || inPack.status === 'nothing') && !WEB_INTENT.test(question)
+      ? packQueries(ctx, question, inPack)
+      : undefined
+  let fromWeb: string | null = null
+  let webDown = false
+  if (wantsWeb && keylessAllowed(ctx)) {
+    const result = await runKeyless(ctx, question, found, queries).catch((error: unknown) => {
+      throwIfStopped(ctx.signal)
+      console.warn('Keyless search failed:', error instanceof Error ? error.message : error)
+      return null
+    })
+    throwIfStopped(ctx.signal)
+    webDown = !result || result.status === 'unavailable'
+    const fits = result?.passages.filter((p) => mentions(`${p.title} ${p.text}`, unknown)) ?? []
+    const fromSearch =
+      result && (result.status !== 'ok' || fits.length)
+        ? keylessMaterial({ ...result, passages: fits })
+        : null
+    for (const source of fromSearch?.sources ?? []) addSource(out, source)
+    fromWeb = fromSearch?.text ?? null
+  } else if (wantsWeb && googleReady(ctx) && !web && queries) {
+    const text = await searchFirst(ctx, queries[0], out)
+    throwIfStopped(ctx.signal)
+    webDown = text === null
+    if (text && mentions(text, unknown)) fromWeb = text
+    // Pages about something else aren't where the answer came from.
+    else out.sources = out.sources.filter((src) => src.wiki !== 'Google Search')
   }
+  const searched = wantsWeb && canSearchWeb(ctx) && !webDown
+  // What GameMate says when it found nothing, in its own words.
+  const notFound = (): string => {
+    // The pack has it, only the answer failed: "couldn't find it" would be wrong.
+    if (inPack?.status === 'ok') return noAnswer()
+    return notFoundText({
+      name: inPack?.topic ?? '',
+      places: [
+        ...(inPack?.looked ?? []).map((place) =>
+          t(`answers.places.${place}`, { pack: pack?.name })
+        ),
+        ...(found && found.result.status !== 'offline' && found.sites.size
+          ? [...found.sites.values()].map((site) => site.name)
+          : []),
+        ...(searched ? [t('answers.places.web')] : [])
+      ],
+      closest: inPack?.closest ?? [],
+      webOff: !canSearchWeb(ctx),
+      webDown,
+      modded: Boolean(pack) && !other,
+      language: ctx.language ?? 'en'
+    })
+  }
+  // Every source came back empty: the AI isn't asked, it could only guess.
+  const nothing =
+    inPack?.status === 'nothing' &&
+    Boolean(inPack.topic) &&
+    (unknown.length > 0 || words(inPack.topic ?? '').length <= 3) &&
+    !recipes &&
+    !material &&
+    !web &&
+    (!fromWeb || webDown) &&
+    !history[lastIndex]?.images?.length &&
+    isLookup(question)
+  if (nothing) {
+    console.info('Nothing found in any source')
+    out.sources = []
+    const text = notFound()
+    ctx.onText?.(text)
+    return finish(ctx, out, text, notFound)
+  }
+  const known = [
+    fromPack?.text ?? null,
+    recipes ?? material,
+    web,
+    fromWeb,
+    inPack?.status === 'nothing' && inPack.topic && !fromWeb && !recipes && !material
+      ? `GameMate looked in the modpack's files and found nothing that fits this question. If it is about a thing in the pack, say you couldn't find it${canSearchWeb(ctx) ? '' : ' and that turning on web search in Settings lets GameMate look further'}; don't guess.`
+      : null,
+    inPack?.status === 'building' || inPack?.status === 'failed'
+      ? `GameMate ${inPack.status === 'building' ? 'is still reading' : "couldn't read"} this modpack's files. If the question is about something in the pack, say so and don't guess.`
+      : null,
+    fromPack && unanswered && !fromWeb && !canSearchWeb(ctx)
+      ? "The pack's files only name this, and web search is off. Say what they do tell, and that turning on web search in Settings lets GameMate look further."
+      : null
+  ]
+  for (const text of known) {
+    if (text) messages.splice(messages.length - 1, 0, { role: 'system', content: text })
+  }
+  // The player wrote the name differently: GameMate says which thing the answer is about.
+  const lead = inPack?.meant && fromPack ? `${t('answers.meant', { name: inPack.meant })} ` : ''
   throwIfStopped(ctx.signal)
-  const tools = toolsFor(ctx)
+  // The pack has answered: a small model that searches it again tends to answer about the next
+  // thing it finds instead.
+  const settled = fromPack && packExplains(packFound) && ctx.engine.provider !== 'gemini'
+  const tools = toolsFor(ctx).filter((tool) => !settled || tool.name !== MODPACK_SEARCH_TOOL.name)
 
   let written = ''
   let shown = ''
   const onText = ctx.onText
     ? (delta: string): void => {
         written += delta
-        const text = withoutToolText(written)
+        const raw = withoutToolText(written)
+        const said = lead ? withoutMeant(raw) : raw
+        const text = said.trim() ? lead + said.trimStart() : ''
         if (text !== shown) ctx.onText?.((shown = text))
       }
     : undefined
@@ -915,12 +1168,28 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
       // Small models sometimes put the whole answer in their thinking; ask once more without it.
       const answered = withoutToolText(reply.content).trim()
       if (!answered) startOver()
-      const content =
+      let content =
         answered ||
         withoutToolText(
           (await complete(ctx.engine, messages, { fast: true, onText, signal: ctx.signal })).content
         )
-      return finish(ctx, out, content)
+      if (claimsNonexistence(content)) {
+        // Said once more what GameMate can and can't know, then in GameMate's own words.
+        startOver()
+        messages.push({ role: 'assistant', content }, { role: 'system', content: HONEST_AGAIN })
+        content = withoutToolText(
+          (await complete(ctx.engine, messages, { fast: true, onText, signal: ctx.signal })).content
+        ).trim()
+        if (!content || claimsNonexistence(content)) {
+          startOver()
+          const text = notFound()
+          ctx.onText?.(text)
+          return finish(ctx, out, text, notFound)
+        }
+      }
+      // Nothing but the name: then that sentence is the answer.
+      if (lead) content = withoutMeant(content) || content
+      return finish(ctx, out, isNonAnswer(content, out.asked) ? '' : lead + content, notFound)
     }
     // Text written before a tool call was only a lead-in; the real answer follows the lookup.
     startOver()
@@ -944,7 +1213,7 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
     }
   }
   // Still looking things up after every round: no answer.
-  return finish(ctx, out, '')
+  return finish(ctx, out, '', notFound)
 }
 
 // The reply, with what the answer used. A reply that isn't an answer becomes a plain "couldn't
@@ -952,10 +1221,13 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
 async function finish(
   ctx: AssistantContext,
   out: Collected,
-  content: string
+  content: string,
+  notFound: () => string = noAnswer
 ): Promise<AssistantReply> {
   const empty = isNonAnswer(content, out.asked)
-  if (empty) ctx.onText?.(noAnswer())
+  // In a modpack, "couldn't find it" says where GameMate looked.
+  const instead = empty ? (ctx.game.minecraft?.modpack ? notFound() : noAnswer()) : ''
+  if (empty) ctx.onText?.(instead)
   // An answer about another game doesn't need pages from the current game's wiki.
   const sources = out.otherGame
     ? out.sources.filter((src) => src.wiki !== ctx.game.wiki?.name)
@@ -963,7 +1235,7 @@ async function finish(
   const pictures = empty ? [] : await finishPictures(ctx, out)
   return {
     role: 'assistant',
-    content: empty ? noAnswer() : content,
+    content: empty ? instead : content,
     answeredBy: {
       provider: ctx.engine.provider === 'gemini' ? 'gemini' : 'local',
       model: ctx.engine.model

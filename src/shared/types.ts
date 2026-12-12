@@ -75,6 +75,7 @@ export interface ConsentDates {
   lookups?: string
   gemini?: string
   search?: string
+  keyless?: string
 }
 
 // Speech recognition models ('listen') and GameMate's natural voice ('speak').
@@ -149,6 +150,8 @@ export interface Settings {
   officialLookups: boolean
   // Let the AI search the web with Google, through Gemini (needs Gemini).
   webSearch: boolean
+  // With webLookup: search the web without Gemini (DuckDuckGo) and read reviewed pages.
+  keylessSearch: boolean
   // Long, detailed answers instead of short, direct ones.
   detailedAnswers: boolean
   // The Terms of Use version the player accepted (0 = not accepted), and when. Without the
@@ -283,7 +286,9 @@ export interface WikiSource {
   version?: string
   // Found in the player's own modpack (its mod files): the mod, its installed version and what
   // the thing is ('item', 'ritual', 'multiblock', …). The link is the mod's wiki or page, or ''.
-  pack?: { mod: string; version: string; kind: string }
+  // `origin`: from the pack's own files, and which: 'quests', 'lang', 'data', 'scripts', 'config',
+  // 'guide'; `file` is where in the pack's folder.
+  pack?: { mod: string; version: string; kind: string; origin?: string; file?: string }
 }
 
 // A crafting recipe as a grid of ingredient labels (null = empty slot).

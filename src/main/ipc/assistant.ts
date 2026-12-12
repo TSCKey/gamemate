@@ -83,6 +83,7 @@ async function answerQuestion(
     officialLookups,
     detailedAnswers,
     webSearch,
+    keylessSearch,
     geminiConsent,
     geminiModel,
     language
@@ -104,6 +105,7 @@ async function answerQuestion(
         game,
         webLookup,
         officialLookups,
+        keylessSearch,
         language: language || 'en',
         detailed: detailedAnswers,
         search,

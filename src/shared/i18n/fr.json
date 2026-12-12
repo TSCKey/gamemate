@@ -62,7 +62,9 @@
     "savedPatchNotes": "Notes de patch enregistrées",
     "savedPatchNotesHelp": "GameMate garde sur ce PC les actualités officielles lues pendant 60 jours au plus, pour que les réponses fonctionnent hors ligne en indiquant l'âge des notes. « Supprimer mes données » les efface aussi.",
     "clearPatchNotes": "Effacer les notes de patch enregistrées",
-    "patchNotesCleared": "Effacées"
+    "patchNotesCleared": "Effacées",
+    "keylessSearch": "Rechercher sur le web sans Gemini",
+    "keylessSearchHelp": "Quand le wiki et les actualités officielles de votre jeu ne suffisent pas, GameMate cherche sur DuckDuckGo avec quelques mots-clés (sans compte ni clé) et lit des pages de wikis de jeux et de sites officiels ; les autres sites sont seulement indiqués en lien. Si DuckDuckGo demande à GameMate d'attendre, il cherche à nouveau plus tard. Avec un modpack, la recherche contient le nom du pack."
   },
   "answeredByLabel": {
     "onThisPc": "💻 Sur ce PC"
@@ -170,7 +172,7 @@
     "mods_many": "{{count}} de mods",
     "mods_other": "{{count}} mods",
     "modIndex": "Lire mes mods pour des réponses exactes",
-    "modIndexHelp": "GameMate lit les noms, recettes et livres de guide contenus dans les fichiers de mods de votre modpack sur ce PC, pour que les réponses sur les objets, rituels et machines soient exactes pour vos versions. Rien n'est envoyé.",
+    "modIndexHelp": "GameMate lit sur ce PC les noms, recettes et guides contenus dans les fichiers des mods de votre modpack, ainsi que les quêtes, textes et fichiers de réglages du pack lui-même. Les réponses sur les objets, personnages et quêtes correspondent ainsi exactement à vos versions. Rien n’est envoyé.",
     "modIndexOffHelp": "Désactivé : les réponses sur les mods utilisent seulement ce qui est en ligne.",
     "modIndexNoPack": "Lancez un modpack ou choisissez-en un ci-dessus.",
     "modIndexReading": "Lecture de vos mods… {{done}} sur {{total}}.",
@@ -333,7 +335,8 @@
     "wikiLicenses": "<b>Wikis de jeux et Modrinth :</b> le texte de chaque wiki est sous sa propre licence (indiquée avec chaque réponse qui l’utilise, par exemple <link>minecraft.wiki</link>), c’est pourquoi les réponses renvoient à la page. Les images des réponses sont téléchargées depuis ces mêmes wikis et renvoient à leur page.",
     "thirdPartySoftware": "Logiciels tiers",
     "includesThirdPartySoftware": "GameMate inclut des logiciels tiers distribués sous leurs propres licences, comme eSpeak NG (GPL-3.0-or-later) pour la prononciation de Kokoro.",
-    "openLicenseFolder": "Ouvrir le dossier des licences"
+    "openLicenseFolder": "Ouvrir le dossier des licences",
+    "webSearchKeyless": "Recherche web sans Gemini (DuckDuckGo)"
   },
   "recipeCard": {
     "craftingGridFor": "Grille de fabrication pour {{item}}",
@@ -373,7 +376,18 @@
       "guide": "livre de guide",
       "advancement": "progrès",
       "mod": "mod",
-      "concept": "terme du jeu"
+      "concept": "terme du jeu",
+      "quest": "quête",
+      "chapter": "chapitre de quêtes",
+      "npc": "personnage"
+    },
+    "origin": {
+      "quests": "les fichiers de quêtes de votre modpack",
+      "lang": "les fichiers de langue de votre modpack",
+      "data": "les fichiers de données de votre modpack",
+      "scripts": "les scripts de votre modpack",
+      "config": "les fichiers de configuration de votre modpack",
+      "guide": "les pages de guide de votre modpack"
     }
   },
   "voicePanel": {
@@ -686,7 +700,24 @@
       "geminiUnreachable": "Gemini était injoignable",
       "localUnreachable": "le modèle local était injoignable"
     },
-    "noAnswer": "Je n’ai pas trouvé de réponse fiable à cette question."
+    "noAnswer": "Je n’ai pas trouvé de réponse fiable à cette question.",
+    "meant": "Je pense que vous parlez de {{name}}.",
+    "notFound": {
+      "name": "Je n’ai pas trouvé « {{name}} ».",
+      "noName": "Je n’ai rien trouvé à ce sujet.",
+      "looked": "J’ai cherché ici : {{places}}.",
+      "closest": "Noms proches : {{names}}.",
+      "next": "Vérifiez l’orthographe ou dites-m’en un peu plus.",
+      "nextPack": "Vérifiez l’orthographe ou dites-moi de quel mod ça vient.",
+      "webOff": "La recherche web est désactivée : activez « {{setting}} » dans Paramètres → {{tab}} et je pourrai aussi y chercher.",
+      "webDown": "Je n’ai pas pu accéder au web pour le moment."
+    },
+    "places": {
+      "pack": "les fichiers de {{pack}}",
+      "modWikis": "un wiki de mods",
+      "modrinth": "Modrinth",
+      "web": "le web"
+    }
   },
   "models": {
     "local": {

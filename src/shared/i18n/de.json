@@ -62,7 +62,9 @@
     "savedPatchNotes": "Gespeicherte Patchnotes",
     "savedPatchNotesHelp": "GameMate behält die gelesenen offiziellen News bis zu 60 Tage auf diesem PC, damit Antworten auch offline funktionieren und sagen, wie alt die Notes sind. „Meine Daten löschen“ entfernt sie ebenfalls.",
     "clearPatchNotes": "Gespeicherte Patchnotes löschen",
-    "patchNotesCleared": "Gelöscht"
+    "patchNotesCleared": "Gelöscht",
+    "keylessSearch": "Ohne Gemini im Web suchen",
+    "keylessSearchHelp": "Wenn das Wiki und die offiziellen News deines Spiels nicht weiterhelfen, sucht GameMate mit ein paar Stichwörtern bei DuckDuckGo (ohne Konto oder Schlüssel) und liest Seiten aus Spiele-Wikis und von offiziellen Websites; andere Seiten werden nur verlinkt. Bittet DuckDuckGo GameMate zu warten, sucht es später wieder. Bei einem Modpack enthält die Suche den Namen des Packs."
   },
   "answeredByLabel": {
     "onThisPc": "💻 Auf diesem PC"
@@ -167,7 +169,7 @@
     "mods_one": "{{count}} Mod",
     "mods_other": "{{count}} Mods",
     "modIndex": "Meine Mods für genaue Antworten lesen",
-    "modIndexHelp": "GameMate liest die Namen, Rezepte und Handbücher in den Mod-Dateien deines Modpacks auf diesem PC, damit Antworten zu Gegenständen, Ritualen und Maschinen für deine Versionen genau stimmen. Es wird nichts gesendet.",
+    "modIndexHelp": "GameMate liest auf diesem PC die Namen, Rezepte und Handbücher in den Mod-Dateien deines Modpacks sowie die eigenen Quests, Texte und Einstellungsdateien des Packs. So passen Antworten zu Gegenständen, Figuren und Quests genau zu deinen Versionen. Nichts wird gesendet.",
     "modIndexOffHelp": "Aus: Antworten zu Mods nutzen nur, was online über die Mods steht.",
     "modIndexNoPack": "Starte ein Modpack oder wähle oben eins aus.",
     "modIndexReading": "Deine Mods werden gelesen … {{done}} von {{total}}.",
@@ -329,7 +331,8 @@
     "wikiLicenses": "<b>Spiele-Wikis und Modrinth:</b> Der Text jedes Wikis steht unter seiner eigenen Lizenz (angezeigt bei jeder Antwort, die ihn nutzt, zum Beispiel <link>minecraft.wiki</link>), daher verlinken Antworten die Seite. Bilder in Antworten werden von denselben Wikis heruntergeladen und verlinken ihre Seite dort.",
     "thirdPartySoftware": "Software von Drittanbietern",
     "includesThirdPartySoftware": "GameMate enthält Software von Drittanbietern unter deren eigenen Lizenzen, etwa eSpeak NG (GPL-3.0-or-later) für die Aussprache von Kokoro.",
-    "openLicenseFolder": "Lizenzordner öffnen"
+    "openLicenseFolder": "Lizenzordner öffnen",
+    "webSearchKeyless": "Websuche ohne Gemini (DuckDuckGo)"
   },
   "recipeCard": {
     "craftingGridFor": "Werkbankraster für {{item}}",
@@ -369,7 +372,18 @@
       "guide": "Handbuch",
       "advancement": "Fortschritt",
       "mod": "Mod",
-      "concept": "Begriff im Spiel"
+      "concept": "Begriff im Spiel",
+      "quest": "Quest",
+      "chapter": "Questkapitel",
+      "npc": "Figur"
+    },
+    "origin": {
+      "quests": "Quest-Dateien deines Modpacks",
+      "lang": "Sprachdateien deines Modpacks",
+      "data": "Datendateien deines Modpacks",
+      "scripts": "Skripte deines Modpacks",
+      "config": "Konfigurationsdateien deines Modpacks",
+      "guide": "Anleitungsseiten deines Modpacks"
     }
   },
   "voicePanel": {
@@ -682,7 +696,24 @@
       "geminiUnreachable": "Gemini war nicht erreichbar",
       "localUnreachable": "das lokale Modell war nicht erreichbar"
     },
-    "noAnswer": "Dazu habe ich keine verlässliche Antwort gefunden."
+    "noAnswer": "Dazu habe ich keine verlässliche Antwort gefunden.",
+    "meant": "Ich glaube, du meinst {{name}}.",
+    "notFound": {
+      "name": "Ich konnte „{{name}}“ nicht finden.",
+      "noName": "Dazu konnte ich nichts finden.",
+      "looked": "Gesucht habe ich hier: {{places}}.",
+      "closest": "Ähnliche Namen: {{names}}.",
+      "next": "Prüf die Schreibweise oder erzähl mir etwas mehr darüber.",
+      "nextPack": "Prüf die Schreibweise oder sag mir, aus welcher Mod es kommt.",
+      "webOff": "Die Websuche ist aus: Schalte „{{setting}}“ unter Einstellungen → {{tab}} ein, dann kann ich auch dort suchen.",
+      "webDown": "Das Web war gerade nicht erreichbar."
+    },
+    "places": {
+      "pack": "Dateien von {{pack}}",
+      "modWikis": "ein Wiki für Mods",
+      "modrinth": "Modrinth",
+      "web": "das Web"
+    }
   },
   "models": {
     "local": {

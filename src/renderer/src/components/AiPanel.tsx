@@ -361,6 +361,14 @@ function AiPanel({
             onChange={(webSearch) => (webSearch ? setAskSearch(true) : update({ webSearch }))}
           />
         </Field>
+        <Field label={t('aiPanel.keylessSearch')} help={t('aiPanel.keylessSearchHelp')}>
+          <Toggle
+            label={t('aiPanel.keylessSearch')}
+            checked={settings.webLookup && settings.keylessSearch}
+            disabled={!settings.webLookup}
+            onChange={(keylessSearch) => update({ keylessSearch })}
+          />
+        </Field>
         {askSearch && !settings.webSearch && searchPossible && (
           <SearchConsent
             onAgree={() => {

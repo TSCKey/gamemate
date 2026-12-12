@@ -62,7 +62,9 @@
     "savedPatchNotes": "Note della patch salvate",
     "savedPatchNotesHelp": "GameMate conserva su questo PC le notizie ufficiali lette per un massimo di 60 giorni, così le risposte funzionano anche offline e dicono quanto sono vecchie le note. Anche «Elimina i miei dati» le cancella.",
     "clearPatchNotes": "Cancella le note della patch salvate",
-    "patchNotesCleared": "Cancellate"
+    "patchNotesCleared": "Cancellate",
+    "keylessSearch": "Cerca sul web senza Gemini",
+    "keylessSearchHelp": "Quando la wiki e le notizie ufficiali del tuo gioco non bastano, GameMate cerca su DuckDuckGo con poche parole chiave (senza account né chiave) e legge pagine di wiki dei giochi e di siti ufficiali; gli altri siti vengono solo collegati. Se DuckDuckGo chiede a GameMate di aspettare, cerca di nuovo più tardi. Con un modpack, la ricerca include il nome del pack."
   },
   "answeredByLabel": {
     "onThisPc": "💻 Su questo PC"
@@ -170,7 +172,7 @@
     "mods_many": "{{count}} di mod",
     "mods_other": "{{count}} mod",
     "modIndex": "Leggi le mie mod per risposte esatte",
-    "modIndexHelp": "GameMate legge i nomi, le ricette e i libri guida contenuti nei file delle mod del tuo modpack su questo PC, così le risposte su oggetti, rituali e macchine sono esatte per le tue versioni. Non viene inviato nulla.",
+    "modIndexHelp": "GameMate legge su questo PC i nomi, le ricette e le guide nei file delle mod del tuo modpack, oltre alle missioni, ai testi e ai file di impostazioni del pack stesso. Così le risposte su oggetti, personaggi e missioni sono esatte per le tue versioni. Non viene inviato nulla.",
     "modIndexOffHelp": "Disattivato: le risposte sulle mod usano solo ciò che si trova online.",
     "modIndexNoPack": "Avvia un modpack o scegline uno qui sopra.",
     "modIndexReading": "Lettura delle tue mod… {{done}} di {{total}}.",
@@ -333,7 +335,8 @@
     "wikiLicenses": "<b>Wiki dei giochi e Modrinth:</b> il testo di ogni wiki ha la propria licenza (mostrata con ogni risposta che lo usa, per esempio <link>minecraft.wiki</link>), per questo le risposte rimandano alla pagina. Le immagini nelle risposte vengono scaricate dalle stesse wiki e rimandano alla loro pagina.",
     "thirdPartySoftware": "Software di terze parti",
     "includesThirdPartySoftware": "GameMate include software di terze parti con le proprie licenze, come eSpeak NG (GPL-3.0-or-later) per la pronuncia di Kokoro.",
-    "openLicenseFolder": "Apri la cartella delle licenze"
+    "openLicenseFolder": "Apri la cartella delle licenze",
+    "webSearchKeyless": "Ricerca sul web senza Gemini (DuckDuckGo)"
   },
   "recipeCard": {
     "craftingGridFor": "Griglia di creazione di {{item}}",
@@ -373,7 +376,18 @@
       "guide": "libro guida",
       "advancement": "progresso",
       "mod": "mod",
-      "concept": "termine del gioco"
+      "concept": "termine del gioco",
+      "quest": "missione",
+      "chapter": "capitolo di missioni",
+      "npc": "personaggio"
+    },
+    "origin": {
+      "quests": "i file delle missioni del tuo modpack",
+      "lang": "i file di lingua del tuo modpack",
+      "data": "i file di dati del tuo modpack",
+      "scripts": "gli script del tuo modpack",
+      "config": "i file di configurazione del tuo modpack",
+      "guide": "le pagine della guida del tuo modpack"
     }
   },
   "voicePanel": {
@@ -686,7 +700,24 @@
       "geminiUnreachable": "Gemini non era raggiungibile",
       "localUnreachable": "il modello locale non era raggiungibile"
     },
-    "noAnswer": "Non ho trovato una risposta affidabile a questa domanda."
+    "noAnswer": "Non ho trovato una risposta affidabile a questa domanda.",
+    "meant": "Penso che tu intenda {{name}}.",
+    "notFound": {
+      "name": "Non sono riuscito a trovare “{{name}}”.",
+      "noName": "Non ho trovato nulla su questo.",
+      "looked": "Ho cercato qui: {{places}}.",
+      "closest": "Nomi simili: {{names}}.",
+      "next": "Controlla come si scrive o dimmi qualcosa in più.",
+      "nextPack": "Controlla come si scrive o dimmi di quale mod fa parte.",
+      "webOff": "La ricerca sul web è disattivata: attiva “{{setting}}” in Impostazioni → {{tab}} e potrò cercare anche lì.",
+      "webDown": "Al momento non riesco a raggiungere il web."
+    },
+    "places": {
+      "pack": "i file di {{pack}}",
+      "modWikis": "una wiki per le mod",
+      "modrinth": "Modrinth",
+      "web": "il web"
+    }
   },
   "models": {
     "local": {

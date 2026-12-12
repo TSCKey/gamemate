@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Version 3 · Last updated: 29 November 2026
+Version 3 · Last updated: 12 December 2026
 
 This policy explains what happens to your personal data when you use GameMate. It is written to meet the EU General Data Protection Regulation (GDPR), the German Telecommunications Digital Services Data Protection Act (TDDDG) and the Personal Data Protection Law of the Kingdom of Saudi Arabia (PDPL).
 
@@ -51,15 +51,19 @@ These features are off until you turn them on. Turning one on is your consent to
 
 GameMate reads the game lists of Steam, Epic Games, Battle.net and Riot on your PC, your CurseForge modpack folders and the name of the program in front. This stays on your PC. To find each game's wiki, **only the game's name** is sent to wiki.gg and Fandom. Withdrawing this consent also deletes the list of games GameMate found.
 
-For the Minecraft modpack you use, GameMate also reads the files of its mods (the names, recipes and guide books inside them) and its recipe scripts and datapacks, so answers can be exact for your pack. This also stays on your PC; you can turn it off in **Settings → Games**.
+For the Minecraft modpack you use, GameMate also reads the files of its mods (the names, recipes and guide books inside them) and its recipe scripts and datapacks, so answers can be exact for your pack. This also stays on your PC; you can turn it off in **Settings → Games**. It reads the pack's own files too: its quests, texts, guide pages and definitions (of characters, for example), the names its scripts give things, and the names in its settings files, but never a setting's value. Scripts are only read as text, never run.
 
 ### Online lookups (Settings → AI & online)
 
 When a question is about something in a game, GameMate sends **the topic** (for example "Ender Dragon") to that game's wiki (such as minecraft.wiki, a Fandom wiki or a wiki.gg wiki), and for Minecraft mods the mod's name to Modrinth, and downloads the page text and pictures it shows you. Your question itself is not sent. For Hollow Knight: Silksong, GameMate also asks the game's wiki for its lists of bosses and areas, so it can recognize their names on your screen; nothing about you is sent.
 
-For a question about something from a Minecraft mod, GameMate also sends the topic to that mod's own wiki when it has one (for example the Create Wiki on Fandom), or else to the Feed The Beast Wiki (ftbwiki.org). To link the mods in your pack to their Modrinth pages, it sends Modrinth the fingerprints (SHA-1 checksums) of your mod files, once per pack: they only say which mod files you have.
+For a question about something from a Minecraft mod, GameMate also sends the topic to that mod's own wiki when it has one (for example the Create Wiki on Fandom), or else to the Feed The Beast Wiki (ftbwiki.org). To link the mods in your pack to their Modrinth pages, it sends Modrinth the fingerprints (SHA-1 checksums) of your mod files, once per pack: they only say which mod files you have. When nothing in the pack's files fits a question that looks something up, the name asked about is also sent to the Feed The Beast Wiki and to Modrinth.
 
 When you ask about a game, GameMate also downloads the game's official news pages, next to its wiki: the studio's own site, blog or changelog and the game's announcements on Steam (store.steampowered.com). Only the page is requested; nothing about your question is sent. Like any website, these sites see your IP address and handle it under their own privacy policies. You can turn this part off on its own in **Settings → AI & online**.
+
+### Web search without Gemini (Settings → AI & online)
+
+If you turn on **Search the web without Gemini**, GameMate sends a short search query made from your question's key words and the game's name to DuckDuckGo (html.duckduckgo.com), without an account, and reads some of the pages it finds: only sites reviewed for this (such as game wikis and the games' official sites), and only pages their robots.txt allows. Each of those sites gets only the page's address. Search results and pages are kept in memory for a few hours and are not saved. DuckDuckGo and those sites see your IP address and handle it under their own privacy policies. It is off until you turn it on. In a Minecraft modpack, the searches, with or without Gemini, name the pack instead of the game. For a pack you put together yourself with CurseForge, its name is not sent.
 
 ### Web search (Settings → AI & online)
 
@@ -78,7 +82,7 @@ Like any connection on the internet, these requests show the service your IP add
 
 ## 7. Who receives data
 
-Only the services you use through GameMate, each as its own controller under its own privacy policy: Google (Gemini), the game wikis you look things up on (for example Fandom, wiki.gg, minecraft.wiki), Modrinth, the official news sites of games (such as Steam, from Valve), Hugging Face and GitHub (which belongs to Microsoft). We do not sell or share your data with anyone, because we never have it.
+Only the services you use through GameMate, each as its own controller under its own privacy policy: Google (Gemini), the game wikis you look things up on (for example Fandom, wiki.gg, minecraft.wiki), Modrinth, DuckDuckGo (if you turn on web search without Gemini), the official news sites of games (such as Steam, from Valve), Hugging Face and GitHub (which belongs to Microsoft). We do not sell or share your data with anyone, because we never have it.
 
 ## 8. Transfers to other countries
 
