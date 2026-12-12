@@ -4,11 +4,13 @@
 // blocks, what the pack changes). Facts only: when the files name a thing but say nothing about
 // how to make or do it (it is done in the mod's code), that is said, and the AI is told not to
 // make the steps up.
+import { fold } from '../../search/text'
+import { nameTerms } from '../../search/fuzzy'
 import { nameFromId } from './jarScan'
 import { overrideNote } from './overrides'
 import type { PackMod, PackSummary } from './packIndex'
 import { recipesFor, type ModHit, type PackSearch, type RecipeRef } from './modSearch'
-import type { JarIndex, RecipeEntry } from './types'
+import type { JarIndex, PackEntry, PackOrigin, RecipeEntry } from './types'
 
 // What GameMate calls each kind for the player.
 export type FindingKind =
@@ -22,6 +24,9 @@ export type FindingKind =
   | 'advancement'
   | 'mod'
   | 'concept'
+  | 'quest'
+  | 'chapter'
+  | 'npc'
 
 export interface ModLink {
   label: string
@@ -41,7 +46,15 @@ export interface Finding {
   hasSteps: boolean
   // The pack changes this thing's recipes (KubeJS, CraftTweaker, a datapack).
   changedByPack: boolean
+  // The pack's quests or characters say how to get it and no recipe does: the mod's wiki would
+  // only tell of another way.
+  packsOwnWay?: boolean
   links: ModLink[]
+  // From the pack's own files rather than a mod's: which kind of file, and its path in the pack.
+  origin?: { from: PackOrigin; file: string }
+  // How the question's name fits this one: the same, the same with typos corrected or a part
+  // left out, or only some of its words ('near').
+  match: 'exact' | 'close' | 'near'
 }
 
 // The mod's own wiki or documentation site, when GameMate knows one.
@@ -67,6 +80,43 @@ const VANILLA_TYPES: Record<string, string> = {
   'minecraft:stonecutting': 'Stonecutter',
   'minecraft:smithing_transform': 'Smithing table',
   'minecraft:smithing_trim': 'Smithing table (trim)'
+}
+
+// What the AI is told each kind of pack file is.
+const ORIGIN: Record<PackOrigin, string> = {
+  quests: "the pack's quest files",
+  lang: "the pack's language files",
+  data: "the pack's data files",
+  scripts: "the pack's scripts",
+  config: "the pack's configs",
+  guide: "the pack's guide pages"
+}
+
+// What a thing the pack defines is.
+const PACK_KIND: Partial<Record<PackEntry['type'], string>> = {
+  quest: "a quest in the pack's quest book",
+  chapter: "a chapter of the pack's quest book",
+  npc: 'a character (an NPC the player talks to: story, tasks, rewards or a shop)',
+  entity: 'a mob or boss the pack sets up',
+  concept: 'something the pack itself names'
+}
+
+// A match for a guide page, a recipe kind or an advancement is about its subject, not its name.
+const NAMED_LOOSELY = new Set(['guide', 'advancement', 'mechanic', 'multiblock', 'chapter'])
+
+export function matchOf(hit: ModHit): Finding['match'] {
+  if (hit.exact) return 'exact'
+  if (hit.coverage < 1 || hit.inName === 0 || hit.loose) return 'near'
+  return hit.typo || !NAMED_LOOSELY.has(hit.doc.kind) ? 'close' : 'exact'
+}
+
+// The part of a text that names a thing, with what stands around it, cut at line ends.
+export function excerpt(text: string, name: string, max: number): string {
+  if (text.length <= max) return text
+  const at = fold(text).indexOf(fold(name))
+  if (at < max * 0.7) return `${text.slice(0, max).trimEnd()}…`
+  const start = text.lastIndexOf('\n', Math.max(0, at - max * 0.35)) + 1
+  return `…${text.slice(start, Math.max(start + max, at + name.length)).trimEnd()}…`
 }
 
 const words = (path: string): string => path.replace(/[/_.-]+/g, ' ').trim()
@@ -161,11 +211,22 @@ export class FindingWriter {
     return `Multiblock ${id} (${mb.size} blocks wide, high and deep): ${blocks}. The guide book shows where each goes.`
   }
 
-  private guidesAbout(ids: string[], recipeIds: string[], limit = 2): string[] {
+  private guidesAbout(ids: string[], recipeIds: string[], title: string, limit = 2): string[] {
     const out: string[] = []
-    for (const g of this.summary.guides) {
+    const named = nameTerms(title).join(' ')
+    const about = (g: PackSummary['guides'][number]): boolean =>
+      nameTerms(g.title).join(' ') === named
+    const ordered = [
+      ...this.summary.guides.filter(about),
+      ...this.summary.guides.filter((g) => !about(g))
+    ]
+    for (const g of ordered) {
       if (out.length >= limit) break
-      if (g.recipes.some((r) => recipeIds.includes(r)) || g.items.some((i) => ids.includes(i))) {
+      if (
+        about(g) ||
+        g.recipes.some((r) => recipeIds.includes(r)) ||
+        g.items.some((i) => ids.includes(i))
+      ) {
         out.push(`Guide book page "${g.title}" (${g.format}): ${g.text.slice(0, 900)}`)
       }
     }
@@ -191,19 +252,95 @@ export class FindingWriter {
     return out
   }
 
+  // The pack's own file something is from (an item KubeJS adds, the pack's guide pages), or null
+  // when a mod's jar has it.
+  private originOf({ doc }: ModHit): Finding['origin'] | null {
+    if (doc.ref < 0) return null
+    const name = this.summary.names[doc.ref]
+    if (['guide', 'advancement', 'multiblock', 'mechanic', 'mod'].includes(doc.kind)) {
+      return doc.kind === 'guide' && this.summary.guides[doc.ref].jar < 0
+        ? { from: 'guide', file: '' }
+        : null
+    }
+    return name?.source !== undefined ? { from: name.from ?? 'lang', file: name.source } : null
+  }
+
+  private packLabel(): string {
+    const { name, version } = this.summary.content
+    return `the player's modpack${name ? ` ${name}` : ''}${version ? ` ${version}` : ''}`
+  }
+
+  // One of the pack's quests, short: its chapter, what comes before, its text and items.
+  private describeEntry(entry: PackEntry, max: number, about = entry.title): string {
+    const names = (ids: string[]): string => ids.map((id) => this.name(id)).join(', ')
+    return [
+      entry.group ? `Chapter: ${entry.group}.` : '',
+      entry.after?.length ? `Comes after: ${entry.after.join('; ')}.` : '',
+      excerpt(entry.text, about, max),
+      entry.items?.length ? `Asks for: ${names(entry.items)}.` : '',
+      entry.rewards?.length ? `Gives: ${names(entry.rewards)}.` : ''
+    ]
+      .filter(Boolean)
+      .join('\n')
+  }
+
+  // What the pack's quests and characters say about a thing.
+  private packSays(title: string, limit: number, except?: string): string[] {
+    return this.search.mentioning(title, limit, except).map((doc) => {
+      const entry = this.summary.content.entries[doc.ref]
+      const what = entry.type === 'quest' ? 'quest' : entry.type === 'npc' ? 'character' : 'text'
+      return `The pack's ${what} "${entry.title}": ${this.describeEntry(entry, 600, title)}`
+    })
+  }
+
+  // Something the pack itself defines: a quest, an NPC, a place.
+  private writeEntry(hit: ModHit): Finding {
+    const entry = this.summary.content.entries[hit.doc.ref]
+    const body = this.describeEntry(entry, 3_200)
+    const says = this.packSays(entry.title, entry.type === 'npc' ? 3 : 2, entry.id)
+    const named = entry.local && entry.local !== entry.title ? ` (${entry.local})` : ''
+    const hasSteps = body.length > 60 || says.length > 0
+    const parts = [
+      `From ${this.packLabel()}: ${ORIGIN[entry.from]}, ${entry.source}. The pack itself defines it, not a mod.`,
+      `${entry.title}${named}: ${PACK_KIND[entry.type] ?? 'something the pack names'}.`,
+      body,
+      ...says
+    ]
+    if (!hasSteps) {
+      parts.push(
+        "The pack's files only name this. Don't make up what it is or does: say that the pack names it, and that you found nothing more."
+      )
+    }
+    return {
+      kind: entry.type as FindingKind,
+      title: entry.title,
+      id: entry.id,
+      mod: null,
+      text: parts.filter(Boolean).join('\n'),
+      hasSteps,
+      changedByPack: false,
+      links: [],
+      origin: { from: entry.from, file: entry.source },
+      match: matchOf(hit)
+    }
+  }
+
   // The facts about one hit.
   async write(hit: ModHit, wikiFor: (mod: PackMod | null) => WikiRef | null): Promise<Finding> {
     const { doc } = hit
+    if (doc.pack) return this.writeEntry(hit)
     const mod = this.search.mod(doc.mod)
     const version = mod?.version ? ` ${mod.version}` : ''
     const jar = mod ? this.summary.jars[mod.jar]?.file : undefined
+    const own = this.originOf(hit)
     const header = mod
       ? `From the installed mod ${mod.name}${version}${mod.loader ? ` (${mod.loader})` : ''}${jar ? `, file ${jar}` : ''}.`
-      : 'From the installed modpack.'
+      : `From ${this.packLabel()}${own ? `: ${ORIGIN[own.from]}${own.file ? `, ${own.file}` : ''}` : ''}.`
     const parts: string[] = []
     let kind: FindingKind = 'concept'
     let hasSteps = false
     let changedByPack = false
+    let packsOwnWay = false
     const recipeIds: string[] = []
     const ids: string[] = [doc.id]
 
@@ -242,7 +379,16 @@ export class FindingWriter {
       parts.push(
         `${entry?.local && entry.local !== entry.name ? `${entry.local} (${entry.name})` : doc.title}, id ${doc.id}, ${article} ${doc.kind}.${entry?.desc ? ` In-game text: ${entry.desc}` : ''}`
       )
+      // How the pack itself has the player get or use it, often the only place that says so.
+      const says = this.packSays(doc.title, 2)
+      if (says.length) {
+        parts.push(
+          `What this pack says about it (goes before anything about the mod in general):\n${says.join('\n')}`
+        )
+        hasSteps = true
+      }
       const making = recipesFor(this.summary, doc.id, 'result', 6)
+      packsOwnWay = says.length > 0 && !making.length
       // Recipes that name it otherwise: a ritual's dummy item, a summoned spirit, an ingredient.
       const naming = recipesFor(this.summary, doc.id, 'any', 30).filter((r) => r.result !== doc.id)
       // A ritual names its dummy item and the spirit it summons outside its ingredients.
@@ -339,7 +485,7 @@ export class FindingWriter {
       hasSteps = Boolean(start)
     }
 
-    const guides = doc.kind === 'guide' ? [] : this.guidesAbout(ids, recipeIds)
+    const guides = doc.kind === 'guide' ? [] : this.guidesAbout(ids, recipeIds, doc.title)
     if (guides.length) {
       parts.push(...guides)
       hasSteps = true
@@ -384,7 +530,10 @@ export class FindingWriter {
       text: `${header}\n${parts.join('\n')}`.trim(),
       hasSteps,
       changedByPack,
-      links: this.links(mod, wikiFor(mod))
+      ...(packsOwnWay ? { packsOwnWay } : {}),
+      links: this.links(mod, wikiFor(mod)),
+      ...(own ? { origin: own } : {}),
+      match: matchOf(hit)
     }
   }
 }

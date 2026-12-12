@@ -51,7 +51,8 @@ const LIMITS = {
 }
 
 const ID = /^#?[a-z0-9_.-]+:[a-z0-9_./-]+$/
-const isId = (v: unknown): v is string => typeof v === 'string' && v.length < 200 && ID.test(v)
+export const isId = (v: unknown): v is string =>
+  typeof v === 'string' && v.length < 200 && ID.test(v)
 
 const VANILLA_RECIPE_TYPES = new Set(
   [
@@ -82,7 +83,7 @@ export function isMechanicType(type: string): boolean {
 const str = (v: unknown): string => (typeof v === 'string' ? v : '')
 
 // "occultism:afrit_essence", from a field that may be a string or {item}, {id}, {tag}, {fluid}.
-function idOf(value: unknown): string | null {
+export function idOf(value: unknown): string | null {
   if (isId(value)) return value
   if (!value || typeof value !== 'object') return null
   const v = value as Record<string, unknown>
@@ -203,7 +204,7 @@ export function parseRecipe(id: string, text: string): RecipeEntry | null {
 }
 
 // Text components: "Afrit", {"translate": "…"}, {"text": "…"}, or a list of them.
-function textOf(value: unknown, t: (key: string) => string): string {
+export function textOf(value: unknown, t: (key: string) => string): string {
   if (typeof value === 'string') return t(value)
   if (Array.isArray(value)) return value.map((v) => textOf(v, t)).join('')
   if (value && typeof value === 'object') {
@@ -538,7 +539,7 @@ function langMap(text: string): Map<string, string> {
   return map
 }
 
-type Kind =
+export type Kind =
   | { kind: 'meta'; loader: 'fabric' | 'quilt' | 'forge' | 'neoforge' }
   | { kind: 'manifest' }
   | { kind: 'lang'; local: boolean }
@@ -611,7 +612,7 @@ export interface ScanOptions {
   depth?: number
 }
 
-type Scanned = Omit<JarIndex, 'v' | 'jar' | 'size' | 'mtime' | 'language'>
+export type Scanned = Omit<JarIndex, 'v' | 'jar' | 'size' | 'mtime' | 'language'>
 
 const empty = (): Scanned => ({
   mods: [],
@@ -625,9 +626,143 @@ const empty = (): Scanned => ({
   problems: []
 })
 
+// Reads files as they come (from a jar, or a pack's own folders) and puts together what they
+// say once all are read: most need the language files, which may come last.
+export class ContentReader {
+  readonly out = empty()
+  readonly en = new Map<string, string>()
+  readonly local = new Map<string, string>()
+  private readonly metaTexts: {
+    loader: 'fabric' | 'quilt' | 'forge' | 'neoforge'
+    text: string
+  }[] = []
+  private jarVersion = ''
+  private readonly later: { kind: Kind; text: string }[] = []
+
+  // A text in the player's language, else in English, else the key itself.
+  readonly t = (key: string): string => this.local.get(key) ?? this.en.get(key) ?? key
+
+  add(name: string, kind: Kind, text: string): void {
+    try {
+      switch (kind.kind) {
+        case 'meta':
+          this.metaTexts.push({ loader: kind.loader, text })
+          break
+        case 'manifest':
+          this.jarVersion = manifestVersion(text)
+          break
+        case 'lang':
+          for (const [k, v] of langMap(text)) (kind.local ? this.local : this.en).set(k, v)
+          break
+        default:
+          this.later.push({ kind, text })
+      }
+    } catch {
+      this.out.problems.push(name)
+    }
+  }
+
+  finish(): Scanned {
+    const { out, t } = this
+    for (const { loader, text } of this.metaTexts) {
+      try {
+        const metas =
+          loader === 'fabric'
+            ? fabricMeta(text)
+            : loader === 'quilt'
+              ? quiltMeta(text)
+              : tomlMeta(text, loader, this.jarVersion)
+        for (const meta of metas) if (!out.mods.some((m) => m.id === meta.id)) out.mods.push(meta)
+      } catch {
+        out.problems.push(`${loader} metadata`)
+      }
+    }
+    out.names = namesFromLang(this.en, this.local)
+    const localPages = new WeakSet<GuideEntry>()
+    let localCount = 0
+    for (const { kind, text } of this.later) {
+      try {
+        switch (kind.kind) {
+          case 'recipe': {
+            if (out.recipes.length >= LIMITS.recipes) break
+            const recipe = parseRecipe(kind.id, text)
+            if (recipe) out.recipes.push(recipe)
+            break
+          }
+          case 'advancement': {
+            if (out.advancements.length >= LIMITS.advancements) break
+            const adv = parseAdvancement(kind.id, text, t)
+            if (adv) out.advancements.push(adv)
+            break
+          }
+          case 'tag': {
+            const json = lenientJson(text) as { values?: unknown[] }
+            const values = (json?.values ?? [])
+              .map((v) => idOf(v))
+              .filter((v): v is string => v !== null)
+              .slice(0, LIMITS.tagValues)
+            if (values.length) out.tags[kind.id] = values
+            break
+          }
+          case 'patchouli':
+          case 'modonomicon': {
+            if (out.guides.length >= LIMITS.guides) break
+            const format = kind.kind === 'patchouli' ? 'Patchouli' : 'Modonomicon'
+            const parsed = parseGuideEntry(format, kind.book, kind.id, text, t)
+            if (!parsed) break
+            // The player's language replaces the English page of the same entry.
+            if (kind.kind === 'patchouli' && kind.local) {
+              localPages.add(parsed.entry)
+              localCount++
+            }
+            out.guides.push(parsed.entry)
+            out.multiblocks.push(...parsed.multiblocks)
+            break
+          }
+          case 'multiblock': {
+            if (out.multiblocks.length >= LIMITS.multiblocks) break
+            const mb = parseMultiblock(kind.id, lenientJson(text))
+            if (mb) out.multiblocks.push(mb)
+            break
+          }
+          case 'markdown': {
+            if (out.guides.length >= LIMITS.guides) break
+            const page = parseMarkdownGuide(kind.book, kind.id, text)
+            if (page) out.guides.push(page)
+            break
+          }
+          case 'manual': {
+            if (out.guides.length >= LIMITS.guides) break
+            const page = parseManualPage(kind.book, kind.id, text)
+            if (page) {
+              if (kind.local) {
+                localPages.add(page)
+                localCount++
+              }
+              out.guides.push(page)
+            }
+            break
+          }
+        }
+      } catch {
+        if (out.problems.length < 20)
+          out.problems.push(`${kind.kind} ${'id' in kind ? kind.id : ''}`)
+      }
+    }
+    if (localCount) {
+      // Where an entry is in both English and the player's language, keep the player's.
+      const seen = new Map<string, GuideEntry>()
+      for (const guide of out.guides) {
+        if (!seen.has(guide.id) || localPages.has(guide)) seen.set(guide.id, guide)
+      }
+      out.guides = [...seen.values()]
+    }
+    return out
+  }
+}
+
 // Everything GameMate reads from one jar (and the jars it bundles).
 export async function scanJar(source: ZipSource, options: ScanOptions): Promise<Scanned> {
-  const out = empty()
   const entries = await listEntries(source)
   const wanted: { entry: ZipEntry; kind: Kind }[] = []
   for (const entry of entries) {
@@ -635,134 +770,16 @@ export async function scanJar(source: ZipSource, options: ScanOptions): Promise<
     if (kind) wanted.push({ entry, kind })
   }
   const byName = new Map(wanted.map((w) => [w.entry.name, w.kind]))
-  const en = new Map<string, string>()
-  const local = new Map<string, string>()
-  const metaTexts: { loader: 'fabric' | 'quilt' | 'forge' | 'neoforge'; text: string }[] = []
-  let jarVersion = ''
-  const later: { kind: Kind; text: string }[] = []
+  const reader = new ContentReader()
   const nested: ZipEntry[] = []
   const failed = await readEntries(
     source,
     wanted.filter((w) => w.kind.kind !== 'nested').map((w) => w.entry),
-    (entry, data) => {
-      const kind = byName.get(entry.name)!
-      const text = data.toString('utf8')
-      try {
-        switch (kind.kind) {
-          case 'meta':
-            metaTexts.push({ loader: kind.loader, text })
-            break
-          case 'manifest':
-            jarVersion = manifestVersion(text)
-            break
-          case 'lang':
-            for (const [k, v] of langMap(text)) (kind.local ? local : en).set(k, v)
-            break
-          default:
-            // Needs the language files, which may come later in the jar.
-            later.push({ kind, text })
-        }
-      } catch {
-        out.problems.push(entry.name)
-      }
-    }
+    (entry, data) => reader.add(entry.name, byName.get(entry.name)!, data.toString('utf8'))
   )
-  if (failed) out.problems.push(`${failed} files unreadable`)
+  if (failed) reader.out.problems.push(`${failed} files unreadable`)
   for (const w of wanted) if (w.kind.kind === 'nested') nested.push(w.entry)
-
-  const t = (key: string): string => local.get(key) ?? en.get(key) ?? key
-  for (const { loader, text } of metaTexts) {
-    try {
-      const metas =
-        loader === 'fabric'
-          ? fabricMeta(text)
-          : loader === 'quilt'
-            ? quiltMeta(text)
-            : tomlMeta(text, loader, jarVersion)
-      for (const meta of metas) if (!out.mods.some((m) => m.id === meta.id)) out.mods.push(meta)
-    } catch {
-      out.problems.push(`${loader} metadata`)
-    }
-  }
-  out.names = namesFromLang(en, local)
-  const localPages = new WeakSet<GuideEntry>()
-  let localCount = 0
-  for (const { kind, text } of later) {
-    try {
-      switch (kind.kind) {
-        case 'recipe': {
-          if (out.recipes.length >= LIMITS.recipes) break
-          const recipe = parseRecipe(kind.id, text)
-          if (recipe) out.recipes.push(recipe)
-          break
-        }
-        case 'advancement': {
-          if (out.advancements.length >= LIMITS.advancements) break
-          const adv = parseAdvancement(kind.id, text, t)
-          if (adv) out.advancements.push(adv)
-          break
-        }
-        case 'tag': {
-          const json = lenientJson(text) as { values?: unknown[] }
-          const values = (json?.values ?? [])
-            .map((v) => idOf(v))
-            .filter((v): v is string => v !== null)
-            .slice(0, LIMITS.tagValues)
-          if (values.length) out.tags[kind.id] = values
-          break
-        }
-        case 'patchouli':
-        case 'modonomicon': {
-          if (out.guides.length >= LIMITS.guides) break
-          const format = kind.kind === 'patchouli' ? 'Patchouli' : 'Modonomicon'
-          const parsed = parseGuideEntry(format, kind.book, kind.id, text, t)
-          if (!parsed) break
-          // The player's language replaces the English page of the same entry.
-          if (kind.kind === 'patchouli' && kind.local) {
-            localPages.add(parsed.entry)
-            localCount++
-          }
-          out.guides.push(parsed.entry)
-          out.multiblocks.push(...parsed.multiblocks)
-          break
-        }
-        case 'multiblock': {
-          if (out.multiblocks.length >= LIMITS.multiblocks) break
-          const mb = parseMultiblock(kind.id, lenientJson(text))
-          if (mb) out.multiblocks.push(mb)
-          break
-        }
-        case 'markdown': {
-          if (out.guides.length >= LIMITS.guides) break
-          const page = parseMarkdownGuide(kind.book, kind.id, text)
-          if (page) out.guides.push(page)
-          break
-        }
-        case 'manual': {
-          if (out.guides.length >= LIMITS.guides) break
-          const page = parseManualPage(kind.book, kind.id, text)
-          if (page) {
-            if (kind.local) {
-              localPages.add(page)
-              localCount++
-            }
-            out.guides.push(page)
-          }
-          break
-        }
-      }
-    } catch {
-      if (out.problems.length < 20) out.problems.push(`${kind.kind} ${'id' in kind ? kind.id : ''}`)
-    }
-  }
-  if (localCount) {
-    // Where an entry is in both English and the player's language, keep the player's.
-    const seen = new Map<string, GuideEntry>()
-    for (const guide of out.guides) {
-      if (!seen.has(guide.id) || localPages.has(guide)) seen.set(guide.id, guide)
-    }
-    out.guides = [...seen.values()]
-  }
+  const out = reader.finish()
 
   // Jars inside the jar: some mods bundle their parts. Only those with content are read.
   const depth = options.depth ?? 0

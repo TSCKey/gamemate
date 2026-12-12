@@ -64,7 +64,7 @@
     "clearPatchNotes": "Apagar as notas de patch salvas",
     "patchNotesCleared": "Apagadas",
     "keylessSearch": "Pesquisar na web sem o Gemini",
-    "keylessSearchHelp": "Quando a wiki e as notícias oficiais do seu jogo não respondem, o GameMate pesquisa no DuckDuckGo com algumas palavras-chave (sem conta nem chave) e lê páginas de wikis de jogos e de sites oficiais; os outros sites aparecem só como link. Se o DuckDuckGo pedir que o GameMate espere, ele pesquisa de novo mais tarde."
+    "keylessSearchHelp": "Quando a wiki e as notícias oficiais do seu jogo não respondem, o GameMate pesquisa no DuckDuckGo com algumas palavras-chave (sem conta nem chave) e lê páginas de wikis de jogos e de sites oficiais; os outros sites aparecem só como link. Se o DuckDuckGo pedir que o GameMate espere, ele pesquisa de novo mais tarde. Em um modpack, a pesquisa inclui o nome do pack."
   },
   "answeredByLabel": {
     "onThisPc": "💻 Neste PC"
@@ -172,7 +172,7 @@
     "mods_many": "{{count}} de mods",
     "mods_other": "{{count}} mods",
     "modIndex": "Ler meus mods para respostas exatas",
-    "modIndexHelp": "O GameMate lê os nomes, receitas e livros de guia dentro dos arquivos de mods do seu modpack neste PC, para que as respostas sobre itens, rituais e máquinas sejam exatas para as suas versões. Nada é enviado.",
+    "modIndexHelp": "O GameMate lê neste PC os nomes, receitas e guias dentro dos arquivos de mods do seu modpack, e as missões, textos e arquivos de configuração do próprio pack. Assim, as respostas sobre itens, personagens e missões são exatas para as suas versões. Nada é enviado.",
     "modIndexOffHelp": "Desativado: as respostas sobre mods usam só o que está on-line.",
     "modIndexNoPack": "Inicie um modpack ou escolha um acima.",
     "modIndexReading": "Lendo seus mods… {{done}} de {{total}}.",
@@ -376,7 +376,18 @@
       "guide": "livro de guia",
       "advancement": "conquista",
       "mod": "mod",
-      "concept": "termo do jogo"
+      "concept": "termo do jogo",
+      "quest": "missão",
+      "chapter": "capítulo de missões",
+      "npc": "personagem"
+    },
+    "origin": {
+      "quests": "os arquivos de missões do seu modpack",
+      "lang": "os arquivos de idioma do seu modpack",
+      "data": "os arquivos de dados do seu modpack",
+      "scripts": "os scripts do seu modpack",
+      "config": "os arquivos de configuração do seu modpack",
+      "guide": "as páginas de guia do seu modpack"
     }
   },
   "voicePanel": {
@@ -689,7 +700,24 @@
       "geminiUnreachable": "não foi possível conectar ao Gemini",
       "localUnreachable": "não foi possível conectar ao modelo local"
     },
-    "noAnswer": "Não encontrei uma resposta confiável para isso."
+    "noAnswer": "Não encontrei uma resposta confiável para isso.",
+    "meant": "Acho que você quer dizer {{name}}.",
+    "notFound": {
+      "name": "Não consegui encontrar “{{name}}”.",
+      "noName": "Não encontrei nada sobre isso.",
+      "looked": "Procurei aqui: {{places}}.",
+      "closest": "Nomes parecidos: {{names}}.",
+      "next": "Confira a grafia ou me conte um pouco mais.",
+      "nextPack": "Confira a grafia ou me diga de qual mod é.",
+      "webOff": "A pesquisa na web está desligada: ative “{{setting}}” em Configurações → {{tab}} e também posso procurar lá.",
+      "webDown": "Não consegui acessar a web agora."
+    },
+    "places": {
+      "pack": "os arquivos de {{pack}}",
+      "modWikis": "uma wiki de mods",
+      "modrinth": "Modrinth",
+      "web": "a web"
+    }
   },
   "models": {
     "local": {

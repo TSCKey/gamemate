@@ -16,9 +16,20 @@ import type {
   ModLinks,
   ModMeta,
   MultiblockEntry,
-  NameEntry
+  NameEntry,
+  PackContent,
+  PackOrigin
 } from './types'
-import { INDEX_FORMAT } from './types'
+import { INDEX_FORMAT, PACK_FORMAT } from './types'
+import {
+  assembleContent,
+  contentPrints,
+  listPackFiles,
+  packIdentity,
+  readPackContent,
+  type ContentPrints,
+  type SavedContent
+} from './packContent'
 import { fileSource } from './zip'
 
 // What the launcher knows about a jar: CurseForge's instance file names each mod's project, its
@@ -54,7 +65,8 @@ export interface PackSummary {
   buildMs: number
   jars: PackJar[]
   mods: PackMod[]
-  names: (NameEntry & { jar: number })[]
+  // A jar of -1: from the pack's own files (KubeJS, datapacks), named in `source`.
+  names: (NameEntry & { jar: number; source?: string; from?: PackOrigin })[]
   guides: (GuideEntry & { jar: number })[]
   advancements: (AdvancementEntry & { jar: number })[]
   multiblocks: (MultiblockEntry & { jar: number })[]
@@ -64,6 +76,8 @@ export interface PackSummary {
   recipeCount: number
   tags: Record<string, string[]>
   overrides: Overrides
+  // What the pack itself defines: quests, NPCs, places.
+  content: PackContent
   // Jars that couldn't be read at all.
   failed: string[]
 }
@@ -89,6 +103,8 @@ const packKey = (instance: string): string =>
   createHash('sha1').update(instance.toLowerCase()).digest('hex').slice(0, 16)
 const packFile = (cacheDir: string, instance: string): string =>
   join(cacheDir, `pack-${packKey(instance)}.json`)
+const contentFile = (cacheDir: string, instance: string): string =>
+  join(cacheDir, `pack-${packKey(instance)}.content.json`)
 const manifestFile = (cacheDir: string, instance: string): string =>
   join(cacheDir, `pack-${packKey(instance)}.jars.json`)
 
@@ -205,7 +221,7 @@ export async function buildPackIndex(options: BuildOptions): Promise<PackSummary
     .sort()
   const launcher = await launcherInfo(instance)
   const summary: PackSummary = {
-    v: INDEX_FORMAT,
+    v: PACK_FORMAT,
     instance,
     language,
     builtAt: Date.now(),
@@ -220,6 +236,7 @@ export async function buildPackIndex(options: BuildOptions): Promise<PackSummary
     recipeCount: 0,
     tags: {},
     overrides: noOverrides(),
+    content: { name: '', version: '', entries: [], problems: [] },
     failed: []
   }
   const lines: string[] = []
@@ -286,6 +303,7 @@ export async function buildPackIndex(options: BuildOptions): Promise<PackSummary
   }
   options.onProgress?.(files.length, files.length)
   summary.overrides = await readOverrides(instance)
+  const content = await addPackContent(summary, cacheDir)
   summary.recipeLines = lines.join('\n')
   summary.recipeCount = lines.length
   summary.buildMs = Date.now() - started
@@ -298,11 +316,42 @@ export async function buildPackIndex(options: BuildOptions): Promise<PackSummary
     buildMs: summary.buildMs,
     jars: summary.jars,
     failed: summary.failed,
-    mods: summary.mods.length
+    mods: summary.mods.length,
+    content
   }
   await writeAtomic(manifestFile(cacheDir, instance), JSON.stringify(manifest))
   await pruneCache(cacheDir, summary, options.maxCacheBytes ?? 400 * 1024 * 1024)
   return summary
+}
+
+// The pack's own content, read where its files changed and joined to the mods' names and guides.
+async function addPackContent(summary: PackSummary, cacheDir: string): Promise<ContentPrints> {
+  const { instance, language } = summary
+  const file = contentFile(cacheDir, instance)
+  const { saved, changed } = await readPackContent(
+    instance,
+    language,
+    await readJson<SavedContent>(file)
+  )
+  if (changed) await writeAtomic(file, JSON.stringify(saved))
+  const { names, guides, advancements, multiblocks } = saved.pack
+  if (names.length) {
+    // A pack can rename a mod's things: its name is the one the player sees.
+    const own = new Map(names.map((n) => [n.id, n]))
+    summary.names = summary.names.filter((n) => !own.has(n.id))
+    for (const name of own.values()) summary.names.push({ ...name, jar: -1 })
+  }
+  for (const guide of guides) summary.guides.push({ ...guide, jar: -1 })
+  for (const advancement of advancements) summary.advancements.push({ ...advancement, jar: -1 })
+  for (const multiblock of multiblocks) summary.multiblocks.push({ ...multiblock, jar: -1 })
+  const byId = new Map(summary.names.map((n) => [n.id, n.name]))
+  summary.content = assembleContent(
+    saved,
+    await packIdentity(instance),
+    (id) => byId.get(id) ?? null,
+    summary.mods.flatMap((m) => [m.name, m.launcher?.name ?? ''])
+  )
+  return saved.prints
 }
 
 // The saved summary of a pack, or null when it was never built (or is from an older format).
@@ -311,7 +360,7 @@ export async function loadPackSummary(
   instance: string
 ): Promise<PackSummary | null> {
   const summary = await readJson<PackSummary>(packFile(cacheDir, instance))
-  return summary?.v === INDEX_FORMAT ? summary : null
+  return summary?.v === PACK_FORMAT ? summary : null
 }
 
 // What the pack's index was built from, saved on its own: checking whether the jars changed (or
@@ -319,47 +368,49 @@ export async function loadPackSummary(
 export type PackManifest = Pick<
   PackSummary,
   'v' | 'instance' | 'language' | 'builtAt' | 'buildMs' | 'jars' | 'failed'
-> & { mods: number }
+> & { mods: number; content: ContentPrints }
 
 export async function loadPackManifest(
   cacheDir: string,
   instance: string
 ): Promise<PackManifest | null> {
   const manifest = await readJson<PackManifest>(manifestFile(cacheDir, instance))
-  return manifest?.v === INDEX_FORMAT ? manifest : null
+  return manifest?.v === PACK_FORMAT ? manifest : null
 }
 
 export function loadJarIndex(cacheDir: string, cache: string): Promise<JarIndex | null> {
   return readJson<JarIndex>(join(jarDir(cacheDir), cache))
 }
 
-// Whether the pack's jars still match its saved index (same files, sizes and dates).
+// Whether the pack's jars and its own files still match its saved index (same files, sizes and
+// dates).
 export async function isCurrent(
-  summary: Pick<PackSummary, 'instance' | 'language' | 'jars' | 'failed'>,
-  cacheDir: string
+  manifest: Pick<PackManifest, 'instance' | 'language' | 'jars' | 'failed' | 'content'>
 ): Promise<boolean> {
-  const modsDir = join(summary.instance, 'mods')
+  const modsDir = join(manifest.instance, 'mods')
   const files = (await readdir(modsDir).catch(() => [] as string[]))
     .filter((f) => f.toLowerCase().endsWith('.jar'))
     .sort()
-  const known = new Map(summary.jars.map((j) => [j.file, j.cache]))
-  if (files.length !== summary.jars.length + summary.failed.length) return false
+  const known = new Map(manifest.jars.map((j) => [j.file, j.cache]))
+  if (files.length !== manifest.jars.length + manifest.failed.length) return false
   for (const file of files) {
     const cache = known.get(file)
     if (!cache) {
-      if (summary.failed.some((f) => f.startsWith(file))) continue
+      if (manifest.failed.some((f) => f.startsWith(file))) continue
       return false
     }
     const info = await stat(join(modsDir, file)).catch(() => null)
     if (
       !info ||
-      jarCacheName({ name: file, size: info.size, mtime: info.mtimeMs }, summary.language) !== cache
+      jarCacheName({ name: file, size: info.size, mtime: info.mtimeMs }, manifest.language) !==
+        cache
     ) {
       return false
     }
   }
-  void cacheDir
-  return true
+  const now = contentPrints(await listPackFiles(manifest.instance), manifest.language)
+  const then = manifest.content
+  return now.pack === then.pack && now.quests === then.quests && now.config === then.config
 }
 
 // Keeps the saved data under its limit: jar indexes no pack uses go first, then the oldest.

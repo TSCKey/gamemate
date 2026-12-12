@@ -2,7 +2,7 @@
 
 Questa è una traduzione per tua comodità. Fa fede la [versione inglese](../PRIVACY.md).
 
-Versione 3 · Ultimo aggiornamento: 29 novembre 2026
+Versione 3 · Ultimo aggiornamento: 12 dicembre 2026
 
 Questa informativa spiega che cosa succede ai tuoi dati personali quando usi GameMate. È scritta per rispettare il Regolamento generale sulla protezione dei dati dell'UE (GDPR), la legge tedesca sulla protezione dei dati nelle telecomunicazioni e nei servizi digitali (TDDDG) e la Legge sulla protezione dei dati personali del Regno dell'Arabia Saudita (PDPL).
 
@@ -53,19 +53,19 @@ Queste funzioni sono disattivate finché non le attivi. Attivarne una equivale a
 
 GameMate legge gli elenchi dei giochi di Steam, Epic Games, Battle.net e Riot sul tuo PC, le tue cartelle dei modpack di CurseForge e il nome del programma in primo piano. Tutto questo resta sul tuo PC. Per trovare la wiki di ogni gioco, **viene inviato solo il nome del gioco** a wiki.gg e Fandom. Revocare questo consenso cancella anche l'elenco dei giochi trovati da GameMate.
 
-Per il modpack di Minecraft che usi, GameMate legge anche i file delle sue mod (i nomi, le ricette e i libri guida che contengono) e i suoi script di ricette e datapack, così che le risposte siano esatte per il tuo pack. Anche questo resta sul tuo PC; puoi disattivarlo in **Impostazioni → Giochi**.
+Per il modpack di Minecraft che usi, GameMate legge anche i file delle sue mod (i nomi, le ricette e i libri guida che contengono) e i suoi script di ricette e datapack, così che le risposte siano esatte per il tuo pack. Anche questo resta sul tuo PC; puoi disattivarlo in **Impostazioni → Giochi**. Legge anche i file del pack stesso: le sue missioni, i testi, le pagine di guida e le definizioni (per esempio dei personaggi), i nomi dati dai suoi script e i nomi nei suoi file di impostazioni, ma mai il valore di un'impostazione. Gli script vengono solo letti come testo, mai eseguiti.
 
 ### Ricerche online (Impostazioni → IA e online)
 
 Quando una domanda riguarda qualcosa in un gioco, GameMate invia **l'argomento** (per esempio "Ender Dragon") alla wiki di quel gioco (come minecraft.wiki, una wiki di Fandom o una wiki di wiki.gg) e, per le mod di Minecraft, il nome della mod a Modrinth, e scarica il testo della pagina e le immagini che ti mostra. La tua domanda in sé non viene inviata. Per Hollow Knight: Silksong, GameMate chiede anche alla wiki del gioco i suoi elenchi di boss e aree, per poterne riconoscere i nomi sul tuo schermo; non viene inviato nulla su di te.
 
-Per una domanda su qualcosa di una mod di Minecraft, GameMate invia l'argomento anche alla wiki propria di quella mod, se ne ha una (per esempio la Create Wiki su Fandom), altrimenti alla Feed The Beast Wiki (ftbwiki.org). Per collegare le mod del tuo pack alle loro pagine su Modrinth, invia a Modrinth, una volta per pack, le impronte (checksum SHA-1) dei tuoi file delle mod: dicono solo quali file di mod hai.
+Per una domanda su qualcosa di una mod di Minecraft, GameMate invia l'argomento anche alla wiki propria di quella mod, se ne ha una (per esempio la Create Wiki su Fandom), altrimenti alla Feed The Beast Wiki (ftbwiki.org). Per collegare le mod del tuo pack alle loro pagine su Modrinth, invia a Modrinth, una volta per pack, le impronte (checksum SHA-1) dei tuoi file delle mod: dicono solo quali file di mod hai. Quando nei file del pack non c'è nulla che corrisponda a una domanda che cerca qualcosa, il nome cercato viene inviato anche alla Feed The Beast Wiki e a Modrinth.
 
 Quando fai una domanda su un gioco, GameMate scarica anche, oltre alla sua wiki, le pagine di notizie ufficiali del gioco: il sito, il blog o il registro delle modifiche dello studio e gli annunci del gioco su Steam (store.steampowered.com). Viene richiesta solo la pagina; non viene inviato nulla della tua domanda. Come qualsiasi sito web, questi siti vedono il tuo indirizzo IP e lo trattano secondo le proprie informative sulla privacy. Puoi disattivare questa parte da sola in **Impostazioni → IA e online**.
 
 ### Ricerca sul web senza Gemini (Impostazioni → IA e online)
 
-Se attivi **Cerca sul web senza Gemini**, GameMate invia a DuckDuckGo (html.duckduckgo.com), senza account, una breve ricerca fatta con le parole chiave della tua domanda e il nome del gioco, e legge alcune delle pagine trovate: solo da siti esaminati per questo (come le wiki dei giochi e i siti ufficiali dei giochi) e solo le pagine che il loro robots.txt consente. Questi siti ricevono solo l'indirizzo della pagina. Risultati e pagine restano in memoria per alcune ore e non vengono salvati. DuckDuckGo e questi siti vedono il tuo indirizzo IP e lo trattano secondo le proprie informative sulla privacy. È disattivata finché non la attivi.
+Se attivi **Cerca sul web senza Gemini**, GameMate invia a DuckDuckGo (html.duckduckgo.com), senza account, una breve ricerca fatta con le parole chiave della tua domanda e il nome del gioco, e legge alcune delle pagine trovate: solo da siti esaminati per questo (come le wiki dei giochi e i siti ufficiali dei giochi) e solo le pagine che il loro robots.txt consente. Questi siti ricevono solo l'indirizzo della pagina. Risultati e pagine restano in memoria per alcune ore e non vengono salvati. DuckDuckGo e questi siti vedono il tuo indirizzo IP e lo trattano secondo le proprie informative sulla privacy. È disattivata finché non la attivi. Con un modpack di Minecraft, le ricerche, con o senza Gemini, indicano il pack invece del gioco. Il nome di un pack che hai composto tu con CurseForge non viene inviato.
 
 ### Ricerca sul web (Impostazioni → IA e online)
 

@@ -54,6 +54,19 @@ once without changing them. Each question has:
 
 To add a question, add an entry with a new `id`. Only reference pages that exist in the fixtures.
 
+## Modpack questions
+
+`packs.bench.test.ts` asks `questions-packs.json` (45 questions: 19 about FTB StoneBlock 4, 13 about
+All the Mods 10, 13 about Prominence II) of the real packs, so it needs them installed with
+CurseForge; a pack that isn't there is left out. It only reads them, and nothing goes online.
+
+    npm run bench:search -- packs
+
+A question counts when what GameMate gives the AI has the right thing (`title`) and, where set, the
+fact asked for (`fact`); a made-up name (`none`) counts when nothing is given. `BENCH_PACKS_DIR` is
+another Instances folder, `BENCH_CACHE` keeps the index between runs, `BENCH_LABEL` names the result
+file.
+
 ## Fixtures
 
 `fixtures/games/*.json`, one file per game. **All of them are synthetic**: written for this

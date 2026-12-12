@@ -286,7 +286,9 @@ export interface WikiSource {
   version?: string
   // Found in the player's own modpack (its mod files): the mod, its installed version and what
   // the thing is ('item', 'ritual', 'multiblock', …). The link is the mod's wiki or page, or ''.
-  pack?: { mod: string; version: string; kind: string }
+  // `origin`: from the pack's own files, and which: 'quests', 'lang', 'data', 'scripts', 'config',
+  // 'guide'; `file` is where in the pack's folder.
+  pack?: { mod: string; version: string; kind: string; origin?: string; file?: string }
 }
 
 // A crafting recipe as a grid of ingredient labels (null = empty slot).

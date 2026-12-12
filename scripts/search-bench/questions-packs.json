@@ -1,0 +1,248 @@
+{
+  "packs": {
+    "stoneblock4": "FTB StoneBlock 4",
+    "atm10": "All the Mods 10 - ATM10",
+    "prominence2": "Prominence_ II Hasturian Era"
+  },
+  "questions": [
+    {
+      "pack": "stoneblock4",
+      "q": "what is echo of mechanist",
+      "title": "^Echo of The Machinist$",
+      "fact": "Entropy Manipulator",
+      "tags": ["npc", "typo"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "echo of the machinist",
+      "title": "^Echo of The Machinist$",
+      "fact": "Shadow Steel",
+      "tags": ["npc"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "who is the quatermaster",
+      "title": "^Echo of The Quartermaster$",
+      "tags": ["npc", "typo", "partial"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "where do i find the wayfindr echo",
+      "title": "^Echo of The Wayfinder$",
+      "tags": ["npc", "typo"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "what does the light bender want",
+      "title": "Light Bender",
+      "fact": "World Engine",
+      "tags": ["npc", "partial"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "wyrmwrite echo",
+      "title": "^Echo of The Wyrmwright$",
+      "tags": ["npc", "typo"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "how do I get shadow steel",
+      "title": "Shadow Steel",
+      "fact": "Vault",
+      "tags": ["item"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "what is the world engine",
+      "title": "World Engine",
+      "fact": "upgrade",
+      "tags": ["mechanic"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "vault of the machinist",
+      "title": "Vault of The Machinist|Machinist's Vault|Locating The Vault",
+      "tags": ["place"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "how do I find an arcane grove",
+      "title": "Arcane Grove",
+      "fact": "Grove",
+      "tags": ["quest"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "how do i use the multiblok printer",
+      "title": "Multiblock Printer",
+      "tags": ["item", "typo"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "what does the player upgrade do",
+      "title": "Player Upgrade",
+      "fact": "curio",
+      "tags": ["item"]
+    },
+    { "pack": "stoneblock4", "q": "what is a clapple", "title": "Clapple", "tags": ["item"] },
+    {
+      "pack": "stoneblock4",
+      "q": "dark void module",
+      "title": "Dark Void Module",
+      "tags": ["mechanic"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "malkuth areana",
+      "title": "Malkuth Arena",
+      "tags": ["place", "typo"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "snow queens palace quest",
+      "title": "Snow Queen's Palace",
+      "tags": ["quest"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "entropy manipulater",
+      "title": "Entropy Manipulator",
+      "tags": ["item", "typo"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "how do I make a chroniton star",
+      "title": "Chroniton Star",
+      "tags": ["item"]
+    },
+    {
+      "pack": "atm10",
+      "q": "bee laxing with the hom bees quest",
+      "title": "Bee-laxing with the Hom-bees",
+      "tags": ["quest"]
+    },
+    { "pack": "atm10", "q": "eternal stela", "title": "Eternal Stella", "tags": ["item", "typo"] },
+    {
+      "pack": "atm10",
+      "q": "lightning dragon rost",
+      "title": "Lightning Dragon Roost",
+      "tags": ["quest", "typo"]
+    },
+    {
+      "pack": "atm10",
+      "q": "home of the netherite monstrosity",
+      "title": "Home of the Netherite Monstrosity",
+      "tags": ["quest"]
+    },
+    {
+      "pack": "atm10",
+      "q": "simulating deths",
+      "title": "Simulating Deaths",
+      "tags": ["quest", "typo"]
+    },
+    {
+      "pack": "atm10",
+      "q": "what is the automatic souls quest about",
+      "title": "Automatic Souls",
+      "tags": ["quest"]
+    },
+    { "pack": "atm10", "q": "how do I get the atm star", "title": "ATM Star", "tags": ["item"] },
+    { "pack": "atm10", "q": "got morgan quest", "title": "Got Morgan", "tags": ["quest"] },
+    {
+      "pack": "atm10",
+      "q": "drowning in dispair",
+      "title": "Drowning in Despair",
+      "tags": ["quest", "typo"]
+    },
+    { "pack": "atm10", "q": "ultra importer", "title": "Ultra Importer", "tags": ["quest"] },
+    { "pack": "atm10", "q": "soul blacksmith", "title": "Soul BlackSmith", "tags": ["quest"] },
+    {
+      "pack": "atm10",
+      "q": "turbine inputs and outputs",
+      "title": "Turbine Inputs and Outputs",
+      "tags": ["quest"]
+    },
+    {
+      "pack": "prominence2",
+      "q": "captain cornelias treasure hunt",
+      "title": "Captain Cornelia's Treasure Hunt",
+      "tags": ["quest"]
+    },
+    { "pack": "prominence2", "q": "who is gumas", "title": "Gu'mas", "tags": ["npc", "partial"] },
+    {
+      "pack": "prominence2",
+      "q": "how do I summon sir scarcrow",
+      "title": "Scar Crow|Summoning the Bastard",
+      "tags": ["npc", "typo"]
+    },
+    {
+      "pack": "prominence2",
+      "q": "the king in yelow",
+      "title": "King in Yellow|His Presence",
+      "fact": "King in Yellow",
+      "tags": ["npc", "typo"]
+    },
+    {
+      "pack": "prominence2",
+      "q": "how to defeat conjuctivius",
+      "title": "Conjun?ctivius",
+      "tags": ["npc", "typo"]
+    },
+    {
+      "pack": "prominence2",
+      "q": "cell infused steel",
+      "title": "Cell-Infused Steel",
+      "tags": ["item"]
+    },
+    {
+      "pack": "prominence2",
+      "q": "how do I become a mythic blacksmith",
+      "title": "Mythic Blacksmith",
+      "tags": ["mechanic"]
+    },
+    { "pack": "prominence2", "q": "what is reforging", "title": "Reforging", "tags": ["mechanic"] },
+    {
+      "pack": "prominence2",
+      "q": "skellaks forge",
+      "title": "S'kellak's Forge",
+      "tags": ["quest"]
+    },
+    {
+      "pack": "prominence2",
+      "q": "void invasion campaign",
+      "title": "Void's Invasion Campaign|The Hasturian Era",
+      "fact": "Void's Invasion Campaign",
+      "tags": ["quest", "partial"]
+    },
+    {
+      "pack": "prominence2",
+      "q": "insufferable cript",
+      "title": "Insufferable Crypt",
+      "tags": ["place", "typo"]
+    },
+    {
+      "pack": "prominence2",
+      "q": "how do stats work",
+      "title": "How do stats work",
+      "tags": ["mechanic"]
+    },
+    {
+      "pack": "stoneblock4",
+      "q": "who is the echo of zorblaxian",
+      "none": true,
+      "tags": ["unknown"]
+    },
+    {
+      "pack": "atm10",
+      "q": "where do I find the florpnix amulet",
+      "none": true,
+      "tags": ["unknown"]
+    },
+    {
+      "pack": "prominence2",
+      "q": "what does the quibblewort totem do",
+      "none": true,
+      "tags": ["unknown"]
+    }
+  ]
+}

@@ -64,7 +64,7 @@
     "clearPatchNotes": "Clear saved patch notes",
     "patchNotesCleared": "Cleared",
     "keylessSearch": "Search the web without Gemini",
-    "keylessSearchHelp": "When your game's wiki and official news don't answer, GameMate searches DuckDuckGo with a few key words (no account or key) and reads pages from game wikis and official sites; other sites are only linked. If DuckDuckGo asks GameMate to wait, it searches again later."
+    "keylessSearchHelp": "When your game's wiki and official news don't answer, GameMate searches DuckDuckGo with a few key words (no account or key) and reads pages from game wikis and official sites; other sites are only linked. If DuckDuckGo asks GameMate to wait, it searches again later. In a modpack, the search includes the pack’s name."
   },
   "answeredByLabel": {
     "onThisPc": "💻 On this PC"
@@ -169,7 +169,7 @@
     "mods_one": "{{count}} mod",
     "mods_other": "{{count}} mods",
     "modIndex": "Read my mods for exact answers",
-    "modIndexHelp": "GameMate reads the names, recipes and guide books inside your modpack's mod files on this PC, so answers about items, rituals and machines are exact for your versions. Nothing is sent.",
+    "modIndexHelp": "GameMate reads the names, recipes and guide books inside your modpack’s mod files, and the pack’s own quests, texts and settings files, on this PC. So answers about items, characters and quests are exact for your versions. Nothing is sent.",
     "modIndexOffHelp": "Off: answers about mods only use what the mods say online.",
     "modIndexNoPack": "Start a modpack or pick one above.",
     "modIndexReading": "Reading your mods… {{done}} of {{total}}.",
@@ -372,7 +372,18 @@
       "guide": "guide book",
       "advancement": "advancement",
       "mod": "mod",
-      "concept": "in-game term"
+      "concept": "in-game term",
+      "quest": "quest",
+      "chapter": "quest chapter",
+      "npc": "character"
+    },
+    "origin": {
+      "quests": "your pack’s quest files",
+      "lang": "your pack’s language files",
+      "data": "your pack’s data files",
+      "scripts": "your pack’s scripts",
+      "config": "your pack’s configs",
+      "guide": "your pack’s guide pages"
     }
   },
   "voicePanel": {
@@ -685,7 +696,24 @@
       "geminiUnreachable": "Gemini couldn’t be reached",
       "localUnreachable": "the local model couldn’t be reached"
     },
-    "noAnswer": "I couldn’t find a reliable answer to that."
+    "noAnswer": "I couldn’t find a reliable answer to that.",
+    "meant": "I think you mean {{name}}.",
+    "notFound": {
+      "name": "I couldn’t find “{{name}}”.",
+      "noName": "I couldn’t find anything about that.",
+      "looked": "I looked in {{places}}.",
+      "closest": "Names that come close: {{names}}.",
+      "next": "Check the spelling, or tell me a bit more about it.",
+      "nextPack": "Check the spelling, or tell me which mod it’s from.",
+      "webOff": "Web search is off: turn on “{{setting}}” in Settings → {{tab}} and I can look there too.",
+      "webDown": "I couldn’t reach the web just now."
+    },
+    "places": {
+      "pack": "the files of {{pack}}",
+      "modWikis": "a wiki for mods",
+      "modrinth": "Modrinth",
+      "web": "the web"
+    }
   },
   "models": {
     "local": {
