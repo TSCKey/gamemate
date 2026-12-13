@@ -58,7 +58,7 @@ describe('the Microsoft Store package', () => {
   })
 
   it('leaves a developer’s working folders out of the app', () => {
-    expect(builder).toContain("'!{.claude,.superpowers,.signpath}/**'")
+    expect(builder).toContain("'!{.claude,.superpowers,.signpath,dist}/**'")
   })
 
   it('is built with the checked AI engine', () => {
