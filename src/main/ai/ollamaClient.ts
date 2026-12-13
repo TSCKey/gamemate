@@ -19,6 +19,11 @@ export function keepAlive(seconds: unknown): string {
 }
 const keepAliveNow = (): string => keepAlive(getSettings().freeModelsAfter)
 
+// Which of Ollama's models can see pictures, from the last time they were listed.
+const sees = new Map<string, boolean>()
+// A model not listed yet is given the benefit of the doubt: Ollama says it if it can't.
+export const ollamaCanSee = (model: string): boolean => sees.get(model) ?? true
+
 // Models GameMate has used this session, so it can free them when it quits.
 const usedModels = new Set<string>()
 
@@ -122,9 +127,11 @@ async function supportsVision(model: string): Promise<boolean> {
 
 export async function listModels(): Promise<ModelInfo[]> {
   const data = await request<TagsResponse>('/api/tags')
-  return Promise.all(
+  const models = await Promise.all(
     data.models.map(async (m) => ({ name: m.name, vision: await supportsVision(m.name) }))
   )
+  for (const { name, vision } of models) sees.set(name, vision)
+  return models
 }
 
 // One round-trip to /api/chat. The caller handles any tool calls in the reply.

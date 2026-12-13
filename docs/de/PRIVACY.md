@@ -2,7 +2,7 @@
 
 Dies ist eine Übersetzung zu deiner Bequemlichkeit. Verbindlich ist die [englische Fassung](../PRIVACY.md).
 
-Version 3 · Zuletzt aktualisiert: 12. Dezember 2026
+Version 4 · Zuletzt aktualisiert: 13. Dezember 2026
 
 Diese Erklärung beschreibt, was mit deinen personenbezogenen Daten geschieht, wenn du GameMate nutzt. Sie ist so geschrieben, dass sie der EU-Datenschutz-Grundverordnung (DSGVO), dem deutschen Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz (TDDDG) und dem Gesetz zum Schutz personenbezogener Daten des Königreichs Saudi-Arabien (PDPL) entspricht.
 
@@ -15,7 +15,7 @@ E-Mail: [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com)
 
 - GameMate läuft auf deinem PC. **Wir erhalten, erheben oder speichern keine deiner Daten.** Es gibt keinen GameMate-Server, kein Konto, keine Werbung, keine Analyse und kein Tracking.
 - Alles, was GameMate speichert, bleibt auf deinem PC in deinem Windows-Benutzerordner.
-- GameMate verbindet sich nur dann mit Diensten anderer Unternehmen, wenn du eine Funktion nutzt, die sie braucht. Funktionen, die deine Daten anderswohin senden (Google Gemini, Websuche, Online-Nachschlagen, das Finden der Wikis deiner Spiele), sind **aus, bis du sie einschaltest**, und du kannst sie jederzeit wieder ausschalten. Du kannst das Finden deiner Spiele und das Online-Nachschlagen auf dem Bildschirm einschalten, den GameMate nach deiner Annahme der Nutzungsbedingungen zeigt, oder jede dieser Funktionen später unter **Einstellungen**.
+- GameMate verbindet sich nur dann mit Diensten anderer Unternehmen, wenn du eine Funktion nutzt, die sie braucht. Funktionen, die deine Daten anderswohin senden (Google Gemini, OpenAI, OpenRouter, Websuche, Online-Nachschlagen, das Finden der Wikis deiner Spiele), sind **aus, bis du sie einschaltest**, und du kannst sie jederzeit wieder ausschalten. Du kannst das Finden deiner Spiele und das Online-Nachschlagen auf dem Bildschirm einschalten, den GameMate nach deiner Annahme der Nutzungsbedingungen zeigt, oder jede dieser Funktionen später unter **Einstellungen**.
 - **Meine Daten löschen** unter **Einstellungen → Datenschutz & Rechtliches** entfernt alles, was GameMate auf deinem PC gespeichert hat.
 
 ## 3. Was GameMate auf deinem PC speichert
@@ -25,7 +25,7 @@ GameMate speichert Folgendes in seinem Ordner in deinem Windows-Benutzerprofil, 
 | Was                                                                                                                                                         | Warum                                                                     | Wie lange                                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | Deine Einstellungen, auch wann du diese Dokumente angenommen und jede Einwilligung erteilt hast                                                             | Um deine Auswahl zu speichern, und als Nachweis deiner Einwilligungen     | Bis du sie änderst oder deine Daten löschst                                                              |
-| Dein Gemini-API-Schlüssel, falls du einen hinzufügst, von Windows verschlüsselt                                                                             | Um Gemini zu nutzen                                                       | Bis du ihn entfernst, deine Gemini-Einwilligung widerrufst oder deine Daten löschst                      |
+| Deine API-Schlüssel für Online-KIs (Gemini, OpenAI, OpenRouter), falls du welche hinzufügst, von Windows verschlüsselt                                      | Um diese KIs zu nutzen                                                    | Bis du sie entfernst, die Einwilligung für die jeweilige KI widerrufst oder deine Daten löschst          |
 | KI-Modelle, die KI-Engine von GameMate, Sprachmodelle und Stimmen, die du heruntergeladen hast                                                              | Um die KI auf deinem PC auszuführen                                       | Bis du sie entfernst oder deine Daten löschst                                                            |
 | Gefundene oder hinzugefügte Spiele: Name, Ordner oder Programm, Wiki-Adresse                                                                                | Um dir bei dem Spiel zu helfen, das du gerade spielst                     | Bis du diese Einwilligung widerrufst oder deine Daten löschst                                            |
 | Offizielle News und Patchnotes, die GameMate gelesen hat (Seiten von Spiele-Websites, nichts über dich)                                                     | Um Fragen zum Spiel zu beantworten, etwa zum neuesten Patch, auch offline | Bis zu 60 Tage; gelöscht in Einstellungen → KI & online oder mit deinen Daten                            |
@@ -65,15 +65,27 @@ Wenn du etwas zu einem Spiel fragst, lädt GameMate neben dem Wiki auch die offi
 
 ### Websuche ohne Gemini (Einstellungen → KI & Online)
 
-Wenn du **Ohne Gemini im Web suchen** einschaltest, sendet GameMate eine kurze Suchanfrage aus den Stichwörtern deiner Frage und dem Namen des Spiels an DuckDuckGo (html.duckduckgo.com), ohne Konto, und liest einige der gefundenen Seiten: nur von Websites, die dafür geprüft wurden (etwa Spiele-Wikis und die offiziellen Websites der Spiele), und nur Seiten, die ihre robots.txt erlaubt. Diese Websites erhalten nur die Adresse der Seite. Suchergebnisse und Seiten bleiben einige Stunden im Arbeitsspeicher und werden nicht gespeichert. DuckDuckGo und diese Websites sehen deine IP-Adresse und behandeln sie nach ihren eigenen Datenschutzerklärungen. Die Funktion ist aus, bis du sie einschaltest. Bei einem Minecraft-Modpack nennen die Suchen, mit oder ohne Gemini, das Pack statt des Spiels. Der Name eines Packs, das du mit CurseForge selbst zusammengestellt hast, wird nicht gesendet.
+Wenn du **Ohne Gemini im Web suchen** einschaltest, sendet GameMate eine kurze Suchanfrage aus den Stichwörtern deiner Frage und dem Namen des Spiels an DuckDuckGo (html.duckduckgo.com), ohne Konto, und liest einige der gefundenen Seiten: nur von Websites, die dafür geprüft wurden (etwa Spiele-Wikis und die offiziellen Websites der Spiele), und nur Seiten, die ihre robots.txt erlaubt. Diese Websites erhalten nur die Adresse der Seite. Suchergebnisse und Seiten bleiben einige Stunden im Arbeitsspeicher und werden nicht gespeichert. DuckDuckGo und diese Websites sehen deine IP-Adresse und behandeln sie nach ihren eigenen Datenschutzerklärungen. Die Funktion ist aus, bis du sie einschaltest. Bei einem Minecraft-Modpack nennen die Suchen, mit oder ohne Gemini, das Pack statt des Spiels. Der Name eines Packs, das du mit CurseForge selbst zusammengestellt hast, wird nicht gesendet. Nutzt du auch die unten beschriebene Websuche mit Google, wird DuckDuckGo nur gefragt, wenn Google nicht antworten kann.
 
 ### Websuche (Einstellungen → KI & Online)
 
-Nur verfügbar, solange Gemini an ist. Bei Fragen dazu, was aktuell ist (das Meta, Patches, Seasons) oder was Spieler empfehlen, und wenn das Wiki keine Antwort hat, bildet GameMate oder die KI aus den Schlüsselwörtern deiner Frage und dem Namen des Spiels eine kurze **Suchanfrage** (zum Beispiel „Overwatch characters currently meta“), und GameMate sendet nur diese Anfrage über die Gemini API mit deinem API-Schlüssel an Google. Deine Unterhaltung, Screenshots und andere Fragen werden nicht mitgesendet. Google durchsucht das Web (auch Foren wie Reddit) und liefert eine Zusammenfassung, die verwendeten Seiten und seine Suchvorschläge, die GameMate mit der Antwort anzeigt. Google verarbeitet die Anfrage nach den Bedingungen der Gemini API und seiner Datenschutzerklärung (siehe Google Gemini unten). Suchen zählen zum kostenlosen Google-Search-Kontingent deines API-Schlüssels; wenn für deinen Schlüssel die Abrechnung eingeschaltet ist, kann Google Suchen darüber hinaus berechnen.
+Nur verfügbar, solange Gemini an ist, dann aber auch für Antworten einer anderen KI. Bei Fragen dazu, was aktuell ist (das Meta, Patches, Seasons) oder was Spieler empfehlen, und wenn das Wiki keine Antwort hat, bildet GameMate oder die KI aus den Schlüsselwörtern deiner Frage und dem Namen des Spiels eine kurze **Suchanfrage** (zum Beispiel „Overwatch characters currently meta“), und GameMate sendet nur diese Anfrage über die Gemini API mit deinem API-Schlüssel an Google. Deine Unterhaltung, Screenshots und andere Fragen werden nicht mitgesendet. Google durchsucht das Web (auch Foren wie Reddit) und liefert eine Zusammenfassung, die verwendeten Seiten und seine Suchvorschläge, die GameMate mit der Antwort anzeigt. Google verarbeitet die Anfrage nach den Bedingungen der Gemini API und seiner Datenschutzerklärung (siehe Google Gemini unten). Suchen zählen zum kostenlosen Google-Search-Kontingent deines API-Schlüssels; wenn für deinen Schlüssel die Abrechnung eingeschaltet ist, kann Google Suchen darüber hinaus berechnen.
+
+### Online-KIs (Einstellungen → KI & Online)
+
+Google Gemini, OpenAI und OpenRouter haben jeweils eine eigene Einwilligung und einen eigenen API-Schlüssel. Du kannst jede davon oder keine nutzen. Deine Fragen gehen an die KI, die du gewählt hast. Ist sie nicht erreichbar oder ihr Limit aufgebraucht, fragt GameMate die nächste Online-KI, **die du ebenfalls eingeschaltet hast**, in der von dir festgelegten Reihenfolge, und zuletzt die KI auf deinem PC. Aufgaben mit „Auf diesem PC“ gehen nie online. Die KI, die antwortet, erhält auch den Namen deines Spiels oder Modpacks und was GameMate zu deiner Frage nachgeschlagen hat.
 
 ### Google Gemini (Einstellungen → KI & Online)
 
-Wenn du Gemini für Antworten oder für den Begleiter wählst, sendet GameMate an Google: deine Fragen, die bisherige Unterhaltung, die Screenshots, die du anhängst oder die der Begleiter aufnimmt, was der Begleiter zuletzt bemerkt hat, und deinen API-Schlüssel. Google verarbeitet dies nach den [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) und der [Google-Datenschutzerklärung](https://policies.google.com/privacy) als eigener Verantwortlicher. Je nach deinem Google-Konto kann Google diese Daten nutzen, um seine Dienste zu verbessern. Google verlangt, dass du mindestens 18 Jahre alt bist.
+Wenn Gemini deine Fragen beantwortet oder dein Spiel beobachtet, sendet GameMate an Google: deine Fragen, die bisherige Unterhaltung, die Screenshots, die du anhängst oder die der Begleiter aufnimmt, was der Begleiter zuletzt bemerkt hat, und deinen API-Schlüssel. Google verarbeitet dies nach den [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) und der [Google-Datenschutzerklärung](https://policies.google.com/privacy) als eigener Verantwortlicher. Je nach deinem Google-Konto kann Google diese Daten nutzen, um seine Dienste zu verbessern. Google verlangt, dass du mindestens 18 Jahre alt bist.
+
+### OpenAI (Einstellungen → KI & Online)
+
+Wenn OpenAI deine Fragen beantwortet oder dein Spiel beobachtet, sendet GameMate dieselben Arten von Daten wie bei Gemini beschrieben, mit deinem OpenAI-API-Schlüssel. OpenAI (OpenAI Ireland Ltd, wenn du im Europäischen Wirtschaftsraum oder in der Schweiz lebst, sonst OpenAI OpCo, LLC) verarbeitet dies nach seiner [Dienstleistungsvereinbarung](https://openai.com/policies/services-agreement/) und [Datenschutzerklärung](https://openai.com/policies/privacy-policy/). Laut OpenAI werden mit einem API-Schlüssel gesendete Daten nicht zum Training seiner Modelle verwendet, außer du erlaubst es, und bis zu 30 Tage aufbewahrt, um Missbrauch zu erkennen. OpenAI verlangt, dass du mindestens 13 Jahre alt bist und unter 18 die Erlaubnis eines Elternteils oder Erziehungsberechtigten hast.
+
+### OpenRouter (Einstellungen → KI & Online)
+
+Wenn OpenRouter deine Fragen beantwortet oder dein Spiel beobachtet, sendet GameMate an OpenRouter, Inc. (USA) dieselben Arten von Daten wie bei Gemini beschrieben, mit deinem OpenRouter-API-Schlüssel. OpenRouter gibt sie an das Unternehmen weiter, das das von dir gewählte Modell betreibt. Es kann in jedem Land sitzen und behandelt sie nach seinen eigenen Bedingungen. GameMate verlangt von OpenRouter, nur Unternehmen zu nutzen, die deine Daten nicht sammeln. OpenRouter verarbeitet die Daten nach seinen [Nutzungsbedingungen](https://openrouter.ai/terms) und seiner [Datenschutzerklärung](https://openrouter.ai/privacy) und gibt an, deine Fragen und Antworten nicht zu speichern, außer du schaltest das in deinem OpenRouter-Konto ein. OpenRouter verlangt, dass du mindestens 18 Jahre alt bist.
 
 ## 6. Verbindungen, die keine optionalen Einwilligungen sind
 
@@ -84,7 +96,7 @@ Wie jede Verbindung im Internet zeigen diese Anfragen dem Dienst deine IP-Adress
 
 ## 7. Wer Daten erhält
 
-Nur die Dienste, die du über GameMate nutzt, jeweils als eigener Verantwortlicher nach seiner eigenen Datenschutzerklärung: Google (Gemini), die Spiele-Wikis, in denen du nachschlägst (zum Beispiel Fandom, wiki.gg, minecraft.wiki), Modrinth, DuckDuckGo (wenn du die Websuche ohne Gemini einschaltest), die offiziellen News-Seiten von Spielen (etwa Steam von Valve), Hugging Face und GitHub (das zu Microsoft gehört). Wir verkaufen deine Daten nicht und geben sie an niemanden weiter, weil wir sie nie haben.
+Nur die Dienste, die du über GameMate nutzt, jeweils als eigener Verantwortlicher nach seiner eigenen Datenschutzerklärung: Google (Gemini), OpenAI, OpenRouter und das Unternehmen, das dein dort gewähltes Modell betreibt, die Spiele-Wikis, in denen du nachschlägst (zum Beispiel Fandom, wiki.gg, minecraft.wiki), Modrinth, DuckDuckGo (wenn du die Websuche ohne Gemini einschaltest), die offiziellen News-Seiten von Spielen (etwa Steam von Valve), Hugging Face und GitHub (das zu Microsoft gehört). Wir verkaufen deine Daten nicht und geben sie an niemanden weiter, weil wir sie nie haben.
 
 ## 8. Übermittlungen in andere Länder
 
@@ -94,7 +106,7 @@ Manche dieser Dienste haben ihren Sitz in den Vereinigten Staaten oder anderen L
 
 Nach der DSGVO hast du das Recht auf Auskunft über deine Daten (Art. 15), auf Berichtigung (Art. 16), auf Löschung (Art. 17), auf Einschränkung der Verarbeitung (Art. 18), auf Erhalt in einem übertragbaren Format (Art. 20), auf Widerspruch gegen eine Verarbeitung aufgrund berechtigter Interessen (Art. 21) und darauf, jede Einwilligung jederzeit zu widerrufen (Art. 7 Abs. 3). Nach dem PDPL hast du das Recht, informiert zu werden, auf Zugang zu deinen Daten und eine Kopie davon, auf deren Berichtigung, Vervollständigung oder Aktualisierung, auf deren Vernichtung und darauf, deine Einwilligung zu widerrufen.
 
-Weil alles, was GameMate speichert, auf deinem eigenen PC liegt, kannst du die meisten dieser Rechte direkt in GameMate ausüben: deine Auswahl in den Einstellungen ansehen und ändern, optionale Funktionen ausschalten und **Meine Daten löschen** nutzen. Für Daten bei Google, den Wikis, Hugging Face oder GitHub wende dich an diese Dienste. Für alles andere schreib uns an [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
+Weil alles, was GameMate speichert, auf deinem eigenen PC liegt, kannst du die meisten dieser Rechte direkt in GameMate ausüben: deine Auswahl in den Einstellungen ansehen und ändern, optionale Funktionen ausschalten und **Meine Daten löschen** nutzen. Für Daten bei Google, OpenAI, OpenRouter, den Wikis, Hugging Face oder GitHub wende dich an diese Dienste. Für alles andere schreib uns an [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
 
 ## 10. Beschwerden
 
@@ -105,7 +117,7 @@ Du kannst dich bei einer Datenschutzbehörde beschweren, insbesondere bei der Be
 
 ## 11. Kinder
 
-GameMate ist für Menschen ab 16 Jahren gedacht, oder für Jüngere mit der Erlaubnis eines Elternteils oder Erziehungsberechtigten. Gemini ist nur für Menschen ab 18 Jahren, wie Google es verlangt.
+GameMate ist für Menschen ab 16 Jahren gedacht, oder für Jüngere mit der Erlaubnis eines Elternteils oder Erziehungsberechtigten. Gemini und OpenRouter sind nur für Menschen ab 18 Jahren, wie Google und OpenRouter es verlangen. OpenAI ist für Menschen ab 13 Jahren, unter 18 mit der Erlaubnis eines Elternteils oder Erziehungsberechtigten.
 
 ## 12. Keine automatisierten Entscheidungen
 

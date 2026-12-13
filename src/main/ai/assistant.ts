@@ -1,5 +1,5 @@
 // AI engine: combines the user's conversation, screenshots and game knowledge tools
-// into a single answer from the chosen model (local, or Gemini if the player opted in).
+// into a single answer from the chosen model (local, or an online AI if the player opted in).
 import type { ChatMessage } from './ollamaClient'
 import { complete, type LlmEngine, type LlmMessage, type LlmTool } from './llm'
 import { findMentionedItems, lookupRecipe, searchItems, type RecipeView } from '../games/minecraft'
@@ -14,11 +14,11 @@ import {
   type WikiSource
 } from '../games/wiki'
 import { search, type SearchResult, type SearchSources } from '../search/pipeline'
-import { knownGames, type KnownGame } from '../search/games'
+import { knownGames, resolveGame, type KnownGame } from '../search/games'
 import { minecraftIcons, pagePicture } from '../games/pictures'
-import { searchWeb, webSearchPaused, type WebSearchResult } from './gemini'
 import { allowWiki } from '../system/links'
 import type { AnsweredBy, WikiPicture } from '../../shared/types'
+import { isCloudProvider } from '../../shared/providers'
 import { t } from '../system/i18n'
 import { languageInfo, type LanguageCode } from '../../shared/languages'
 import { throwIfStopped } from './stop'
@@ -49,9 +49,18 @@ import {
   withoutMeant
 } from './honest'
 import { isLookup } from '../search/lookup'
+import { resolveFollowUp } from '../search/followUp'
 import { words } from '../search/text'
-import { keylessSearch, type KeylessResult } from '../web/keyless'
-import { keylessMaterial } from './keylessMaterial'
+import {
+  duckDuckGoBackend,
+  googleBackend,
+  searchInOrder,
+  WEB_UNAVAILABLE,
+  withLimit,
+  type WebSearchBackend,
+  type WebSearchOutcome,
+  type WebSearchRequest
+} from './webSearch'
 import { buildQuery } from '../search/query'
 import { classifyIntent, TIME_SENSITIVE as CURRENT_INTENTS } from '../search/intent'
 export type { AnsweredBy }
@@ -344,6 +353,7 @@ const officialAllowed = (ctx: AssistantContext): boolean =>
   ctx.webLookup && ctx.officialLookups !== false
 
 function toolsFor(ctx: AssistantContext): LlmTool[] {
+  if (!ctx.engine.capabilities.tools) return []
   const mc = ctx.game.minecraft
   return [
     ...(mc?.recipeVersion ? RECIPE_TOOLS : []),
@@ -357,13 +367,16 @@ function toolsFor(ctx: AssistantContext): LlmTool[] {
   ]
 }
 
-// Web search without Gemini (DuckDuckGo and GameMate's own page reader): only with the player's
-// online lookups and their choice to use it, and only when Gemini's web search isn't set up or
-// Google has paused it (quota used up). It works with every AI, local or online.
-const keylessAllowed = (ctx: AssistantContext): boolean =>
-  Boolean(ctx.keylessSearch && ctx.webLookup && !googleReady(ctx))
-const googleReady = (ctx: AssistantContext): boolean => Boolean(ctx.search && !webSearchPaused())
-const canSearchWeb = (ctx: AssistantContext): boolean => googleReady(ctx) || keylessAllowed(ctx)
+// The ways to search the web the player has turned on, in the order they're asked: Google through
+// their Gemini key (whichever AI answers), then DuckDuckGo with GameMate's own page reader.
+function webBackends(ctx: AssistantContext): WebSearchBackend[] {
+  return [
+    ...(ctx.search ? [googleBackend(ctx.search)] : []),
+    ...(ctx.keylessSearch && ctx.webLookup ? [duckDuckGoBackend()] : [])
+  ]
+}
+const canSearchWeb = (ctx: AssistantContext): boolean =>
+  webBackends(ctx).some((backend) => backend.available())
 
 // What searches online are about: the modpack in use by name ("StoneBlock 4"), else the game.
 function searchGame(ctx: AssistantContext, found: Found | null = null): string {
@@ -426,29 +439,32 @@ function keylessQueries(ctx: AssistantContext, question: string, found: Found | 
   return [...new Set(queries)].slice(0, 2)
 }
 
-async function runKeyless(
+// A search about a question, for any of the backends.
+function webRequest(
   ctx: AssistantContext,
   question: string,
   found: Found | null,
   queries?: string[]
-): Promise<KeylessResult> {
+): WebSearchRequest {
   const built =
     found?.result.query ??
     buildQuery(question, { intent: classifyIntent(question).intent, gameName: ctx.game.name })
   const intent = found?.result.intent.intent ?? classifyIntent(question).intent
-  const result = await keylessSearch({
+  return {
     queries: queries ?? keylessQueries(ctx, question, found),
     focus: built.focus,
     timely: CURRENT_INTENTS.has(intent),
     language: built.language,
     game: ctx.game.name,
     signal: ctx.signal
-  })
-  // Logs what happened, never the question or the searches.
-  console.info(
-    `Keyless search: ${result.status}, ${result.passages.filter((p) => p.kind === 'page').length} pages and ${result.passages.filter((p) => p.kind === 'snippet').length} snippets in ${result.ms} ms${result.notes.length ? ` (${result.notes.join('; ')})` : ''}`
-  )
-  return result
+  }
+}
+
+// Notes what a web search found as used in the answer; gives back the text for the AI.
+function takeWeb(out: Collected, outcome: WebSearchOutcome): string {
+  for (const source of outcome.sources) addSource(out, source)
+  out.searchSuggestions ??= outcome.suggestions
+  return outcome.text
 }
 
 const WEB_SEARCH_TOOL: LlmTool = {
@@ -710,9 +726,9 @@ function sourceMaterial(ctx: AssistantContext, found: Found, out: Collected): st
   const more = [
     ctx.game.wiki && ctx.webLookup ? 'wiki_lookup for a different page' : '',
     officialAllowed(ctx) ? 'official_news for other official posts' : '',
-    ctx.search ? 'web_search for current or community information' : ''
+    canSearchWeb(ctx) ? 'web_search for current or community information' : ''
   ].filter(Boolean)
-  return more.length
+  return more.length && ctx.engine.capabilities.tools
     ? `${text}
 
 If these don't answer it, call ${more.join(', or ')}.`
@@ -738,7 +754,7 @@ async function officialNewsTool(
     target = officialTarget(ctx, '')
   }
   if (!target?.game.sources.length) {
-    return `GameMate knows no official news source for ${asked || ctx.game.name}. Say you couldn't check the official patch notes${ctx.search ? ', or call web_search' : ''}; don't guess.`
+    return `GameMate knows no official news source for ${asked || ctx.game.name}. Say you couldn't check the official patch notes${canSearchWeb(ctx) ? ', or call web_search' : ''}; don't guess.`
   }
   const result = await readOfficialFor(ctx, target.game)
   const asks = topic ? detectIntent(topic) : 'general'
@@ -772,52 +788,20 @@ export function webSearchQuery(question: string, gameName: string): string | nul
   return [...(named ? [] : [gameName]), ...terms].join(' ').slice(0, 120)
 }
 
-// Runs a web search and records what it used. Logs only whether it worked, never the query.
-async function runSearch(
-  ctx: AssistantContext,
-  out: Collected,
-  query: string
-): Promise<WebSearchResult | null> {
-  if (!ctx.search) return null
-  try {
-    const result = await searchWeb(ctx.search.apiKey, ctx.search.model, query)
-    console.info(`Web search ran (${result.sources.length} pages)`)
-    out.asked.push(query)
-    for (const source of result.sources) {
-      addSource(out, { title: source.title, url: source.url, wiki: 'Google Search', license: '' })
-    }
-    out.searchSuggestions ??= result.suggestions
-    return result
-  } catch (error) {
-    console.warn('Web search failed:', error instanceof Error ? error.message : error)
-    throw error
-  }
-}
-
-// Searches the web before asking the AI when the question is about what's current or what
-// players think. A slow search is skipped; the AI can still search itself.
+// Searches with Google while GameMate's own sources are read, when the question is about what's
+// current or what players think. A slow search is given up; the AI can still search itself. Null
+// when the question isn't that kind, or Google isn't set up or is paused.
 async function prefetchSearch(
   ctx: AssistantContext,
-  question: string,
-  out: Collected
-): Promise<string | null> {
-  const query = googleReady(ctx) ? webSearchQuery(question, searchGame(ctx)) : null
+  question: string
+): Promise<WebSearchOutcome | null> {
+  const google = webBackends(ctx).filter((b) => b.id === 'google' && b.available())
+  const query = google.length ? webSearchQuery(question, searchGame(ctx)) : null
   if (!query) return null
-  return searchFirst(ctx, query, out)
-}
-
-// A web search with Google before the AI is asked, skipped when it takes too long.
-async function searchFirst(
-  ctx: AssistantContext,
-  query: string,
-  out: Collected
-): Promise<string | null> {
-  const timeout = new Promise<null>((resolve) =>
-    setTimeout(() => resolve(null), PREFETCH_SEARCH_MS)
+  return searchInOrder(
+    google.map((b) => withLimit(b, PREFETCH_SEARCH_MS)),
+    webRequest(ctx, question, null, [query])
   )
-  const result = await Promise.race([runSearch(ctx, out, query).catch(() => null), timeout])
-  if (!result) return null
-  return `GameMate searched the web for "${query}" (Google results, more current than the wiki; prefer them for what is current):\n\n${result.text}`
 }
 
 // Small models sometimes write a tool call as plain text (or start to); it is never part of the
@@ -908,16 +892,13 @@ async function runTool(
         return mc?.modpack ? searchMods(mc.modpack, arg('query')) : 'No modpack in use.'
       case 'web_search': {
         const query = withPackName(ctx, out, arg('query'))
-        if (keylessAllowed(ctx)) {
-          const result = await runKeyless(ctx, query, null, [query])
-          const material = keylessMaterial(result)
-          for (const source of material?.sources ?? []) addSource(out, source)
-          return material?.text ?? `The web search found nothing for "${query}".`
-        }
-        if (!ctx.search) return 'Web search is turned off.'
-        const result = await runSearch(ctx, out, query)
+        const result = await searchInOrder(webBackends(ctx), webRequest(ctx, query, null, [query]))
         if (!result) return 'Web search is turned off.'
-        return `Web search results for "${query}":\n\n${result.text}`
+        if (result.status === 'unavailable') return WEB_UNAVAILABLE
+        out.asked.push(query)
+        return result.status === 'ok'
+          ? takeWeb(out, result)
+          : `The web search found nothing for "${query}".`
       }
       case 'mod_info': {
         if (!ctx.webLookup) return 'Online lookups are turned off.'
@@ -966,7 +947,15 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
     )
   ]
 
-  const question = history[lastIndex]?.content ?? ''
+  // What to look up: the question, with what a follow-up leaves out ("what does it drop?").
+  const { current: playing, games } = gamesFor(ctx)
+  const { question, subject } = resolveFollowUp(history, {
+    gameName: ctx.game.name,
+    gameIn: (text) => {
+      const named = resolveGame(text, playing, games)
+      return named.other ? (named.game?.name ?? null) : null
+    }
+  })
   const out: Collected = {
     recipes: [],
     sources: [],
@@ -982,7 +971,7 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
   const pack = ctx.game.minecraft?.modpack
   const [found, current, packFound] = await Promise.all([
     recipes ? Promise.resolve(null) : searchFor(ctx, question),
-    prefetchSearch(ctx, question, out),
+    prefetchSearch(ctx, question),
     pack && ctx.modpackSearch && question.trim()
       ? ctx.modpackSearch(question, ctx.signal).catch((error: unknown) => {
           throwIfStopped(ctx.signal)
@@ -1023,7 +1012,8 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
     Boolean(
       found?.result.ranked.some((p) => mentions(`${p.passage.title} ${p.passage.text}`, unknown))
     )
-  const web = current && mentions(current, unknown) ? current : null
+  const web =
+    current?.status === 'ok' && mentions(current.text, unknown) ? takeWeb(out, current) : null
   const material =
     recipes || !found || modThing || !onTopic ? null : sourceMaterial(ctx, found, out)
   // The web, when GameMate's own sources didn't answer; with the search that needs no account
@@ -1043,28 +1033,23 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
       : undefined
   let fromWeb: string | null = null
   let webDown = false
-  if (wantsWeb && keylessAllowed(ctx)) {
-    const result = await runKeyless(ctx, question, found, queries).catch((error: unknown) => {
-      throwIfStopped(ctx.signal)
-      console.warn('Keyless search failed:', error instanceof Error ? error.message : error)
-      return null
-    })
-    throwIfStopped(ctx.signal)
-    webDown = !result || result.status === 'unavailable'
-    const fits = result?.passages.filter((p) => mentions(`${p.title} ${p.text}`, unknown)) ?? []
-    const fromSearch =
-      result && (result.status !== 'ok' || fits.length)
-        ? keylessMaterial({ ...result, passages: fits })
-        : null
-    for (const source of fromSearch?.sources ?? []) addSource(out, source)
-    fromWeb = fromSearch?.text ?? null
-  } else if (wantsWeb && googleReady(ctx) && !web && queries) {
-    const text = await searchFirst(ctx, queries[0], out)
-    throwIfStopped(ctx.signal)
-    webDown = text === null
-    if (text && mentions(text, unknown)) fromWeb = text
-    // Pages about something else aren't where the answer came from.
-    else out.sources = out.sources.filter((src) => src.wiki !== 'Google Search')
+  // Google has already been asked for what's current; when that failed, the next way to search is.
+  const googleFailed = current?.status === 'unavailable'
+  const backends = webBackends(ctx).filter((b) => b.available())
+  const left = backends
+    .filter((b) => b.id !== 'google' || !current)
+    .map((b) => (b.id === 'google' ? withLimit(b, PREFETCH_SEARCH_MS) : b))
+  // With Google set up, only what's current or in the modpack is searched before the AI is asked:
+  // it has the web_search tool for the rest.
+  if (wantsWeb && !web && (current ? googleFailed : left[0]?.id !== 'google' || queries)) {
+    const outcome =
+      (await searchInOrder(left, {
+        ...webRequest(ctx, question, found, queries),
+        fits: (text) => mentions(text, unknown)
+      })) ?? (googleFailed ? current : null)
+    webDown = outcome?.status === 'unavailable'
+    if (outcome?.status === 'ok') fromWeb = takeWeb(out, outcome)
+    else if (webDown) fromWeb = WEB_UNAVAILABLE
   }
   const searched = wantsWeb && canSearchWeb(ctx) && !webDown
   // What GameMate says when it found nothing, in its own words.
@@ -1091,6 +1076,8 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
   }
   // Every source came back empty: the AI isn't asked, it could only guess.
   const nothing =
+    // A follow-up may be answered by what was said before.
+    subject === null &&
     inPack?.status === 'nothing' &&
     Boolean(inPack.topic) &&
     (unknown.length > 0 || words(inPack.topic ?? '').length <= 3) &&
@@ -1122,6 +1109,11 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
       ? "The pack's files only name this, and web search is off. Say what they do tell, and that turning on web search in Settings lets GameMate look further."
       : null
   ]
+  // Small models lose track of what a follow-up is about unless it is said with the question.
+  if (subject !== null) {
+    const last = messages[messages.length - 1]
+    last.content = `${last.content}\n\n(A follow-up. GameMate reads it as: "${question}")`
+  }
   for (const text of known) {
     if (text) messages.splice(messages.length - 1, 0, { role: 'system', content: text })
   }
@@ -1130,7 +1122,7 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
   throwIfStopped(ctx.signal)
   // The pack has answered: a small model that searches it again tends to answer about the next
   // thing it finds instead.
-  const settled = fromPack && packExplains(packFound) && ctx.engine.provider !== 'gemini'
+  const settled = fromPack && packExplains(packFound) && !isCloudProvider(ctx.engine.providerId)
   const tools = toolsFor(ctx).filter((tool) => !settled || tool.name !== MODPACK_SEARCH_TOOL.name)
 
   let written = ''
@@ -1237,7 +1229,7 @@ async function finish(
     role: 'assistant',
     content: empty ? instead : content,
     answeredBy: {
-      provider: ctx.engine.provider === 'gemini' ? 'gemini' : 'local',
+      provider: isCloudProvider(ctx.engine.providerId) ? ctx.engine.providerId : 'local',
       model: ctx.engine.model
     },
     ...(out.recipes.length && !empty ? { recipes: out.recipes } : {}),

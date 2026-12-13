@@ -1893,3 +1893,36 @@ body:lang(hi),
   justify-content: flex-end;
   margin-top: 14px;
 }
+
+/* The order the online AIs are asked in. The numbers are in the text: Chromium's own list numbers
+   go wrong when rows swap places. */
+.provider-order {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.provider-order li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.provider-order li span {
+  flex: 1;
+  margin-inline-end: 10px;
+}
+
+.provider-order .icon-button {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+}
+
+/* OpenRouter's model names are long. */
+.model-select {
+  max-width: 280px;
+}

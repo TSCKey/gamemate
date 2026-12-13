@@ -1,6 +1,7 @@
 // The API GameMate's windows get from the preload script. The data types are shared with the
 // main process (src/shared/types.ts).
 import type {
+  SettingsPatch,
   AppInfo,
   CaptureSource,
   ChatMessage,
@@ -23,10 +24,12 @@ import type {
   MainWindowSession
 } from '../shared/types'
 import type { LanguageCode } from '../shared/languages'
+import type { CloudModel, CloudProvider } from '../shared/providers'
 import type { Box } from '../shared/screen/frame'
 import type { SilksongMeasure } from '../shared/screen/silksong'
 
 export type * from '../shared/types'
+export type * from '../shared/providers'
 export type { Box, SilksongMeasure }
 
 export interface Api {
@@ -38,7 +41,7 @@ export interface Api {
   listCaptureSources: () => Promise<CaptureSource[]>
   captureScreenshot: (sourceId: string) => Promise<Screenshot>
   getSettings: () => Promise<Settings>
-  updateSettings: (patch: Partial<Settings>) => Promise<Settings>
+  updateSettings: (patch: SettingsPatch) => Promise<Settings>
   // Returns a function that stops listening.
   onSettingsChanged: (callback: (settings: Settings) => void) => () => void
   getAppInfo: () => Promise<AppInfo>
@@ -50,12 +53,13 @@ export interface Api {
     clearEvents: () => Promise<void>
     onState: (callback: (state: CompanionState) => void) => () => void
   }
-  gemini: {
-    status: () => Promise<{ hasKey: boolean }>
-    // Checks the key with Google, stores it encrypted, and returns the available models.
-    setKey: (key: string) => Promise<string[]>
-    clearKey: () => Promise<void>
-    models: () => Promise<string[]>
+  // The online AIs (Gemini, OpenAI, OpenRouter).
+  providers: {
+    status: (id: CloudProvider) => Promise<{ hasKey: boolean }>
+    // Checks the key with the provider, stores it encrypted, and returns the models it can use.
+    setKey: (id: CloudProvider, key: string) => Promise<CloudModel[]>
+    clearKey: (id: CloudProvider) => Promise<Settings>
+    models: (id: CloudProvider) => Promise<CloudModel[]>
   }
   // Opens a minecraft.wiki page (or one of GameMate's policy links) in the default browser.
   openSource: (url: string) => Promise<void>

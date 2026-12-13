@@ -23,7 +23,7 @@ export interface Decision {
   reason: 'screenshot' | 'recipe' | 'complex' | 'longQuestion' | 'longConversation' | 'quick'
 }
 
-// The local model handles quick facts and recipes (fast, free, private); Gemini takes
+// The local model handles quick facts and recipes (fast, free, private); an online AI takes
 // screenshots and questions that need more thinking.
 export function decide(info: QuestionInfo): Decision {
   const { question } = info

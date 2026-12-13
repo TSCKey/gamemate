@@ -2,6 +2,7 @@ import { mkdtempSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { describe, expect, it, vi } from 'vitest'
+import { localEngine } from './helpers/engines'
 
 // The main process's messages in the player's language, without Electron: a temporary data
 // folder, a stand-in AI and a small German translation.
@@ -47,7 +48,7 @@ describe('main process messages', () => {
     updateSettings({ language: 'de' })
     const reply = await ask(
       {
-        engine: { provider: 'builtin', model: 'test' },
+        engine: localEngine(),
         game: { name: 'Silksong' },
         webLookup: false
       },

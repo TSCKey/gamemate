@@ -1,10 +1,5 @@
 {
   "aiPanel": {
-    "geminiIsAnOptionalCloud": "Gemini ist eine optionale Cloud-KI von Google. Wenn du sie einschaltest:",
-    "forTheJobsYouSet": "Bei den Aufgaben, die du Gemini gibst, werden deine Fragen, der bisherige Chat und Screenshots an Google gesendet und auf Googles Servern verarbeitet, die außerhalb deines Landes liegen können.",
-    "googleRequiresYouToBe": "Google setzt voraus, dass du mindestens 18 Jahre alt bist. In der EU/im EWR, in der Schweiz und im Vereinigten Königreich verlangen Googles Bedingungen in Apps wie dieser einen kostenpflichtigen API-Schlüssel (mit aktivierter Abrechnung).",
-    "youCanTurnGeminiOff": "Du kannst Gemini jederzeit ausschalten. GameMate löscht dann deinen Schlüssel.",
-    "turnOnGemini": "Gemini einschalten",
     "ifYouTurnOnWeb": "Wenn du die Websuche einschaltest:",
     "forQuestionsAboutWhatS": "Bei Fragen zum aktuellen Stand (Meta, Patches, Seasons) oder dazu, was Spieler empfehlen, und wenn das Wiki keine Antwort hat, bildet GameMate oder die KI aus den Stichwörtern deiner Frage und dem Spielnamen eine kurze Suchanfrage (zum Beispiel „Overwatch characters currently meta“). Nur diese Anfrage geht an Google, über Gemini mit deinem API-Schlüssel. Dein Gespräch und deine Screenshots werden nicht mitgesendet.",
     "searchesCountTowardYourKey": "Suchen zählen zum kostenlosen Google-Search-Kontingent deines Schlüssels; ist die Abrechnung für deinen Schlüssel aktiviert, kann Google Suchen darüber hinaus berechnen.",
@@ -18,25 +13,18 @@
     "youCanTurnLookupsOff": "Du kannst das Nachschlagen jederzeit hier oder unter Einstellungen → Datenschutz & Rechtliches ausschalten.",
     "turnOnLookups": "Nachschlagen einschalten",
     "whichAiAnswers": "Welche KI antwortet",
-    "everythingRunsOnThisPc": "Alles läuft auf diesem PC, außer du wählst Gemini für eine Aufgabe.",
     "yourQuestions": "Deine Fragen",
     "chatAndTheInGame": "Chat und das Fenster im Spiel.",
     "aiForQuestions": "KI für Fragen",
     "companion": "Begleiter",
-    "watchingYourGameOnGemini": "Beobachtet dein Spiel. Mit Gemini werden alle paar Sekunden Screenshots gesendet, was die Limits eines kostenlosen Schlüssels aufbrauchen kann.",
     "aiForTheCompanion": "KI für den Begleiter",
-    "smarterAnswersAndBetterScreen": "Klügere Antworten und besseres Bildschirmverständnis, mit deinem eigenen Google-API-Schlüssel.",
     "model": "Modell",
-    "flashModelsAreFastAnd": "Flash-Modelle sind schnell und haben die meiste kostenlose Nutzung.",
     "choose": "Auswählen…",
     "apiKey": "API-Schlüssel",
     "savedOnThisPcEncrypted": "Auf diesem PC gespeichert, von Windows verschlüsselt.",
     "removeKey": "Schlüssel entfernen",
     "pasteYourKey": "Schlüssel einfügen",
-    "geminiApiKey": "Gemini-API-Schlüssel",
     "checking": "Wird geprüft…",
-    "turnOffGemini": "Gemini ausschalten",
-    "deletesYourKeyAndGoes": "Löscht deinen Schlüssel und wechselt zurück zur lokalen KI.",
     "turnOff": "Ausschalten",
     "answers": "Antworten",
     "detailedAnswers": "Ausführliche Antworten",
@@ -49,14 +37,10 @@
     "searchTheWeb": "Im Web suchen",
     "letsTheAiSearchThe": "Lässt die KI mit Google (über Gemini) im Web nach Patches, Strategien und Tipps suchen, die das Wiki nicht abdeckt. Nur die Suchanfrage wird gesendet.",
     "searchesTheWebWithGoogle": "Sucht mit Google im Web nach dem, was das Wiki nicht abdeckt. Braucht Gemini: Schalte es ein und gib oben zuerst deinen Schlüssel ein.",
-    "googleHandlesThatData": "Google verarbeitet diese Daten nach den <terms>Gemini-API-Bedingungen</terms> und der <privacy>Datenschutzerklärung von Google</privacy>, nicht nach denen von GameMate. Mit einem kostenlosen Schlüssel kann Google deine Eingaben zur Verbesserung seiner Produkte nutzen, und Menschen können sie prüfen – außer in der EU/im EWR, in der Schweiz und im Vereinigten Königreich. Teile keine persönlichen Daten.",
-    "iM18OrOlder": "Ich bin mindestens 18 Jahre alt und bin damit einverstanden, diese Daten an Google zu senden.",
     "googleSearchesTheWeb": "Google durchsucht das Web, auch Foren wie Reddit, nach den <terms>Gemini-API-Bedingungen</terms> und der <privacy>Datenschutzerklärung von Google</privacy>. Antworten zeigen die genutzten Seiten und Googles Suchvorschläge.",
     "autoDecidePerQuestion": "Automatisch (pro Frage entscheiden)",
     "autoAddAKeyFirst": "Automatisch (pro Frage entscheiden) (zuerst einen Schlüssel eingeben)",
     "onThisPc": "Auf diesem PC ({{name}})",
-    "geminiAddAKeyFirst": "Gemini (zuerst einen Schlüssel eingeben)",
-    "getOneAt": "Einen Schlüssel bekommst du auf <link>aistudio.google.com</link>. GameMate prüft ihn bei Google, bevor er gespeichert wird.",
     "save": "Speichern",
     "officialNewsHelp": "Wenn Online-Suchen an sind, sind die eigenen Patchnotes und Ankündigungen des Spiels (Website und Steam) eine weitere Quelle neben dem Wiki: Fragen zum neuesten Patch, Update oder zu Balance-Änderungen werden damit beantwortet, samt Datum, und bei anderen Fragen wird ein Beitrag genutzt, wenn er von dem handelt, was du gefragt hast. Nichts von deiner Frage wird gesendet.",
     "savedPatchNotes": "Gespeicherte Patchnotes",
@@ -219,18 +203,18 @@
     "chooseAModel": "Modell auswählen",
     "whichAiAnswers": "Welche KI antwortet",
     "whichAiAnswersYourQuestions": "Welche KI deine Fragen beantwortet",
-    "picksThisPcOrGemini": "Wählt für jede Frage diesen PC oder Gemini",
-    "picksThisPcOrGemini2": "Wählt für jede Frage diesen PC oder Gemini. Richte zuerst Gemini ein.",
     "onThisPc": "Auf diesem PC",
     "canSeeScreenshots": "{{label}} · Sieht Screenshots",
     "downloadAModel": "Modell herunterladen…",
     "runsOnYourGraphicsCard": "Läuft auf deiner Grafikkarte, funktioniert offline",
     "canSeeScreenshots2": "Sieht Screenshots",
     "textOnly": "Nur Text",
-    "geminiCloud": "Gemini (Cloud)",
-    "setUpGemini": "Gemini einrichten…",
-    "smarterAnswersWithYourOwn": "Klügere Antworten mit deinem eigenen Google-API-Schlüssel",
-    "manageModels": "Modelle verwalten…"
+    "smarterAnswersWithYourOwn": "Klügere Antworten mit deinem eigenen API-Schlüssel",
+    "manageModels": "Modelle verwalten…",
+    "cloud": "{{provider}} (Cloud)",
+    "picksForEachQuestion": "Wählt für jede Frage diesen PC oder eine Online-KI",
+    "picksSetUpFirst": "Wählt für jede Frage diesen PC oder eine Online-KI. Richte zuerst eine ein.",
+    "setUpOnline": "Online-KI einrichten…"
   },
   "modelsPanel": {
     "aiModelsOnThisPc": "KI-Modelle auf diesem PC",
@@ -263,7 +247,7 @@
     "reload": "Neu laden",
     "cloudModels": "Cloud-Modelle",
     "runOnAnotherCompanyS": "Laufen auf den Servern eines anderen Unternehmens. Jedes fragt nach deiner Zustimmung, bevor etwas gesendet wird.",
-    "smarterAnswersAndBetterScreen": "Klügere Antworten und besseres Bildschirmverständnis, mit deinem eigenen Google-API-Schlüssel.",
+    "smarterAnswersAndBetterScreen": "Klügere Antworten und besseres Bildschirmverständnis, mit deinem eigenen API-Schlüssel.",
     "setUp": "Einrichten",
     "modelDetails": "{{description}} {{size}}. Sieht Screenshots.",
     "download": "Herunterladen",
@@ -272,12 +256,12 @@
     "commentaryDetails": "{{description}} {{size}}. Schreibt nur Kommentare, auf Englisch.",
     "useCommentaryModel": "Kommentare damit schreiben",
     "useCommentaryModelHelp": "Kommentare in anderen Sprachen und solche, die es nicht schreiben kann, kommen von deinem Hauptmodell.",
-    "commentaryGemini": "Gemini schreibt deine Kommentare gerade, daher wird dieses Modell nicht verwendet.",
     "commentaryEnglishOnly": "Es schreibt vorerst nur auf Englisch, daher schreibt dein Hauptmodell die Kommentare in der Sprache von GameMate.",
     "commentaryLicense": "LFM2.5 stammt von Liquid AI und wird unter der <license>LFM Open License v1.0</license> verwendet. Sie deckt keine kommerzielle Nutzung durch Organisationen mit einem Jahresumsatz von 10 Millionen US-Dollar oder mehr ab.",
     "killfeedReader": "Killfeed-Leser",
     "killfeedReaderIntro": "Liest die Namen im Killfeed eines Shooters mit deinem Prozessor, damit deine Grafikkarte frei für das Spiel bleibt. Vorerst für VALORANT und Apex Legends; ohne ihn liest dein Hauptmodell den Feed aus Screenshots.",
-    "killfeedDetails": "{{description}} {{size}}. Läuft auf dem Prozessor."
+    "killfeedDetails": "{{description}} {{size}}. Läuft auf dem Prozessor.",
+    "commentaryOnline": "Eine Online-KI schreibt deine Kommentare gerade, daher wird dieses Modell nicht verwendet."
   },
   "pictures": {
     "openOnThe": "Im {{wiki}} öffnen"
@@ -303,7 +287,6 @@
     "storedOnThisPc": "Auf diesem PC gespeichert",
     "onlyInYourWindowsUser": "Nur in deinem Windows-Benutzerordner, nur für dein Windows-Konto lesbar.",
     "yourSettings": "Deine Einstellungen.",
-    "yourGeminiApiKeyIf": "Dein Gemini-API-Schlüssel, falls du einen eingegeben hast, von Windows verschlüsselt.",
     "aiModelsGamemateSAi": "KI-Modelle, die KI-Engine von GameMate sowie Sprachmodelle und Stimmen, die du heruntergeladen hast.",
     "gamesFoundOrAddedTheir": "Gefundene oder hinzugefügte Spiele: Name, Ordner oder Programm und Wiki-Adresse.",
     "openLogFolder": "Protokollordner öffnen",
@@ -315,7 +298,7 @@
     "cancel": "Abbrechen",
     "withdrawAcceptance": "Zustimmung widerrufen",
     "deleteMyData": "Meine Daten löschen",
-    "removesEverythingAboveFromThis": "Entfernt alles oben Genannte von diesem PC und setzt GameMate zurück, als wäre es gerade installiert. Bereits an Google gesendete Daten unterliegen den Richtlinien von Google.",
+    "removesEverythingAboveFromThis": "Entfernt alles oben Genannte von diesem PC und setzt GameMate zurück, als wäre es gerade installiert. Bereits an einen Online-Dienst gesendete Daten unterliegen den Richtlinien dieses Dienstes.",
     "doneEverythingGamemateStoredHas": "Erledigt. Alles, was GameMate gespeichert hat, wurde gelöscht.",
     "yesDeleteEverything": "Ja, alles löschen",
     "summary": {
@@ -324,7 +307,7 @@
       "findingYourGames": "<b>Das Finden deiner Spiele</b> passiert erst, nachdem du es unter Einstellungen → Spiele erlaubt hast. Dann liest GameMate die Spielelisten deiner Launcher (Steam, Epic Games, Battle.net, Riot), deine CurseForge-Modpacks und den Namen des Programms im Vordergrund. Das bleibt auf deinem PC; um Wikis zu finden, werden nur Spielnamen an wiki.gg und Fandom gesendet.",
       "yourMicrophone": "<b>Dein Mikrofon</b> wird nur genutzt, wenn die Spracheingabe an ist und du das Sprach-Tastenkürzel oder 🎤 drückst. Sprache wird auf diesem PC in Text umgewandelt.",
       "chatsAndTheCompanionLog": "<b>Chats und das Begleiterprotokoll</b> werden nur gespeichert, solange GameMate geöffnet ist.",
-      "onlineFeaturesAreOffUntil": "<b>Online-Funktionen sind aus, bis du sie einschaltest:</b> Nachschlagen im Wiki deines Spiels oder auf Modrinth (nur das Thema wird gesendet) und Google Gemini (deine Fragen und Screenshots werden an Google gesendet). Downloads passieren einmal, wenn du sie anforderst: KI-, Sprach- und Stimmmodelle kommen von Hugging Face, die KI-Engine von GameMate von GitHub. Die Update-Suche fragt GitHub nach der neuesten GameMate-Version (du kannst sie ausschalten)."
+      "onlineFeaturesAreOffUntil": "<b>Online-Funktionen sind aus, bis du sie einschaltest:</b> Nachschlagen im Wiki deines Spiels oder auf Modrinth (nur das Thema wird gesendet) und Online-KIs: Google Gemini, OpenAI und OpenRouter (deine Fragen und Screenshots werden an die gesendet, die du verwendest). Downloads passieren einmal, wenn du sie anforderst: KI-, Sprach- und Stimmmodelle kommen von Hugging Face, die KI-Engine von GameMate von GitHub. Die Update-Suche fragt GitHub nach der neuesten GameMate-Version (du kannst sie ausschalten)."
     },
     "aLogOfWhatGamemate": "Ein Protokoll dessen, was GameMate getan hat (etwa die KI gestartet oder nach Updates gesucht), um Probleme zu finden. Es enthält nie deine Fragen oder Antworten und wird nirgendwohin gesendet.",
     "geminiTerms": "<b>Google Gemini:</b> <terms>Gemini-API-Bedingungen</terms> und <privacy>Datenschutzerklärung von Google</privacy>.",
@@ -332,7 +315,10 @@
     "thirdPartySoftware": "Software von Drittanbietern",
     "includesThirdPartySoftware": "GameMate enthält Software von Drittanbietern unter deren eigenen Lizenzen, etwa eSpeak NG (GPL-3.0-or-later) für die Aussprache von Kokoro.",
     "openLicenseFolder": "Lizenzordner öffnen",
-    "webSearchKeyless": "Websuche ohne Gemini (DuckDuckGo)"
+    "webSearchKeyless": "Websuche ohne Gemini (DuckDuckGo)",
+    "yourApiKeys": "Die API-Schlüssel, die du für Online-KIs eingegeben hast, von Windows verschlüsselt.",
+    "openaiTerms": "<b>OpenAI:</b> <terms>Dienstleistungsvereinbarung</terms> und <privacy>Datenschutzerklärung</privacy>.",
+    "openrouterTerms": "<b>OpenRouter:</b> <terms>Nutzungsbedingungen</terms> und <privacy>Datenschutzerklärung</privacy>."
   },
   "recipeCard": {
     "craftingGridFor": "Werkbankraster für {{item}}",
@@ -347,9 +333,9 @@
     "cancel": "Abbrechen",
     "otherModels": "Andere Modelle",
     "iUseOllama": "Ich nutze Ollama",
-    "useGeminiCloud": "Gemini verwenden (Cloud)",
     "downloading": "{{name}} wird heruntergeladen: {{percent}} % von {{size}}",
-    "download": "{{name}} herunterladen ({{size}})"
+    "download": "{{name}} herunterladen ({{size}})",
+    "useOnlineAi": "Online-KI verwenden"
   },
   "shortcutField": {
     "thatIsAlreadyGamemateS": "Das ist schon das andere Tastenkürzel von GameMate.",
@@ -525,14 +511,14 @@
     "screenshotOff": "Screenshot aus",
     "newConversation": "Neues Gespräch",
     "thinking": "Denkt nach…",
-    "answersComeFromGeminiGoogle": "Antworten kommen von Gemini (Google)",
-    "gamematePicksTheLocalAi": "GameMate wählt für jede Frage die lokale KI oder Gemini",
     "auto": "✦ Automatisch",
     "theGameGamemateHelpsWith": "Das Spiel, bei dem GameMate hilft",
-    "autoGemini": "✦ Automatisch: ☁ Gemini",
     "autoThisPc": "✦ Automatisch: dieser PC",
     "hint": "Enter zum Fragen · Esc zum Ausblenden",
-    "hintWithVoice": "Enter zum Fragen · {{voiceShortcut}} zum Sprechen · Esc zum Ausblenden"
+    "hintWithVoice": "Enter zum Fragen · {{voiceShortcut}} zum Sprechen · Esc zum Ausblenden",
+    "answersComeFrom": "Antworten kommen von {{provider}}",
+    "picksForEachQuestion": "GameMate wählt für jede Frage die lokale KI oder eine Online-KI",
+    "autoOnline": "✦ Automatisch: ☁ {{provider}}"
   },
   "settingsScreen": {
     "settings": "Einstellungen",
@@ -619,12 +605,10 @@
   "errors": {
     "ai": {
       "noLocalModel": "Lade zuerst ein KI-Modell in GameMate herunter (Einstellungen → Modelle).",
-      "pickModel": "Wähle zuerst ein Modell in GameMate."
+      "pickModel": "Wähle zuerst ein Modell in GameMate.",
+      "needsVision": "Diese KI kann keine Screenshots ansehen. Wähle in Einstellungen → KI & Online eine, die das kann, oder frag ohne Screenshot."
     },
     "gemini": {
-      "turnOn": "Schalte zuerst Gemini in den Einstellungen von GameMate ein (KI & Online).",
-      "addKey": "Gib zuerst deinen Gemini-API-Schlüssel in den KI-Einstellungen von GameMate ein.",
-      "pickModel": "Wähle ein Gemini-Modell in den KI-Einstellungen von GameMate.",
       "timeout": "Gemini hat zu lange für eine Antwort gebraucht.",
       "unreachable": "Gemini ist nicht erreichbar. Prüfe deine Internetverbindung.",
       "badKey": "Gemini hat den API-Schlüssel abgelehnt. Prüfe ihn in den KI-Einstellungen von GameMate.",
@@ -632,10 +616,24 @@
       "usageLimit": "Das Nutzungslimit von Gemini ist erreicht. Versuch es später erneut oder wechsle zum lokalen Modell.",
       "error": "Gemini-Fehler {{status}}{{detail}}",
       "noAnswer": "Gemini hat nicht geantwortet{{reason}}.",
-      "needConsent": "Stimme zuerst den Gemini-Bedingungen zu.",
-      "notAKey": "Das sieht nicht wie ein Gemini-API-Schlüssel aus.",
-      "cantEncrypt": "Windows kann den Schlüssel auf diesem PC nicht verschlüsseln, daher speichert GameMate ihn nicht.",
       "busy": "Gemini ist gerade ausgelastet (Google meldet hohe Nachfrage). Versuch es gleich noch einmal oder wechsle zur integrierten KI."
+    },
+    "cloud": {
+      "turnOn": "Schalte zuerst {{provider}} in den Einstellungen von GameMate ein (KI & Online).",
+      "addKey": "Gib zuerst deinen {{provider}}-API-Schlüssel in den KI-Einstellungen von GameMate ein.",
+      "pickModel": "Wähle ein {{provider}}-Modell in den KI-Einstellungen von GameMate.",
+      "timeout": "{{provider}} hat zu lange für eine Antwort gebraucht.",
+      "unreachable": "{{provider}} ist nicht erreichbar. Prüfe deine Internetverbindung.",
+      "badKey": "{{provider}} hat den API-Schlüssel abgelehnt. Prüfe ihn in den KI-Einstellungen von GameMate.",
+      "error": "{{provider}}-Fehler {{status}}{{detail}}",
+      "noAnswer": "{{provider}} hat nicht geantwortet{{reason}}.",
+      "needConsent": "Stimme zuerst den {{provider}}-Bedingungen zu.",
+      "notAKey": "Das sieht nicht wie ein {{provider}}-API-Schlüssel aus.",
+      "notAllowed": "{{provider}} hat diese Anfrage abgelehnt{{detail}}.",
+      "usageLimit": "Das Nutzungslimit von {{provider}} ist erreicht. Versuch es später erneut oder wechsle zu einer anderen KI.",
+      "noCredit": "Dein {{provider}}-Konto hat kein Guthaben mehr oder sein Ausgabenlimit erreicht. Lade dort Guthaben auf oder wechsle zu einer anderen KI.",
+      "busy": "{{provider}} ist gerade ausgelastet. Versuch es gleich noch einmal oder wechsle zu einer anderen KI.",
+      "cantEncrypt": "Windows kann den Schlüssel auf diesem PC nicht verschlüsseln, daher speichert GameMate ihn nicht."
     },
     "builtin": {
       "failed": "Die integrierte KI ist fehlgeschlagen: {{detail}}",
@@ -685,7 +683,6 @@
   },
   "answers": {
     "reason": {
-      "geminiNotSetUp": "Gemini ist nicht eingerichtet",
       "noLocalModel": "kein lokales Modell",
       "screenshot": "liest einen Screenshot",
       "recipe": "Rezept aus den Daten von GameMate",
@@ -693,8 +690,10 @@
       "longQuestion": "lange Frage",
       "longConversation": "langes Gespräch",
       "quick": "kurze Frage",
-      "geminiUnreachable": "Gemini war nicht erreichbar",
-      "localUnreachable": "das lokale Modell war nicht erreichbar"
+      "localUnreachable": "das lokale Modell war nicht erreichbar",
+      "onlineNotSetUp": "keine Online-KI ist eingerichtet",
+      "cloudUnreachable": "{{provider}} war nicht erreichbar",
+      "cantSee": "{{provider}} kann keine Screenshots ansehen"
     },
     "noAnswer": "Dazu habe ich keine verlässliche Antwort gefunden.",
     "meant": "Ich glaube, du meinst {{name}}.",
@@ -868,5 +867,55 @@
       "download": "Der Download wurde nicht fertig. Versuch es erneut.",
       "corrupt": "Der Download war beschädigt und wurde verworfen. Versuch es erneut."
     }
+  },
+  "cloud": {
+    "about": {
+      "gemini": "Klügere Antworten und besseres Bildschirmverständnis, mit deinem eigenen Google-API-Schlüssel.",
+      "openai": "Die GPT-Modelle von OpenAI, mit deinem eigenen API-Schlüssel.",
+      "openrouter": "Modelle vieler Unternehmen mit einem einzigen eigenen Schlüssel. Das Modell wählst du."
+    },
+    "setUp": "{{provider}} einrichten",
+    "setUpFirst": "{{provider}} (zuerst einrichten)",
+    "intro": "{{provider}} ist eine optionale Cloud-KI. Wenn du sie einschaltest:",
+    "sent": "Wenn {{provider}} antwortet, werden deine Fragen, der bisherige Chat, was GameMate dazu nachgeschlagen hat, und Screenshots an {{company}} gesendet. Die Server können außerhalb deines Landes stehen.",
+    "stepsIn": "{{provider}} übernimmt die Aufgaben, für die du es auswählst, und springt ein, wenn eine andere Online-KI, die du verwendest, nicht antworten kann. Aufgaben mit „Auf diesem PC“ gehen nie online.",
+    "handles": {
+      "gemini": "Google verarbeitet diese Daten nach den <terms>Gemini-API-Bedingungen</terms> und der <privacy>Datenschutzerklärung von Google</privacy>, nicht nach denen von GameMate. Mit einem kostenlosen Schlüssel kann Google deine Eingaben zur Verbesserung seiner Produkte nutzen, und Menschen können sie prüfen – außer in der EU/im EWR, in der Schweiz und im Vereinigten Königreich. Teile keine persönlichen Daten.",
+      "openai": "OpenAI verarbeitet diese Daten nach seiner <terms>Dienstleistungsvereinbarung</terms> und <privacy>Datenschutzerklärung</privacy>, nicht nach denen von GameMate. Laut OpenAI werden mit einem API-Schlüssel gesendete Daten nicht zum Training verwendet, außer du erlaubst es, und bis zu 30 Tage aufbewahrt, um Missbrauch zu erkennen. Teile keine persönlichen Daten.",
+      "openrouter": "OpenRouter gibt sie an das Unternehmen weiter, das das gewählte Modell betreibt, egal in welchem Land, und verarbeitet sie nach seinen <terms>Nutzungsbedingungen</terms> und seiner <privacy>Datenschutzerklärung</privacy>, nicht nach denen von GameMate. GameMate verlangt, dass nur Unternehmen genutzt werden, die deine Daten nicht sammeln. Deshalb funktionieren manche kostenlosen Modelle nicht. Teile keine persönlichen Daten."
+    },
+    "cost": "{{provider}} stellt deinem Konto die Nutzung in Rechnung. GameMate kann diese Kosten weder sehen noch begrenzen.",
+    "age": {
+      "gemini": "Google setzt voraus, dass du mindestens 18 Jahre alt bist. In der EU/im EWR, in der Schweiz und im Vereinigten Königreich verlangen Googles Bedingungen in Apps wie dieser einen kostenpflichtigen API-Schlüssel (mit aktivierter Abrechnung).",
+      "openai": "OpenAI setzt voraus, dass du mindestens 13 Jahre alt bist und, wenn du unter 18 bist, die Erlaubnis eines Elternteils oder Erziehungsberechtigten hast.",
+      "openrouter": "OpenRouter setzt voraus, dass du mindestens 18 Jahre alt bist."
+    },
+    "canTurnOff": "Du kannst {{provider}} jederzeit ausschalten. GameMate löscht dann deinen Schlüssel.",
+    "agree": {
+      "gemini": "Ich bin mindestens 18 Jahre alt und bin damit einverstanden, diese Daten an Google zu senden.",
+      "openai": "Ich bin mindestens 18 Jahre alt oder habe die Erlaubnis meiner Eltern oder Erziehungsberechtigten und bin damit einverstanden, diese Daten an OpenAI zu senden.",
+      "openrouter": "Ich bin mindestens 18 Jahre alt und bin damit einverstanden, diese Daten an OpenRouter und das Unternehmen zu senden, das das Modell betreibt."
+    },
+    "turnOn": "{{provider}} einschalten",
+    "turnOff": "{{provider}} ausschalten",
+    "turnOffHelp": "Löscht deinen Schlüssel. Die Aufgaben gehen zurück an die KI auf diesem PC.",
+    "getKey": "Einen Schlüssel bekommst du auf <link>{{site}}</link>. GameMate prüft ihn bei {{company}}, bevor er gespeichert wird.",
+    "keyOf": "{{provider}}-API-Schlüssel",
+    "modelOf": "{{provider}}-Modell",
+    "modelHelp": {
+      "gemini": "Flash-Modelle sind schnell und haben die meiste kostenlose Nutzung.",
+      "openai": "Modelle mit „mini“ oder „luna“ im Namen sind schneller und günstiger.",
+      "openrouter": "Die Preise der Modelle sind sehr unterschiedlich: Sieh sie dir zuerst auf openrouter.ai an."
+    },
+    "use": "{{provider}} verwenden",
+    "useHelp": "Schalte das aus, um {{provider}} zu pausieren, ohne deinen Schlüssel zu entfernen.",
+    "order": "Reihenfolge der Online-KIs",
+    "orderHelp": "Wenn eine nicht erreichbar oder ihr Limit aufgebraucht ist, fragt GameMate die nächste. Die KI auf diesem PC kommt immer zuletzt.",
+    "moveUp": "{{provider}} nach oben",
+    "moveDown": "{{provider}} nach unten",
+    "everythingRunsOnThisPc": "Alles läuft auf diesem PC, außer du wählst eine Online-KI für eine Aufgabe.",
+    "autoHelp": "Automatisch: Schnelle Fragen und Rezepte bleiben auf diesem PC. Screenshots und Fragen, die mehr Nachdenken brauchen (Strategie, Builds, Farmen, Bosse), gehen an {{provider}}. Ist eine KI nicht erreichbar, antwortet die nächste.",
+    "companionHelp": "Beobachtet dein Spiel. Mit einer Online-KI werden alle paar Sekunden Screenshots gesendet, was die Limits eines kostenlosen Schlüssels aufbrauchen oder Geld kosten kann.",
+    "companionCantSee": "Das Modell, das du für diese KI gewählt hast, kann keine Screenshots sehen, daher kann der Begleiter dein Spiel damit nicht beobachten. Wähle ein anderes Modell oder eine andere KI."
   }
 }

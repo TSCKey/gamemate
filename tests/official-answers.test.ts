@@ -2,6 +2,7 @@ import { existsSync, mkdtempSync, readFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { localEngine } from './helpers/engines'
 
 // Questions about the latest patch, answered from the game's official posts: what the AI is
 // given, what the player sees, and what happens offline or when the player stops.
@@ -58,7 +59,7 @@ function steam(
 }
 
 const game = { id: 'steam-4242', name: 'Example Arena' }
-const engine = { provider: 'ollama' as const, model: 'test' }
+const engine = localEngine('ollama')
 const question = (content: string): { role: 'user'; content: string }[] => [
   { role: 'user', content }
 ]

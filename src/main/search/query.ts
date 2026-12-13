@@ -7,11 +7,19 @@ import { nameKey } from './games'
 import type { SearchIntent } from './intent'
 import { fold, guessLanguage, versionsIn } from './text'
 
+// A word of the topic: in English where GameMate knows it, and as the player wrote it.
+export interface TopicWord {
+  english: string
+  written: string
+}
+
 export interface BuiltQuery {
   language: LanguageCode
   // The thing asked about, lower case, in English where GameMate knows the words ("ender
   // dragon"); '' when the question names nothing ("latest patch notes").
   topic: string
+  // Every thing the question names, in order (the topic is the longest).
+  phrases: TopicWord[][]
   // Wiki page titles to look for, best first ("Ender Dragon", "Ender dragon", …), at most 50.
   titles: string[]
   // One to three search queries, best first: the topic alone (for the game's own wiki), then with
@@ -154,6 +162,7 @@ interface Token {
   // As written (for page titles) and folded (for comparing).
   raw: string
   folded: string
+  written: string
   // English, when the word list has it (may be several words: "nether portal").
   english?: string
   kind: 'content' | 'stop' | 'intent' | 'verb' | 'version' | 'joiner' | 'game'
@@ -201,6 +210,7 @@ export function buildQuery(
   const tokens: Token[] = [...question.matchAll(TOKEN)].map((m) => ({
     raw: m[0],
     folded: fold(m[0]),
+    written: m[0],
     kind: 'content'
   }))
 
@@ -235,6 +245,7 @@ export function buildQuery(
         if (!english) continue
         window[0].english = english
         window[0].raw = english
+        window[0].written = window.map((t) => t.written).join(' ')
         for (const t of window.slice(1)) t.kind = 'stop'
         break
       }
@@ -292,7 +303,8 @@ export function buildQuery(
     const inside =
       token.kind === 'joiner' &&
       run.length > 0 &&
-      tokens.slice(i + 1).find((t) => t.kind !== 'stop')?.kind === 'content'
+      // "Echo of the Machinist": two small words may stand between.
+      tokens.slice(i + 1).find((t) => t.kind !== 'stop' && t.kind !== 'joiner')?.kind === 'content'
     if (token.kind === 'content' || inside) run.push(token)
     else if (run.length) runs.push([])
   })
@@ -340,6 +352,9 @@ export function buildQuery(
   return {
     language,
     topic,
+    phrases: topicRuns.map((run) =>
+      run.map((t) => ({ english: t.english ?? t.raw, written: t.written }))
+    ),
     titles,
     queries,
     focus: [...focus],

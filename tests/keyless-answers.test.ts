@@ -2,6 +2,7 @@ import { mkdtempSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { localEngine } from './helpers/engines'
 
 // Answers with web search but without Gemini: when it runs, what the AI is given and what the
 // player sees. Every request is answered by a stub; nothing goes online.
@@ -54,7 +55,7 @@ const ARTICLE = `<html><head><meta property="og:title" content="VALORANT Patch N
 
 let ddgCalls = 0
 let ddgMode: 'ok' | 'blocked' = 'ok'
-const engine = { provider: 'ollama' as const, model: 'test' }
+const engine = localEngine('ollama')
 const game = { id: 'valorant', name: 'VALORANT' }
 const question = (content: string): { role: 'user'; content: string }[] => [
   { role: 'user', content }
