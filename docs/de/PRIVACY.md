@@ -2,7 +2,7 @@
 
 Dies ist eine Übersetzung zu deiner Bequemlichkeit. Verbindlich ist die [englische Fassung](../PRIVACY.md).
 
-Version 4 · Zuletzt aktualisiert: 13. Dezember 2026
+Version 5 · Zuletzt aktualisiert: 13. Dezember 2026
 
 Diese Erklärung beschreibt, was mit deinen personenbezogenen Daten geschieht, wenn du GameMate nutzt. Sie ist so geschrieben, dass sie der EU-Datenschutz-Grundverordnung (DSGVO), dem deutschen Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz (TDDDG) und dem Gesetz zum Schutz personenbezogener Daten des Königreichs Saudi-Arabien (PDPL) entspricht.
 
@@ -26,7 +26,7 @@ GameMate speichert Folgendes in seinem Ordner in deinem Windows-Benutzerprofil, 
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | Deine Einstellungen, auch wann du diese Dokumente angenommen und jede Einwilligung erteilt hast                                                             | Um deine Auswahl zu speichern, und als Nachweis deiner Einwilligungen     | Bis du sie änderst oder deine Daten löschst                                                              |
 | Deine API-Schlüssel für Online-KIs (Gemini, OpenAI, OpenRouter), falls du welche hinzufügst, von Windows verschlüsselt                                      | Um diese KIs zu nutzen                                                    | Bis du sie entfernst, die Einwilligung für die jeweilige KI widerrufst oder deine Daten löschst          |
-| KI-Modelle, die KI-Engine von GameMate, Sprachmodelle und Stimmen, die du heruntergeladen hast                                                              | Um die KI auf deinem PC auszuführen                                       | Bis du sie entfernst oder deine Daten löschst                                                            |
+| KI-Modelle, Sprachmodelle und Stimmen, die du heruntergeladen hast                                                                                          | Um die KI auf deinem PC auszuführen                                       | Bis du sie entfernst oder deine Daten löschst                                                            |
 | Gefundene oder hinzugefügte Spiele: Name, Ordner oder Programm, Wiki-Adresse                                                                                | Um dir bei dem Spiel zu helfen, das du gerade spielst                     | Bis du diese Einwilligung widerrufst oder deine Daten löschst                                            |
 | Offizielle News und Patchnotes, die GameMate gelesen hat (Seiten von Spiele-Websites, nichts über dich)                                                     | Um Fragen zum Spiel zu beantworten, etwa zum neuesten Patch, auch offline | Bis zu 60 Tage; gelöscht in Einstellungen → KI & online oder mit deinen Daten                            |
 | Index der Mod-Dateien deines Modpacks (die Namen, Rezepte und Handbuchseiten in deinen Mods, nichts über dich)                                              | Um Fragen zu deinem Modpack genau zu beantworten, auch offline            | Bis du ihn in Einstellungen → Spiele oder mit deinen Daten löschst; höchstens etwa 400 MB                |
@@ -43,7 +43,7 @@ Deine Unterhaltungen, Screenshots, Sprachaufnahmen und das, was der Begleiter be
 - **Spieldaten des Spiels selbst:** Wenn du in der Einstellungsdatei von Rocket League dessen Stats API einschaltest, empfängt GameMate die Spieldaten des Spiels (etwa Spielernamen, Tore, Paraden und die Uhr) über eine Verbindung nur auf deinem PC. Es sendet dem Spiel nie etwas, und die Daten bleiben wie alles andere, was der Begleiter bemerkt hat, im Arbeitsspeicher.
 - **Dein Mikrofon** wird nur genutzt, solange die Spracheingabe an ist und du das Sprach-Tastenkürzel oder 🎤 drückst. Deine Sprache wird auf deinem PC in Text umgewandelt.
 - **Vorlesen:** Die natürliche Stimme, die du heruntergeladen hast (Kokoro oder Supertonic), wandelt Antworten und Kommentare auf deinem PC in Sprache um. Bei Kokoro ermittelt eSpeak NG, das mit GameMate geliefert wird, die Aussprache ebenfalls auf deinem PC. Zum Vorlesen wird kein Text irgendwohin gesendet.
-- **Das KI-Modell**, das auf deinem PC läuft (die eigene Engine von GameMate oder Ollama, wenn du es nutzt), erhält deine Fragen und Screenshots nur auf deinem PC.
+- **Das KI-Modell**, das auf deinem PC läuft (die eigene Engine von GameMate, die mit GameMate installiert wird, oder Ollama, wenn du es nutzt), erhält deine Fragen und Screenshots nur auf deinem PC.
 
 ## 5. Optionale Funktionen, die deine Einwilligung brauchen
 
@@ -89,8 +89,8 @@ Wenn OpenRouter deine Fragen beantwortet oder dein Spiel beobachtet, sendet Game
 
 ## 6. Verbindungen, die keine optionalen Einwilligungen sind
 
-- **Downloads, die du startest** (KI-Modelle, Sprachmodelle und die natürlichen Stimmen Kokoro (etwa 345 MB) und Supertonic (401 MB) von Hugging Face, die KI-Engine von GameMate von GitHub), verbinden sich mit diesen Diensten, wenn du auf **Herunterladen** klickst, weil du sie angefordert hast (Art. 6 Abs. 1 lit. b DSGVO). Wenn du auf diesem Bildschirm einen Download ankreuzt und auf **Weiter** klickst, startet er ebenfalls.
-- **Die Suche nach Updates** fragt GitHub nach der neuesten Version von GameMate und ihren Patchnotes, kurz nach dem Start und alle paar Stunden. Eine neue Version wird nur heruntergeladen, wenn du auf **Herunterladen** klickst, oder von selbst, wenn du **Updates automatisch herunterladen** einschaltest, und sie wird installiert, wenn du GameMate neu startest oder beendest. Wir tun das, um Sicherheitskorrekturen und Verbesserungen auszuliefern (unser berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Du kannst die Suche unter **Einstellungen → Über GameMate** ausschalten. GameMate sucht nicht nach Updates, bevor du die Nutzungsbedingungen angenommen hast.
+- **Downloads, die du startest** (KI-Modelle, Sprachmodelle und die natürlichen Stimmen Kokoro (etwa 345 MB) und Supertonic (401 MB) von Hugging Face), verbinden sich mit diesen Diensten, wenn du auf **Herunterladen** klickst, weil du sie angefordert hast (Art. 6 Abs. 1 lit. b DSGVO). Wenn du auf diesem Bildschirm einen Download ankreuzt und auf **Weiter** klickst, startet er ebenfalls. GameMate lädt nur Daten herunter (Modelle und Stimmen), nie Programme, und prüft jede Datei, bevor es sie nutzt.
+- **Die Suche nach Updates** fragt GitHub nach der neuesten Version von GameMate und ihren Patchnotes, kurz nach dem Start und alle paar Stunden. Eine neue Version wird nur heruntergeladen, wenn du auf **Herunterladen** klickst, oder von selbst, wenn du **Updates automatisch herunterladen** einschaltest, und sie wird installiert, wenn du GameMate neu startest oder beendest. Wir tun das, um Sicherheitskorrekturen und Verbesserungen auszuliefern (unser berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Du kannst die Suche unter **Einstellungen → Über GameMate** ausschalten. GameMate sucht nicht nach Updates, bevor du die Nutzungsbedingungen angenommen hast. Ein Update wird nur installiert, wenn es zu der Prüfsumme passt, die mit ihm auf GitHub veröffentlicht wurde. In der Version aus dem Microsoft Store installiert der Store die Updates, und GameMate sucht selbst nicht nach Updates.
 
 Wie jede Verbindung im Internet zeigen diese Anfragen dem Dienst deine IP-Adresse und grundlegende technische Angaben (etwa den Namen und die Version der App). Wir erhalten diese Angaben nie.
 
@@ -108,6 +108,8 @@ Nach der DSGVO hast du das Recht auf Auskunft über deine Daten (Art. 15), auf B
 
 Weil alles, was GameMate speichert, auf deinem eigenen PC liegt, kannst du die meisten dieser Rechte direkt in GameMate ausüben: deine Auswahl in den Einstellungen ansehen und ändern, optionale Funktionen ausschalten und **Meine Daten löschen** nutzen. Für Daten bei Google, OpenAI, OpenRouter, den Wikis, Hugging Face oder GitHub wende dich an diese Dienste. Für alles andere schreib uns an [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
 
+Wenn du GameMate deinstallierst, wird das Programm entfernt, deine Daten bleiben aber erhalten, damit sie bei einer erneuten Installation wieder da sind. Um auch deine Daten zu entfernen, nutze vor dem Deinstallieren **Meine Daten löschen** oder lösche den Ordner %APPDATA%\gamemate. Wenn du die Version aus dem Microsoft Store deinstallierst, werden auch die Daten entfernt, die sie gespeichert hat.
+
 ## 10. Beschwerden
 
 Du kannst dich bei einer Datenschutzbehörde beschweren, insbesondere bei der Behörde dort, wo du lebst oder arbeitest:
@@ -117,7 +119,7 @@ Du kannst dich bei einer Datenschutzbehörde beschweren, insbesondere bei der Be
 
 ## 11. Kinder
 
-GameMate ist für Menschen ab 16 Jahren gedacht, oder für Jüngere mit der Erlaubnis eines Elternteils oder Erziehungsberechtigten. Gemini und OpenRouter sind nur für Menschen ab 18 Jahren, wie Google und OpenRouter es verlangen. OpenAI ist für Menschen ab 13 Jahren, unter 18 mit der Erlaubnis eines Elternteils oder Erziehungsberechtigten.
+GameMate ist für Menschen ab 16 Jahren gedacht, oder für Jüngere mit der Erlaubnis eines Elternteils oder Erziehungsberechtigten. Gemini und OpenRouter sind nur für Menschen ab 18 Jahren, wie Google und OpenRouter es verlangen. OpenAI ist für Menschen ab 13 Jahren, unter 18 mit der Erlaubnis eines Elternteils oder Erziehungsberechtigten. GameMate sendet uns nichts, daher erhalten wir von niemandem Daten, auch nicht von Kindern.
 
 ## 12. Keine automatisierten Entscheidungen
 

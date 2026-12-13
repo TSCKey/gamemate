@@ -274,7 +274,7 @@ GameMate is local by default. The first time you open it, it shows a short summa
 - **Online lookups** send only the topic, such as "Nether Portal", to your game's wiki, and for Minecraft mods the mod's name to Modrinth and the topic to the mod's own wiki (or the Feed The Beast Wiki). To link the mods in your pack to their Modrinth pages, GameMate sends Modrinth the fingerprints of your mod files, once per pack. The pictures in answers are downloaded from the same wikis by GameMate itself; GameMate's windows never go online.
 - **Official patch notes and news** (part of online lookups) download the game's official news pages, such as its studio's website and its Steam announcements from Valve. Only the page is requested, never your question. GameMate keeps the pages it read on your PC for up to 60 days.
 
-Otherwise, GameMate's AI runs on your own computer. Its engine only accepts requests from GameMate on this PC (`127.0.0.1`, with a new random key each time it starts), and Ollama, if you use it, is local too. AI models are downloaded once from Hugging Face, and the AI engine from GitHub, when you click **Download**, and every file is checked against a known checksum. Update checks only ask GitHub for the latest GameMate version, and you can turn them off. GameMate takes screenshots only:
+Otherwise, GameMate's AI runs on your own computer. Its engine only accepts requests from GameMate on this PC (`127.0.0.1`, with a new random key each time it starts), and Ollama, if you use it, is local too. The AI engine comes with the installer. AI models are downloaded once from Hugging Face when you click **Download**, and every file is checked against a known checksum; GameMate never downloads programs. Update checks only ask GitHub for the latest GameMate version, and you can turn them off. GameMate takes screenshots only:
 
 - when you send a question with **📷 Screenshot** on,
 - when you press **Alt + Space** with **📷** turned on, and
@@ -288,7 +288,7 @@ GameMate keeps a small log file on your PC of what it did, such as starting the 
 
 GameMate only uses the microphone while 🎤 is lit, after you press **Alt + V** or click **🎤**. Your voice is turned into text on your PC and is never recorded to disk or sent anywhere. Speech models and the natural voices are downloaded once from Hugging Face when you click **Download**, and the voices read aloud on your PC: no text is sent anywhere to be spoken.
 
-**Deleting your data:** click **Delete my data** in **⚙ Settings → Privacy & legal** (or on the first-start screen) to remove everything GameMate stored on your PC (settings, your API keys, the log, saved patch notes, what was read from your mods, and the AI engine, AI models, speech models and voices you downloaded) and start fresh. Data already sent to an online service is covered by that service's policies.
+**Deleting your data:** click **Delete my data** in **⚙ Settings → Privacy & legal** (or on the first-start screen) to remove everything GameMate stored on your PC (settings, your API keys, the log, saved patch notes, what was read from your mods, and the AI models, speech models and voices you downloaded) and start fresh. Data already sent to an online service is covered by that service's policies.
 
 ## What GameMate won't do
 

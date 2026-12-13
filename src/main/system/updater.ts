@@ -9,6 +9,7 @@ import { join } from 'path'
 import { getSettings, onSettingsChanged, termsAccepted, type Settings } from './settings'
 import { foregroundGame } from '../games/current'
 import { FAKE_INSTALLED, fakeUpdater } from './fakeUpdater'
+import { distributionOf } from './distribution'
 import { isLanguageCode } from '../../shared/languages'
 import { isVersion, patchNotesUrl } from '../../shared/updates'
 import type { UpdateState } from '../../shared/types'
@@ -116,6 +117,12 @@ export function startUpdater(): void {
       console.info(`Fake update (${fake}): pretending GameMate ${FAKE_INSTALLED} is installed.`)
       run(FAKE_INSTALLED, fakeUpdater(fake))
     } else devState = { status: 'dev', version: app.getVersion() }
+    return
+  }
+  // Installed from the Microsoft Store: the Store installs updates, and a Store app may not
+  // replace itself. GameMate makes no update checks of its own.
+  if (distributionOf({ packaged: true, windowsStore: process.windowsStore === true }) === 'store') {
+    devState = { status: 'store', version: app.getVersion() }
     return
   }
   autoUpdater.logger = null

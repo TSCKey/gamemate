@@ -1,27 +1,18 @@
 // AI models that run on this PC through GameMate's built-in engine (llama.cpp). A small catalog
-// of tested models, downloaded on request into userData; the first download also installs the
-// engine. Every file is pinned to an exact version and checked against its SHA-256.
+// of tested models, downloaded on request into userData. Every file is pinned to an exact version
+// and checked against its SHA-256. Only model data is downloaded: the engine ships inside the
+// installer (enginePath.ts), and GameMate never downloads programs.
 import { app, BrowserWindow } from 'electron'
-import { execFile } from 'child_process'
 import { existsSync } from 'fs'
-import { mkdir, rename, rm, statfs } from 'fs/promises'
+import { mkdir, rm, statfs } from 'fs/promises'
 import { join } from 'path'
-import { promisify } from 'util'
+import { engineDirFor, engineExeFor, type EngineLocation } from './enginePath'
 import { downloadVerified, partialPath, type DownloadSpec } from '../system/download'
 import type { LocalModelStatus } from '../../shared/types'
 import type { CommentaryKind } from '../companion/gameVoice'
 import { t } from '../system/i18n'
 import { getSettings, onSettingsChanged } from '../system/settings'
 export type { LocalModelStatus }
-
-// llama.cpp (MIT), Vulkan build for Windows: runs on NVIDIA, AMD and Intel graphics cards and
-// falls back to the processor. Pinned to the build behind llama.cpp's v0.8.0 release.
-const ENGINE = {
-  build: 'b11960',
-  url: 'https://github.com/ggml-org/llama.cpp/releases/download/b11960/llama-b11960-bin-win-vulkan-x64.zip',
-  size: 37345851,
-  sha256: 'bac6914b5e83523eb008c6789eaa12669f93fbc196c3b9e8237b6672323b33e9'
-}
 
 interface ModelFile extends DownloadSpec {
   name: string
@@ -241,12 +232,17 @@ export const KILLFEED_OCR: CatalogModel = {
 
 const CATALOG: CatalogModel[] = [...LOCAL_MODELS, COMMENTARY_MODEL, KILLFEED_OCR]
 
-// Text recognition runs without the AI engine.
-const needsEngine = (model: CatalogModel): boolean => model.job !== 'killfeed'
-
-const engineRoot = (): string => join(app.getPath('userData'), 'engine')
-export const engineDir = (): string => join(engineRoot(), ENGINE.build)
-export const engineExe = (): string => join(engineDir(), 'llama-server.exe')
+// llama.cpp (MIT), Vulkan build for Windows (scripts/engine/manifest.json): runs on NVIDIA, AMD
+// and Intel graphics cards and falls back to the processor.
+const engineLocation = (): EngineLocation => ({
+  packaged: app.isPackaged,
+  resourcesPath: process.resourcesPath,
+  appPath: app.getAppPath()
+})
+export const engineDir = (): string => engineDirFor(engineLocation())
+export const engineExe = (): string => engineExeFor(engineLocation())
+// Where GameMate 0.5.2 and earlier downloaded the engine to. Nothing runs from there any more.
+const downloadedEngineRoot = (): string => join(app.getPath('userData'), 'engine')
 const modelsRoot = (): string => join(app.getPath('userData'), 'llm')
 const modelDir = (id: string): string => join(modelsRoot(), id)
 // Files shipped with GameMate. electron-builder unpacks resources/ from the app archive, so the
@@ -278,7 +274,9 @@ export function isCatalogModelId(value: unknown): value is string {
 const filesOf = (model: CatalogModel): ModelFile[] =>
   [model.model, model.mmproj, ...(model.extra ?? [])].filter((f): f is ModelFile => f !== undefined)
 
-const engineInstalled = (): boolean => existsSync(engineExe())
+// Whether this copy of GameMate has its engine (always, once installed; from source, after
+// scripts/engine/fetch-engine.mjs).
+export const engineInstalled = (): boolean => existsSync(engineExe())
 
 function filesInstalled(model: CatalogModel): boolean {
   return (
@@ -290,7 +288,7 @@ function filesInstalled(model: CatalogModel): boolean {
 export function isLocalModelInstalled(id: string): boolean {
   const model = find(id)
   const busy = downloads.has(id) && !downloads.get(id)?.error
-  return !!model && !busy && (!needsEngine(model) || engineInstalled()) && filesInstalled(model)
+  return !!model && !busy && filesInstalled(model)
 }
 
 export interface ModelPaths {
@@ -375,46 +373,24 @@ export function followLanguage(): void {
   })
 }
 
-// Windows 10 and 11 include bsdtar, which can unpack zip files.
-async function unzip(zip: string, dir: string): Promise<void> {
-  const tar = join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe')
-  // Only the server, its libraries and license files are needed.
-  await promisify(execFile)(tar, ['-xf', zip, '-C', dir, 'llama-server.exe', '*.dll', 'LICENSE*'])
-}
-
-// Shared, so two model downloads started together don't both install the engine.
-let engineInstall: Promise<void> | null = null
-
-function ensureEngine(onBytes: (delta: number) => void, signal: AbortSignal): Promise<void> {
-  engineInstall ??= installEngine(onBytes, signal).finally(() => (engineInstall = null))
-  return engineInstall
-}
-
-async function installEngine(onBytes: (delta: number) => void, signal: AbortSignal): Promise<void> {
-  const zip = join(engineRoot(), `${ENGINE.build}.zip`)
-  await downloadVerified(ENGINE, zip, onBytes, signal)
-  const tmp = `${engineDir()}.partial`
-  await rm(tmp, { recursive: true, force: true })
-  await mkdir(tmp, { recursive: true })
-  await unzip(zip, tmp)
-  if (!existsSync(join(tmp, 'llama-server.exe')))
-    throw new Error(t('errors.download.engineIncomplete'))
-  await rm(engineDir(), { recursive: true, force: true })
-  await rename(tmp, engineDir())
-  await rm(zip, { force: true })
+// The engine an earlier GameMate downloaded is no longer used: free its space (about 85 MB).
+export async function removeDownloadedEngine(): Promise<void> {
+  await rm(downloadedEngineRoot(), { recursive: true, force: true }).catch((error) =>
+    console.warn('Could not remove the previously downloaded AI engine', error)
+  )
 }
 
 async function ensureDiskSpace(bytes: number): Promise<void> {
   await mkdir(modelsRoot(), { recursive: true })
   const { bavail, bsize } = await statfs(modelsRoot())
-  // Leave some room for the engine files and the rest of Windows.
+  // Leave some room for the rest of Windows.
   const needed = bytes + 500_000_000
   if (bavail * bsize < needed) {
     throw new Error(t('errors.download.diskSpace', { size: (needed / 1e9).toFixed(1) }))
   }
 }
 
-// Downloads a model (and the engine, the first time). Progress and errors are broadcast to
+// Downloads a model's data files. Progress and errors are broadcast to
 // every window; resolves when finished, failed or cancelled.
 export async function downloadLocalModel(id: string): Promise<boolean> {
   const model = find(id)
@@ -426,8 +402,7 @@ export async function downloadLocalModel(id: string): Promise<boolean> {
 
   try {
     const missing = filesOf(model).filter((f) => !existsSync(join(modelDir(id), f.name)))
-    const needEngine = needsEngine(model) && !engineInstalled()
-    const total = (needEngine ? ENGINE.size : 0) + missing.reduce((sum, f) => sum + f.size, 0) || 1
+    const total = missing.reduce((sum, f) => sum + f.size, 0) || 1
     await ensureDiskSpace(total)
 
     let received = 0
@@ -440,7 +415,6 @@ export async function downloadLocalModel(id: string): Promise<boolean> {
         broadcast()
       }
     }
-    if (needEngine) await ensureEngine(onBytes, controller.signal)
     for (const file of missing) {
       await downloadVerified(file, join(modelDir(id), file.name), onBytes, controller.signal)
     }
@@ -483,11 +457,11 @@ export async function removeLocalModel(id: string): Promise<void> {
   broadcast()
 }
 
-// "Delete my data": every model and the engine.
+// "Delete my data": every model (and an engine an earlier GameMate downloaded).
 export async function removeAllLocalModels(): Promise<void> {
   for (const model of CATALOG) await cancelLocalModel(model.id)
   downloads.clear()
   await rm(modelsRoot(), { recursive: true, force: true })
-  await rm(engineRoot(), { recursive: true, force: true })
+  await rm(downloadedEngineRoot(), { recursive: true, force: true })
   broadcast()
 }

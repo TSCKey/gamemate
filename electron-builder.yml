@@ -27,6 +27,14 @@ extraResources:
     filter:
       - ort-wasm-simd-threaded.mjs
       - ort-wasm-simd-threaded.wasm
+  # GameMate's AI engine, llama.cpp's llama-server (scripts/engine/manifest.json), put into
+  # vendor/llama.cpp by `npm run engine`. It ships in the installer so GameMate never downloads a
+  # program; outside the archive, because Windows runs it as its own process.
+  - from: vendor/llama.cpp
+    to: engine
+    filter:
+      - '*.exe'
+      - '*.dll'
   # Third-party notices and license texts (eSpeak NG is GPL-licensed), next to the app where
   # Settings → Privacy & legal opens them.
   - from: licenses
@@ -49,6 +57,33 @@ nsis:
   uninstallDisplayName: ${productName}
   createDesktopShortcut: always
   createStartMenuShortcut: true
+# The Microsoft Store package (MSIX), built by `npm run build:store` (scripts/store/build-msix.mjs),
+# which adds the product identity from build/store-identity.json. The Store signs the package
+# itself; GameMate's own updater is off in it (updates come from the Store).
+appx:
+  applicationId: GameMate
+  # The name as it is reserved in Partner Center, with the space: the Store refuses a package whose
+  # name isn't reserved. The app calls itself GameMate.
+  displayName: Game Mate
+  publisherDisplayName: TSCKey
+  backgroundColor: transparent
+  languages:
+    - en-US
+    - de-DE
+    - fr-FR
+    - ar-SA
+    - es-ES
+    - pt-BR
+    - it-IT
+    - hi-IN
+  # runFullTrust: GameMate is a desktop app (global shortcut, screen capture, the AI engine as its
+  # own process). microphone: voice questions, only while the player holds the voice shortcut.
+  capabilities:
+    - runFullTrust
+    - microphone
+  minVersion: 10.0.17763.0
+  maxVersionTested: 10.0.26100.0
+  artifactName: GameMate-${version}.${ext}
 mac:
   entitlementsInherit: build/entitlements.mac.plist
   extendInfo:

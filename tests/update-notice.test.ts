@@ -119,4 +119,13 @@ describe('About GameMate in Settings', () => {
     expect(dev).toContain('Running from source code')
     expect(dev).toMatch(/<button[^>]*disabled=""[^>]*>Check for updates<\/button>/)
   })
+
+  it('leaves updates to the Microsoft Store when installed from there', async () => {
+    const store = await about({ status: 'store', version: '0.5.1' })
+    expect(store).toContain('Updates come from the Microsoft Store.')
+    expect(store).not.toContain('Automatic updates')
+    expect(store).not.toContain('Download updates automatically')
+    expect(store).toMatch(/<button[^>]*disabled=""[^>]*>Check for updates<\/button>/)
+    expect(showsUpdateNotice({ status: 'store', version: '0.5.1' })).toBe(false)
+  })
 })

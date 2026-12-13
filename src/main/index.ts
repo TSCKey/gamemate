@@ -60,7 +60,7 @@ import {
   type ObserverState
 } from './companion/observer'
 import { t } from './system/i18n'
-import { followLanguage } from './ai/localModels'
+import { followLanguage, removeDownloadedEngine } from './ai/localModels'
 import { flushOfficialCache } from './games/officialCache'
 import { warmOfficial } from './games/officialWarmup'
 
@@ -333,6 +333,9 @@ if (!app.requestSingleInstanceLock()) {
     removeOldVoice(join(app.getPath('userData'), 'models')).catch((error) =>
       console.error('Could not remove the old voice:', error)
     )
+    // The engine GameMate 0.5.2 and earlier downloaded; it now comes with the installer. Only an
+    // installed copy cleans up, so running from source never touches an installed GameMate's files.
+    if (app.isPackaged) void removeDownloadedEngine()
     // Free the built-in engine's memory as soon as its model is no longer the one in use.
     onSettingsChanged((settings) => {
       const running = runningModel()

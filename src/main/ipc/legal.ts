@@ -30,6 +30,7 @@ export const AFTER_TERMS = new Set([
   'providers:set-key',
   'providers:models',
   'updates:check',
+  'updates:download',
   'updates:install',
   'features:apply'
 ])

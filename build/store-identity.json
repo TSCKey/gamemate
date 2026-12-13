@@ -1,0 +1,6 @@
+{
+  "//": "The product identity from Partner Center (Apps and games → GameMate → Product identity). These values are public: Windows shows them for every installed package. Fill them in once the name is reserved; until then `npm run build:store` refuses to build an upload, and `npm run build:store -- --test` builds a package with test values for trying it locally.",
+  "identityName": "TSCKey.GameMate",
+  "publisher": "CN=ECEE3E56-A1FB-49A6-93B5-4F2EAB24C1D2",
+  "publisherDisplayName": "TSCKey"
+}

@@ -10,6 +10,7 @@ import { LINKS } from '../constants'
 import CloudProviders, { ProviderOrder } from './CloudProviders'
 import { ExternalLink, Field, Section, Toggle } from './ui'
 import { Trans } from 'react-i18next'
+import { AiNotice } from './AiNotice'
 import { t } from '../i18n'
 
 // What the player agrees to before GameMate searches the web through Gemini.
@@ -126,6 +127,7 @@ function AiPanel({
   return (
     <>
       <Section title={t('aiPanel.whichAiAnswers')} description={t('cloud.everythingRunsOnThisPc')}>
+        <AiNotice />
         <Field
           label={t('aiPanel.yourQuestions')}
           help={

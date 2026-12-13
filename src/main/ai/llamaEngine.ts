@@ -8,7 +8,13 @@ import { createServer, type AddressInfo } from 'net'
 import { promisify } from 'util'
 import { tieToGameMate } from '../system/jobObject'
 import type { EngineServer } from './llamaClient'
-import { engineDir, engineExe, localModelFiles, type ModelPaths } from './localModels'
+import {
+  engineDir,
+  engineExe,
+  engineInstalled,
+  localModelFiles,
+  type ModelPaths
+} from './localModels'
 import { t } from '../system/i18n'
 import { getSettings } from '../system/settings'
 import { freeModelsAfterMs } from '../../shared/idle'
@@ -227,6 +233,12 @@ class EngineSlot {
 
   private async start(modelId: string): Promise<Running> {
     const files = localModelFiles(modelId)
+    // It ships with GameMate; only a copy run from source can lack it (see enginePath.ts).
+    if (!engineInstalled()) {
+      throw new UnreachableError(
+        t('errors.builtin.couldNotStart', { detail: t('errors.download.engineIncomplete') })
+      )
+    }
     const [port, found] = await Promise.all([freePort(), pickDevices()])
     const apiKey = randomBytes(24).toString('hex')
     const saving = getSettings().saveGraphicsMemory

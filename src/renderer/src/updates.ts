@@ -74,6 +74,8 @@ export function updateStatusText(u: UpdateState): string {
   switch (u.status) {
     case 'dev':
       return t('generalPanel.runningFromSourceCodeUpdates')
+    case 'store':
+      return t('updates.fromStore')
     case 'checking':
       return t('generalPanel.checkingForUpdates')
     case 'available':

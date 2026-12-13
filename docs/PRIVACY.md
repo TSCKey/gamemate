@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Version 4 · Last updated: 13 December 2026
+Version 5 · Last updated: 13 December 2026
 
 This policy explains what happens to your personal data when you use GameMate. It is written to meet the EU General Data Protection Regulation (GDPR), the German Telecommunications Digital Services Data Protection Act (TDDDG) and the Personal Data Protection Law of the Kingdom of Saudi Arabia (PDPL).
 
@@ -24,7 +24,7 @@ GameMate stores the following in its folder in your Windows user profile, readab
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | Your settings, including when you accepted these documents and gave each consent                                        | To remember your choices, and as the record of your consents               | Until you change them or delete your data                                                     |
 | Your API keys for online AIs (Gemini, OpenAI, OpenRouter), if you add any, encrypted by Windows                         | To use those AIs                                                           | Until you remove them, withdraw your consent for that AI or delete your data                  |
-| AI models, GameMate's AI engine, speech models and voices you downloaded                                                | To run the AI on your PC                                                   | Until you remove them or delete your data                                                     |
+| AI models, speech models and voices you downloaded                                                                      | To run the AI on your PC                                                   | Until you remove them or delete your data                                                     |
 | Games found or added: name, folder or program, wiki address                                                             | To help with the game you are playing                                      | Until you withdraw that consent or delete your data                                           |
 | Official news and patch notes GameMate read (pages from game sites, nothing about you)                                  | To answer questions about the game, such as the latest patch, also offline | Up to 60 days; cleared in Settings → AI & online or with your data                            |
 | Index of your modpack's mod files (the names, recipes and guide-book pages inside your mods, nothing about you)         | To answer questions about your modpack exactly, also offline               | Until you clear it in Settings → Games or delete your data; at most about 400 MB              |
@@ -41,7 +41,7 @@ Your conversations, screenshots, voice recordings and what the companion noticed
 - **A game's own match data:** if you turn on Rocket League's Stats API in the game's settings file, GameMate receives the game's match data (such as players' names, goals, saves and the clock) over a connection on your PC only. It never sends the game anything, and the data stays in memory like the rest of what the companion noticed.
 - **Your microphone** is used only while voice input is on and you press the voice shortcut or 🎤. Your speech is turned into text on your PC.
 - **Reading aloud:** the natural voice you downloaded (Kokoro or Supertonic) turns answers and comments into speech on your PC. For Kokoro, eSpeak NG, which comes with GameMate, works out the pronunciation on your PC as well. No text is sent anywhere to be read aloud.
-- **The AI model** that runs on your PC (GameMate's own engine, or Ollama if you use it) receives your questions and screenshots on your PC only.
+- **The AI model** that runs on your PC (GameMate's own engine, which comes with GameMate, or Ollama if you use it) receives your questions and screenshots on your PC only.
 
 ## 5. Optional features that need your consent
 
@@ -87,8 +87,8 @@ When OpenRouter answers your questions or watches your game, GameMate sends Open
 
 ## 6. Connections that are not optional consents
 
-- **Downloads you start** (AI models, speech models and the natural voices Kokoro (about 345 MB) and Supertonic (401 MB) from Hugging Face, GameMate's AI engine from GitHub) connect to those services when you click **Download**, because you asked for them (Art. 6 (1) (b) GDPR). Ticking a download on that screen and pressing **Continue** also starts it.
-- **Update checks** ask GitHub for the latest version of GameMate and its patch notes, shortly after GameMate starts and every few hours. A new version is downloaded only when you click **Download**, or by itself if you turn on **Download updates automatically**, and it installs when you restart or quit GameMate. We do this to deliver security fixes and improvements (our legitimate interest, Art. 6 (1) (f) GDPR). You can turn the checks off in **Settings → About GameMate**. GameMate makes no update check before you have accepted the Terms of Use.
+- **Downloads you start** (AI models, speech models and the natural voices Kokoro (about 345 MB) and Supertonic (401 MB) from Hugging Face) connect to those services when you click **Download**, because you asked for them (Art. 6 (1) (b) GDPR). Ticking a download on that screen and pressing **Continue** also starts it. GameMate downloads only data (models and voices), never programs, and checks each file before using it.
+- **Update checks** ask GitHub for the latest version of GameMate and its patch notes, shortly after GameMate starts and every few hours. A new version is downloaded only when you click **Download**, or by itself if you turn on **Download updates automatically**, and it installs when you restart or quit GameMate. We do this to deliver security fixes and improvements (our legitimate interest, Art. 6 (1) (f) GDPR). You can turn the checks off in **Settings → About GameMate**. GameMate makes no update check before you have accepted the Terms of Use. An update is installed only if it matches the checksum published with it on GitHub. In the version from the Microsoft Store, the Store installs updates and GameMate makes no update checks of its own.
 
 Like any connection on the internet, these requests show the service your IP address and basic technical information (such as the app's name and version). We never receive this information.
 
@@ -106,6 +106,8 @@ Under the GDPR you have the right to access your data (Art. 15), to correct it (
 
 Because everything GameMate stores is on your own PC, you can use most of these rights directly in GameMate: see and change your choices in Settings, turn optional features off, and use **Delete my data**. For data held by Google, OpenAI, OpenRouter, the wikis, Hugging Face or GitHub, contact those services. For anything else, email us at [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
 
+Uninstalling GameMate removes the program but keeps your data, so that it's there if you install GameMate again. To remove your data as well, use **Delete my data** before uninstalling, or delete the folder %APPDATA%\gamemate. Uninstalling the version from the Microsoft Store also removes the data it stored.
+
 ## 10. Complaints
 
 You can complain to a data protection authority, in particular the one where you live or work:
@@ -115,7 +117,7 @@ You can complain to a data protection authority, in particular the one where you
 
 ## 11. Children
 
-GameMate is meant for people aged 16 and older, or younger with the permission of a parent or legal guardian. Gemini and OpenRouter are only for people aged 18 and older, as Google and OpenRouter require. OpenAI is for people aged 13 and older, with the permission of a parent or guardian if they are under 18.
+GameMate is meant for people aged 16 and older, or younger with the permission of a parent or legal guardian. Gemini and OpenRouter are only for people aged 18 and older, as Google and OpenRouter require. OpenAI is for people aged 13 and older, with the permission of a parent or guardian if they are under 18. GameMate sends us nothing, so we don't receive data from anyone, children included.
 
 ## 12. No automated decisions
 

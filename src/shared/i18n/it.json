@@ -222,7 +222,7 @@
   },
   "modelsPanel": {
     "aiModelsOnThisPc": "Modelli di IA su questo PC",
-    "theyRunOnYourGraphics": "Funzionano sulla scheda grafica e offline: nulla di ciò che chiedi lascia questo PC. Il primo download installa anche il motore di IA di GameMate (37 MB).",
+    "theyRunOnYourGraphics": "Funzionano sulla scheda grafica e offline: nulla di ciò che chiedi lascia questo PC.",
     "recommended": "Consigliato",
     "cancel": "Annulla",
     "keep": "Mantieni",
@@ -291,7 +291,7 @@
     "storedOnThisPc": "Salvato su questo PC",
     "onlyInYourWindowsUser": "Solo nella tua cartella utente di Windows, leggibile solo dal tuo account Windows.",
     "yourSettings": "Le tue impostazioni.",
-    "aiModelsGamemateSAi": "I modelli di IA, il motore di IA di GameMate e i modelli vocali che hai scaricato.",
+    "aiModelsGamemateSAi": "I modelli di IA e i modelli vocali che hai scaricato.",
     "gamesFoundOrAddedTheir": "I giochi trovati o aggiunti: nome, cartella o programma e indirizzo della wiki.",
     "openLogFolder": "Apri la cartella dei log",
     "whenYouUseOnlineFeatures": "Quando usi le funzioni online",
@@ -311,7 +311,7 @@
       "findingYourGames": "<b>La ricerca dei tuoi giochi</b> avviene solo dopo che l'hai consentita in Impostazioni → Giochi. Allora GameMate legge gli elenchi dei giochi dei tuoi launcher (Steam, Epic Games, Battle.net, Riot), i tuoi modpack di CurseForge e il nome del programma in primo piano. Tutto resta sul tuo PC; per trovare le wiki vengono inviati solo i nomi dei giochi a wiki.gg e Fandom.",
       "yourMicrophone": "<b>Il tuo microfono</b> viene usato solo quando l'input vocale è attivo e premi la scorciatoia vocale o 🎤. Il parlato viene trasformato in testo su questo PC.",
       "chatsAndTheCompanionLog": "<b>Le chat e il registro del compagno</b> vengono conservati solo finché GameMate è aperto.",
-      "onlineFeaturesAreOffUntil": "<b>Le funzioni online sono disattivate finché non le attivi:</b> la consultazione della wiki del tuo gioco o di Modrinth (viene inviato solo l'argomento) e le IA online: Google Gemini, OpenAI e OpenRouter (domande e screenshot vengono inviati a quella che usi). I download avvengono una volta, quando li chiedi: i modelli di IA e vocali arrivano da Hugging Face, il motore di IA di GameMate da GitHub. Il controllo degli aggiornamenti chiede a GitHub l'ultima versione di GameMate (puoi disattivarlo)."
+      "onlineFeaturesAreOffUntil": "<b>Le funzioni online sono disattivate finché non le attivi:</b> la consultazione della wiki del tuo gioco o di Modrinth (viene inviato solo l'argomento) e le IA online: Google Gemini, OpenAI e OpenRouter (domande e screenshot vengono inviati a quella che usi). I download avvengono una volta, quando li chiedi: i modelli di IA e vocali arrivano da Hugging Face. Il motore di IA è incluso in GameMate. Il controllo degli aggiornamenti chiede a GitHub l'ultima versione di GameMate (puoi disattivarlo)."
     },
     "aLogOfWhatGamemate": "Un registro di ciò che ha fatto GameMate (come avviare l'IA o cercare aggiornamenti), per trovare i problemi. Non contiene mai le tue domande o le risposte e non viene mai inviato da nessuna parte.",
     "geminiTerms": "<b>Google Gemini:</b> <terms>termini dell'API Gemini</terms> e <privacy>Norme sulla privacy di Google</privacy>.",
@@ -870,7 +870,11 @@
       "check": "Impossibile cercare aggiornamenti. GameMate riproverà più tardi.",
       "download": "Il download non è stato completato. Riprova.",
       "corrupt": "Il download era danneggiato ed è stato eliminato. Riprova."
-    }
+    },
+    "fromStore": "Gli aggiornamenti arrivano dal Microsoft Store."
+  },
+  "aiNotice": {
+    "text": "Le risposte e i commenti sono scritti da modelli di IA: uno che funziona sul tuo PC, oppure un'IA online se ne attivi una. Possono essere sbagliati e non provengono dai creatori dei tuoi giochi."
   },
   "cloud": {
     "about": {
