@@ -42,7 +42,7 @@ jobs:
         run: |
           source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
           ESPEAK_VERSION=1.52.0 bash scripts/espeak/build.sh espeak-src out "$EMSCRIPTEN_VERSION"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: espeak-ng
           path: out/
