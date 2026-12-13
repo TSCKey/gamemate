@@ -46,7 +46,7 @@ when a new version is out (Settings → About GameMate).
 
 ## Legal
 
-- Privacy Policy and Terms of Use: see the links on this site, or Settings → Privacy & legal in
+- [Privacy Policy](../PRIVACY.md) and [Terms of Use](../TERMS.md), also in Settings → Privacy & legal in
   GameMate.
 - GameMate is free software under the GNU General Public License v3.0 or later. The source code is
   on GitHub.
