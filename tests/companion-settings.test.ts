@@ -57,6 +57,13 @@ describe('companion settings', () => {
     expect(long.commentaryPlayerNames.length).toBeLessThanOrEqual(120)
   })
 
+  it('read answers aloud only when the player chose it', async () => {
+    const { getSettings, updateSettings } = await load()
+    expect(getSettings().answersAloudOnly).toBe(false)
+    expect(updateSettings({ answersAloudOnly: true }).answersAloudOnly).toBe(true)
+    expect(updateSettings({ answersAloudOnly: 'no' }).answersAloudOnly).toBe(true)
+  })
+
   it('accept valid choices', async () => {
     const { updateSettings } = await load()
     expect(

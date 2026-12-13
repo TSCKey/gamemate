@@ -33,15 +33,18 @@ function Toast(): React.JSX.Element {
       // The notice only where the pop-up surely shows (it may stay hidden over a fullscreen
       // game); otherwise the chat tells it later.
       if (settings.showComments && !settings.hideCommentsInFullscreen) {
-        if (await speakOrNotice(comment)) setVoiceNotice(true)
-      } else speak(comment)
+        if (await speakOrNotice(comment, { comment: true })) setVoiceNotice(true)
+      } else speak(comment, { comment: true })
     })
     let latest = 0
     const stopSay = window.api.voice.onSay(async (request) => {
       const mine = ++latest
-      await say(request).catch((error) => console.error('Natural voice failed', error))
+      const said = await say(request).catch((error) => {
+        console.error('Natural voice failed', error)
+        return false
+      })
       // Lets GameMate close this window again after a few quiet minutes.
-      if (mine === latest) window.api.toast.doneSpeaking()
+      if (mine === latest) window.api.toast.doneSpeaking(!said)
     })
     const stopHush = window.api.voice.onHush(hush)
     // It also streams the game window while the companion watches the screen.

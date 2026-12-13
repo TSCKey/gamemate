@@ -42,7 +42,8 @@ import {
   termsAccepted,
   type Settings
 } from './system/settings'
-import { createOverlay, hideOverlay, toggleOverlay } from './windows/overlay'
+import { createOverlay, hideOverlay, overlayVisible, toggleOverlay } from './windows/overlay'
+import { stopReadingAnswer } from './voice/aloud'
 import { themeTitleBar } from './windows/titleBar'
 import { closeToast, hideToast, setUpToast, showToast } from './windows/toast'
 import { openInspectorIfAsked } from './geis/inspector'
@@ -242,7 +243,12 @@ function updateShortcuts(settings: Settings): void {
   }
   for (const w of which) {
     if (!wanted[w] || registered[w] === wanted[w]) continue
-    if (globalShortcut.register(wanted[w], () => openOverlay(w === 'voice'))) {
+    const pressed = (): void => {
+      // An answer that is only read aloud: the shortcut stops it.
+      if (!overlayVisible() && stopReadingAnswer()) return
+      openOverlay(w === 'voice')
+    }
+    if (globalShortcut.register(wanted[w], pressed)) {
       registered[w] = wanted[w]
     } else {
       console.warn(`Could not register ${wanted[w]}`)

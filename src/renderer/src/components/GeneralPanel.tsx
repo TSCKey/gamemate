@@ -2,6 +2,8 @@ import type { AppInfo, Settings } from '../../../preload/index.d'
 import { DEFAULT_SHORTCUT, DEFAULT_VOICE_SHORTCUT } from '../../../shared/shortcuts'
 import { LANGUAGES, languageInfo, type LanguageCode } from '../../../shared/languages'
 import { VOICE_NAMES, cantSpeakHint } from '../voice/voiceHint'
+import { aloudProblem } from '../voice/aloudProblem'
+import { useSpeechModels } from '../hooks/useSpeechModels'
 import ShortcutField from './ShortcutField'
 import { Field, Section, Toggle } from './ui'
 import { t } from '../i18n'
@@ -19,6 +21,8 @@ function GeneralPanel({
   // The chosen voice can't read this language aloud: say which one can (Settings → Voice).
   const cantSpeak = cantSpeakHint(language, settings.voiceEngine)
   const voiceHint = cantSpeak?.other ? { other: cantSpeak.other } : null
+  const speechModels = useSpeechModels()
+  const cantHear = settings.answersAloudOnly ? aloudProblem(settings, speechModels) : null
   return (
     <>
       <Section title={t('generalPanel.language')}>
@@ -84,6 +88,21 @@ function GeneralPanel({
             label={t('generalPanel.sendAScreenshotWithQuestions')}
             checked={settings.overlayScreenshot}
             onChange={(overlayScreenshot) => update({ overlayScreenshot })}
+          />
+        </Field>
+        <Field
+          label={t('generalPanel.answersAloudOnly')}
+          help={
+            <>
+              {t('generalPanel.answersAloudOnlyHelp')}
+              {cantHear && <span className="error-text"> {cantHear}</span>}
+            </>
+          }
+        >
+          <Toggle
+            label={t('generalPanel.answersAloudOnly')}
+            checked={settings.answersAloudOnly}
+            onChange={(answersAloudOnly) => update({ answersAloudOnly })}
           />
         </Field>
         <Field label={t('generalPanel.chatScreenshot')} help={t('generalPanel.chatScreenshotHelp')}>

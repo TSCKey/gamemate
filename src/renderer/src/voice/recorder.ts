@@ -18,7 +18,11 @@ export interface Recording {
   cancel: () => void
 }
 
-export async function recordQuestion(onLevel?: (level: number) => void): Promise<Recording> {
+export async function recordQuestion(
+  onLevel?: (level: number) => void,
+  // Runs with the microphone open, before anything is recorded (a sound that says "go ahead").
+  onOpen?: () => void | Promise<void>
+): Promise<Recording> {
   const stream = await navigator.mediaDevices.getUserMedia({
     audio: {
       channelCount: 1,
@@ -27,6 +31,7 @@ export async function recordQuestion(onLevel?: (level: number) => void): Promise
       autoGainControl: true
     }
   })
+  await onOpen?.()
   const context = new AudioContext({ sampleRate: SAMPLE_RATE })
   const source = context.createMediaStreamSource(stream)
   // ScriptProcessor is deprecated but needs no separate worklet file; fine for a few seconds.

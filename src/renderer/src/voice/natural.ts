@@ -80,25 +80,27 @@ function play(samples: Float32Array, rate: number, volume: number): Promise<void
   })
 }
 
-export async function say(request: SayRequest): Promise<void> {
+// False when the voice failed; being stopped or replaced is no failure.
+export async function say(request: SayRequest): Promise<boolean> {
   hush()
   const mine = ++generation
   const parts = splitForSpeech(request.text)
-  if (!parts.length) return
+  if (!parts.length) return true
   // Start making the next sentence while the current one plays.
   let next = synthesize(parts[0], request)
   for (let i = 0; i < parts.length; i++) {
     const result = await next
-    if (mine !== generation) return
+    if (mine !== generation) return true
     if (i + 1 < parts.length) next = synthesize(parts[i + 1], request)
     if (result.type === 'error') {
       console.error('Natural voice failed', result.message)
-      return
+      return false
     }
     // A piece with nothing to say comes back without sound.
     if (result.samples.length) await play(result.samples, result.rate, request.volume)
-    if (mine !== generation) return
+    if (mine !== generation) return true
   }
+  return true
 }
 
 export function hush(): void {

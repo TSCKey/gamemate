@@ -1,7 +1,8 @@
 // The floating question window opened with the global shortcut, shown on top of games.
 import { app, BrowserWindow, screen } from 'electron'
 import { captureDisplay, type Screenshot } from './capture'
-import { getSettings } from '../system/settings'
+import { getSettings, type Settings } from '../system/settings'
+import { canReadAloud } from '../voice/aloud'
 
 const WIDTH = 640
 const MIN_HEIGHT = 72
@@ -55,26 +56,56 @@ export function toggleOverlay(listen = false): void {
     return
   }
 
-  const display = screen.getDisplayNearestPoint(screen.getCursorScreenPoint())
-  if (!overlay.isVisible()) {
-    const settings = getSettings()
-    // "Disabled" turns off all screen access, including the shortcut's screenshot.
-    pendingShot =
-      settings.overlayScreenshot && settings.companionMode !== 'disabled'
-        ? captureDisplay(display.id).catch((error) => {
-            console.error('Screenshot failed', error)
-            return null
-          })
-        : Promise.resolve(null)
+  const settings = getSettings()
+  const aloudOnly = settings.answersAloudOnly && canReadAloud(settings)
+  // The hidden page records the question and plays its sounds, so it keeps running at full speed.
+  overlay.webContents.setBackgroundThrottling(!aloudOnly)
+  if (listen && aloudOnly) {
+    // Only heard: the window stays as it is and the game keeps the focus.
+    pendingShot = shoot(settings)
+    overlay.webContents.send('overlay:listen-quietly')
+    return
+  }
+  if (!overlay.isVisible()) pendingShot = shoot(settings)
+  showOverlay()
+  overlay.webContents.send('overlay:shown', listen)
+}
 
+const playersDisplay = (): Electron.Display =>
+  screen.getDisplayNearestPoint(screen.getCursorScreenPoint())
+
+// "Disabled" turns off all screen access, including the shortcut's screenshot.
+function shoot(settings: Settings): Promise<Screenshot | null> {
+  if (!settings.overlayScreenshot || settings.companionMode === 'disabled') {
+    return Promise.resolve(null)
+  }
+  return captureDisplay(playersDisplay().id).catch((error) => {
+    console.error('Screenshot failed', error)
+    return null
+  })
+}
+
+// Opens the window where the player is, with whatever it last showed.
+export function showOverlay(): void {
+  if (!overlay) return
+  if (!overlay.isVisible()) {
     // setPosition/setSize rather than setBounds: setBounds miscalculates the size when
     // moving between monitors with different display scaling.
-    const { x, y, width, height } = display.workArea
+    const { x, y, width, height } = playersDisplay().workArea
     overlay.setPosition(Math.round(x + (width - WIDTH) / 2), Math.round(y + height * 0.12))
   }
   overlay.show()
   overlay.focus()
-  overlay.webContents.send('overlay:shown', listen)
+}
+
+// The voice failed on an answer that was only read aloud: the player reads it instead.
+export function showUnheardAnswer(): void {
+  showOverlay()
+  overlay?.webContents.send('overlay:unheard')
+}
+
+export function overlayVisible(): boolean {
+  return !!overlay?.isVisible()
 }
 
 export function hideOverlay(): void {
