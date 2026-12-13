@@ -22,6 +22,7 @@ export const LINKS = {
   openrouterTerms: 'https://openrouter.ai/terms',
   openrouterPrivacy: 'https://openrouter.ai/privacy',
   openrouterKey: 'https://openrouter.ai/settings/keys',
+  ollama: 'https://ollama.com/download',
   wikiDisclaimer: 'https://minecraft.wiki/w/Minecraft_Wiki:General_disclaimer',
   lfmLicense: 'https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/blob/main/LICENSE'
 }

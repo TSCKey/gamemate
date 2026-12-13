@@ -195,7 +195,9 @@
     "chatScreenshotHelp": "In the chat window, 📷 starts on in every new chat.",
     "whatsNew": "What’s new",
     "whatsNewHelp": "What changed in each version of GameMate.",
-    "showWhatsNew": "Show"
+    "showWhatsNew": "Show",
+    "answersAloudOnly": "Read answers aloud only",
+    "answersAloudOnlyHelp": "Nothing covers your game. After the voice shortcut you hear a sound, ask, and hear the answer. After the normal shortcut the window closes when you press Enter. Press a shortcut again to stop the reading. The next time you open the window, the answer is there."
   },
   "modelMenu": {
     "builtInAi": "Built-in AI",
@@ -311,7 +313,7 @@
     },
     "aLogOfWhatGamemate": "A log of what GameMate did (like starting the AI or checking for updates), for finding problems. It never contains your questions or answers and is never sent anywhere.",
     "geminiTerms": "<b>Google Gemini:</b> <terms>Gemini API terms</terms> and <privacy>Google Privacy Policy</privacy>.",
-    "wikiLicenses": "<b>Game wikis and Modrinth:</b> each wiki's text is under its own license (shown with every answer that uses it, for example <link>minecraft.wiki</link>), so answers link to the page. Pictures in answers are downloaded from the same wikis and link to their page there.",
+    "wikiLicenses": "<b>Game wikis and Modrinth:</b> each wiki's text is under its own license (shown with every answer that uses it, for example <page>minecraft.wiki</page>), so answers link to the page. Pictures in answers are downloaded from the same wikis and link to their page there.",
     "thirdPartySoftware": "Third-party software",
     "includesThirdPartySoftware": "GameMate includes third-party software under its own licenses, such as eSpeak NG (GPL-3.0-or-later) for Kokoro's pronunciation.",
     "openLicenseFolder": "Open license folder",
@@ -829,7 +831,9 @@
     "noVoice": "No voice is downloaded, so GameMate can't read aloud.",
     "openVoiceSettings": "Open Settings → Voice",
     "downloadInSettings": "No voice is downloaded, so GameMate can't read aloud. Download one in Settings → Voice.",
-    "dismiss": "Dismiss"
+    "dismiss": "Dismiss",
+    "volumeIsZero": "The voice volume is at 0, so you wouldn't hear GameMate. Turn it up in Settings → Voice.",
+    "voiceFailed": "The voice didn't work this time, so here is the answer to read."
   },
   "patchNotes": {
     "title": "What’s new in GameMate {{version}}"
@@ -909,7 +913,7 @@
     "turnOn": "Turn on {{provider}}",
     "turnOff": "Turn off {{provider}}",
     "turnOffHelp": "Deletes your key. Its jobs go back to the AI on this PC.",
-    "getKey": "Get one at <link>{{site}}</link>. GameMate checks it with {{company}} before saving it.",
+    "getKey": "Get one at <page>{{site}}</page>. GameMate checks it with {{company}} before saving it.",
     "keyOf": "{{provider}} API key",
     "modelOf": "{{provider}} model",
     "modelHelp": {
@@ -927,5 +931,55 @@
     "autoHelp": "Auto: quick questions and recipes stay on this PC; screenshots and questions that need more thinking (strategy, builds, farms, bosses) go to {{provider}}. If one AI can't be reached, the next one answers.",
     "companionHelp": "Watching your game. With an online AI this sends screenshots every few seconds, which can use up a free key's limits or cost money.",
     "companionCantSee": "The model you picked for this AI can't see screenshots, so the companion can't watch your game with it. Pick another model or AI."
+  },
+  "guides": {
+    "open": "Setup guide: {{name}}",
+    "costTitle": "Cost",
+    "tipTitle": "Tip",
+    "what": {
+      "gemini": "Google's AI. It understands screenshots well, and GameMate can search the web through it.",
+      "openai": "OpenAI's GPT models, the ones behind ChatGPT.",
+      "openrouter": "One account and one key for models from many companies.",
+      "local": "GameMate's own AI. It runs on this PC, works offline, and nothing you ask leaves the PC.",
+      "commentary": "A small extra model that writes the companion's comments quicker. You only need it if you use the companion.",
+      "killfeed": "A small text reader for the kill feeds of VALORANT and Apex Legends. It keeps your graphics card free for the game.",
+      "ollama": "Another program that runs AI models on your PC. Only worth it if you already use it, or want a model GameMate doesn't offer."
+    },
+    "steps": {
+      "agree": "Press “{{setUp}}”, read what is sent, tick the box and press “{{turnOn}}”.",
+      "key": "Open <page>{{site}}</page>, sign in and create an API key. Copy it.",
+      "creditNeeded": "Add credit under Billing on that site. The key doesn't work without it.",
+      "creditOptional": "For paid models, add credit on that site. Free models work without it.",
+      "paste": "Paste the key here, press “{{save}}” and pick a model.",
+      "choose": "At the top of this page, choose {{provider}} for your questions, the companion or both.",
+      "pickLocal": "Pick a model. Qwen3.5 2B suits most PCs, 4B is best with 6 GB or more of graphics memory, 9B with 10 GB or more.",
+      "downloadLocal": "Press “{{download}}” and wait until it is done. You only do this once.",
+      "useLocal": "Press “{{use}}”, unless it already says “{{inUse}}”. Then ask something in the chat.",
+      "downloadHelper": "Press “{{download}}” and wait until it is done.",
+      "writeWith": "Check that “{{writeWith}}” is on.",
+      "commentaryMode": "Open Settings → Companion and choose “{{commentary}}”.",
+      "justPlay": "Play VALORANT or Apex Legends. GameMate uses the reader by itself.",
+      "installOllama": "Install Ollama from <page>{{site}}</page> and start it.",
+      "ollamaModel": "Download a model in Ollama. Pick one that can see images if you want to ask about your screen.",
+      "useOllama": "Turn on “{{useOllama}}” here and pick the model."
+    },
+    "cost": {
+      "gemini": "Free within Google's limits. If you turn on billing at Google, you pay for what you use.",
+      "openai": "You pay OpenAI for what you use. A ChatGPT subscription doesn't include it.",
+      "openrouter": "You pay OpenRouter for what you use. Free models cost nothing, but allow only a limited number of questions a day.",
+      "local": "Free. A model takes 1.9 to 6.6 GB of disk space.",
+      "commentary": "Free. Takes 0.7 GB of disk space.",
+      "killfeed": "Free. Takes 31 MB of disk space.",
+      "ollama": "Free for models that run on your PC."
+    },
+    "tip": {
+      "gemini": "In the EU/EEA, Switzerland and the UK, Google's terms ask for a key with billing turned on.",
+      "openai": "Start with a small amount and leave automatic top-ups off, so the cost can't surprise you.",
+      "openrouter": "Some free models don't work here, because GameMate only allows companies that don't collect your data.",
+      "local": "Are answers slow, or does your game stutter? Use a smaller model and keep “{{saveMemory}}” on.",
+      "commentary": "It only writes English. In other languages, your main model writes the comments.",
+      "killfeed": "Enter your in-game name in Settings → Companion, so GameMate knows which kills are yours.",
+      "ollama": "Is your model missing from the list? Check that Ollama is running, then press ↻."
+    }
   }
 }

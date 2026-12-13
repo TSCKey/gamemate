@@ -112,6 +112,13 @@ describe('every translation', () => {
     it: ['Modpack', 'Wiki: {{wiki}}', '{{provider}} (cloud)', 'Volume', '📷 Screenshot', 'mod']
   }
 
+  // An HTML element without content (<link>, <source>) loses the words inside it when shown.
+  it('uses no tag that can’t hold words', () => {
+    const VOID = /<(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)>/
+    const wrong = [...englishTexts].filter(([, text]) => VOID.test(String(text)))
+    expect(wrong.map(([key]) => key)).toEqual([])
+  })
+
   for (const { code } of LANGUAGES.filter((l) => l.code !== 'en')) {
     it(`cover every English text in ${code}`, () => {
       const translation = resources[code].translation

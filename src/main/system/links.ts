@@ -16,6 +16,7 @@ const EXTERNAL_LINKS = [
   'https://openrouter.ai/terms',
   'https://openrouter.ai/privacy',
   'https://openrouter.ai/settings/keys',
+  'https://ollama.com/download',
   'https://minecraft.wiki/w/Minecraft_Wiki:General_disclaimer',
   // In the Terms of Use and Privacy Policy.
   'mailto:TSCKey1@outlook.com',

@@ -7,6 +7,7 @@ import { PROVIDERS, readyProviders } from '../../../shared/providers'
 import { ABOUT, pickDefaultModel } from '../cloudProviders'
 import { errorMessage } from '../hooks/useSettings'
 import { t } from '../i18n'
+import { GuideButton } from './SetupGuide'
 import { ExternalLink, Field, Section, Toggle } from './ui'
 
 type Update = (patch: SettingsPatch) => void
@@ -123,9 +124,10 @@ function ProviderSection({
     setError(null)
   }
 
+  const guide = <GuideButton id={id} name={title} />
   if (!consent) {
     return (
-      <Section title={title} description={t(`cloud.about.${id}`)}>
+      <Section title={title} description={t(`cloud.about.${id}`)} guide={guide}>
         {asking ? (
           <ProviderConsent
             id={id}
@@ -150,7 +152,7 @@ function ProviderSection({
 
   const known = models.some((m) => m.id === model)
   return (
-    <Section title={title} description={t(`cloud.about.${id}`)}>
+    <Section title={title} description={t(`cloud.about.${id}`)} guide={guide}>
       {hasKey === false && (
         <Field
           label={t('aiPanel.apiKey')}
@@ -158,7 +160,7 @@ function ProviderSection({
             <Trans
               i18nKey="cloud.getKey"
               values={{ site: keySite, company }}
-              components={{ link: <ExternalLink href={keyLink} /> }}
+              components={{ page: <ExternalLink href={keyLink} /> }}
             />
           }
         >

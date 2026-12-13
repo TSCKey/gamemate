@@ -15,10 +15,10 @@ vi.mock('electron', () => ({
       send: (...args: unknown[]) => win.sent.push(args),
       setBackgroundThrottling: (on: boolean) => (win.throttled = on)
     }
-    setAlwaysOnTop(): void {}
-    setContentProtection(): void {}
-    setPosition(): void {}
-    on(): void {}
+    setAlwaysOnTop = vi.fn()
+    setContentProtection = vi.fn()
+    setPosition = vi.fn()
+    on = vi.fn()
     isVisible = (): boolean => win.visible
     isFocused = (): boolean => win.focused
     show = (): void => void (win.visible = true)
