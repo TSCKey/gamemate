@@ -873,6 +873,10 @@
     },
     "fromStore": "Gli aggiornamenti arrivano dal Microsoft Store."
   },
+  "reportAnswer": {
+    "link": "Segnala questa risposta",
+    "help": "Apre un'e-mail a {{email}} con questa domanda e risposta. Non viene inviato nulla finché non la invii tu."
+  },
   "aiNotice": {
     "text": "Le risposte e i commenti sono scritti da modelli di IA: uno che funziona sul tuo PC, oppure un'IA online se ne attivi una. Possono essere sbagliati e non provengono dai creatori dei tuoi giochi."
   },

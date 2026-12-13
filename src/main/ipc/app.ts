@@ -7,6 +7,8 @@ import { stopEngine } from '../ai/llamaEngine'
 import { stopPaddle } from '../ocr/paddle'
 import { removeAllLocalModels } from '../ai/localModels'
 import { allowedLink } from '../system/links'
+import { reportUrl } from '../../shared/report'
+import { APP_VERSION } from '../../shared/version'
 import { deleteLogs, logFolder } from '../system/log'
 import { clearEvents, getObserverState, setPaused } from '../companion/observer'
 import { hideOverlay, setOverlayHeight, takePendingScreenshot } from '../windows/overlay'
@@ -54,6 +56,17 @@ export function registerAppHandlers(
   // can't open arbitrary programs or sites.
   handle('app:open-source', (_event, url: unknown) => {
     if (typeof url === 'string' && allowedLink(url)) shell.openExternal(url)
+  })
+  // The address is built here, so a page can only write to GameMate's own email.
+  handle('app:report-answer', (_event, report: unknown) => {
+    const r = (typeof report === 'object' && report !== null ? report : {}) as Record<
+      string,
+      unknown
+    >
+    const text = (value: unknown): string => (typeof value === 'string' ? value : '')
+    return shell.openExternal(
+      reportUrl({ question: text(r.question), answer: text(r.answer), ai: text(r.ai) }, APP_VERSION)
+    )
   })
 
   handle('updates:state', () => updateState())

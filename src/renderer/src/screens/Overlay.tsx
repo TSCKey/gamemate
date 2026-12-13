@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ChatMessage } from '../../../preload/index.d'
 import RecipeCard from '../components/RecipeCard'
+import ReportLink from '../components/ReportLink'
 import Pictures from '../components/Pictures'
 import SearchSuggestions from '../components/SearchSuggestions'
 import Sources from '../components/Sources'
@@ -288,6 +289,12 @@ function Overlay(): React.JSX.Element {
                 {engine !== 'auto' && lastAnswer.answeredBy?.reason && (
                   <AnsweredByLabel by={lastAnswer.answeredBy} />
                 )}
+                {/* The in-game window stays above all others, so it closes for the email. */}
+                <ReportLink
+                  question={lastQuestion?.content ?? ''}
+                  answer={lastAnswer}
+                  onOpened={hide}
+                />
               </div>
             )}
             {!thinking && voiceNotice && (

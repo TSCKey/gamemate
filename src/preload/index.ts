@@ -58,6 +58,7 @@ const api: Api = {
     models: (id) => ipcRenderer.invoke('providers:models', id)
   },
   openSource: (url) => ipcRenderer.invoke('app:open-source', url),
+  reportAnswer: (report) => ipcRenderer.invoke('app:report-answer', report),
   deleteData: () => ipcRenderer.invoke('app:delete-data'),
   clearOfficialCache: () => ipcRenderer.invoke('official:clear-cache'),
   openLogs: () => ipcRenderer.invoke('app:open-logs'),

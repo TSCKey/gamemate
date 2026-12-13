@@ -869,6 +869,10 @@
     },
     "fromStore": "Updates kommen aus dem Microsoft Store."
   },
+  "reportAnswer": {
+    "link": "Diese Antwort melden",
+    "help": "Öffnet eine E-Mail an {{email}} mit dieser Frage und Antwort. Nichts wird gesendet, bis du sie abschickst."
+  },
   "aiNotice": {
     "text": "Antworten und Kommentare schreiben KI-Modelle: eines, das auf deinem PC läuft, oder eine Online-KI, wenn du eine einschaltest. Sie können falsch sein und stammen nicht von den Herstellern deiner Spiele."
   },

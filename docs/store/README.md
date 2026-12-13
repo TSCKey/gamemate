@@ -39,8 +39,9 @@ the Microsoft Store Policies, so check the current text before submitting.
 - **Updates through the Store:** a Store app doesn't update itself. GameMate's updater is off in
   the package.
 - **Restricted capabilities** need a reason in Partner Center (certification-notes.md has it).
-- **Generative AI** (11.16 as given in the task; not verified against the current policy text):
-  the app says answers come from AI and can be wrong (first-run screen and Settings → AI &
+- **Live generative AI** (11.16, read in version 7.20 of the policies): disclose it in the listing
+  ("Good to know") and in Partner Center, and let users report content to the developer ("Report
+  this answer" under every answer; act on the reports). The app says answers come from AI and can be wrong (first-run screen and Settings → AI &
   online), and IARC is told about the AI chat.
 - **Children's data** (10.5.8 as given in the task; not verified): GameMate is 16+ (or younger
   with a guardian's permission), not made for children, and its provider receives no data.
@@ -147,9 +148,9 @@ To try a test package on this PC (Developer Mode is on here):
 - **The privacy summary on the first-run screen** says update checks ask GitHub, which the Store
   version doesn't do. The Privacy Policy is correct for both versions.
 - **AI safety:** GameMate filters nothing in the local model's output and sends no
-  `safetySettings` to Gemini (Google's defaults apply). There's no "report this answer" button.
-  Possible fixes, each a product decision and not done here: send explicit Gemini safety
-  settings; add a short safety rule to the system prompts; add a report link in the chat.
+  `safetySettings` to Gemini (Google's defaults apply). Companion comments
+  have no report link of their own. Possible fixes, each a product decision and not done here: send
+  explicit Gemini safety settings; add a short safety rule to the system prompts.
 - **Translations:** the new AI notice, "Updates come from the Microsoft Store." and the
   legal-text changes in German, French, Arabic, Spanish, Portuguese, Italian and Hindi were
   written without a native speaker's review.

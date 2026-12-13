@@ -2,13 +2,22 @@ import type { ChatMessage as Message } from '../../../preload/index.d'
 import AnsweredByLabel from './AnsweredByLabel'
 import Pictures from './Pictures'
 import RecipeCard from './RecipeCard'
+import ReportLink from './ReportLink'
 import SearchSuggestions from './SearchSuggestions'
 import Sources from './Sources'
 import { t } from '../i18n'
 
 // One chat bubble. The text sets its own direction, so an Arabic answer reads right to left in an
-// English window and the other way round.
-function ChatBubble({ message, onAuto }: { message: Message; onAuto: boolean }): React.JSX.Element {
+// English window and the other way round. `question` is what an answer answers.
+function ChatBubble({
+  message,
+  question = '',
+  onAuto
+}: {
+  message: Message
+  question?: string
+  onAuto: boolean
+}): React.JSX.Element {
   return (
     <div className={`bubble bubble-${message.role}`}>
       {message.images?.map((img, j) => (
@@ -29,6 +38,7 @@ function ChatBubble({ message, onAuto }: { message: Message; onAuto: boolean }):
       {message.answeredBy && (onAuto || message.answeredBy.reason) && (
         <AnsweredByLabel by={message.answeredBy} />
       )}
+      {message.role === 'assistant' && <ReportLink question={question} answer={message} />}
     </div>
   )
 }

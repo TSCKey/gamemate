@@ -1339,6 +1339,24 @@ html.is-overlay body {
   white-space: normal;
 }
 
+/* Under every answer: report it by email */
+
+.report-link {
+  display: block;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  font-size: 11.5px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.report-link:hover {
+  color: var(--text-2);
+}
+
 /* Dropdown menus (top bar and the model picker under the question box) */
 
 .dropdown {

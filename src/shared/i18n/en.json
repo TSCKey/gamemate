@@ -869,6 +869,10 @@
     },
     "fromStore": "Updates come from the Microsoft Store."
   },
+  "reportAnswer": {
+    "link": "Report this answer",
+    "help": "Opens an email to {{email}} with this question and answer. Nothing is sent until you send it."
+  },
   "aiNotice": {
     "text": "Answers and comments are written by AI models: one that runs on your PC, or an online AI if you turn one on. They can be wrong, and they don't come from the makers of your games."
   },

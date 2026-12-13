@@ -48,7 +48,7 @@ Private by default
 No account, no advertising, no analytics. Features that send anything to other services are off until you turn them on, and Delete my data removes everything GameMate stored on your PC.
 
 Good to know
-• Answers are written by AI models and can be wrong. They don't come from the makers of your games.
+• GameMate uses live generative AI: answers are written by AI models and can be wrong. They don't come from the makers of your games. Report a bad one with "Report this answer" below it.
 • The in-game window appears over games in windowed or borderless mode. Windows doesn't let other apps draw over exclusive fullscreen.
 • Some competitive online games don't allow outside help during matches. Check your game's rules.
 • GameMate is free and open source under the GNU General Public License v3.
