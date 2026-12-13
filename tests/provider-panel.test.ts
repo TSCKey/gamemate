@@ -73,8 +73,10 @@ describe('the online AIs in Settings', () => {
       )
     )
     const order = /<ol class="provider-order">([\s\S]*?)<\/ol>/.exec(html)?.[1] ?? ''
-    const names = [...order.matchAll(/<li><span>([^<]+)/g)].map((m) => m[1])
-    expect(names).toEqual(['OpenRouter', 'Google Gemini', 'On this PC (Qwen)'])
+    const names = [...order.matchAll(/<li><span>(.+?)<\/span>/g)].map((m) =>
+      m[1].replaceAll('<!-- -->', '')
+    )
+    expect(names).toEqual(['1. OpenRouter', '2. Google Gemini', '3. On this PC (Qwen)'])
     expect(order).toMatch(/disabled=""[^>]*aria-label="Move OpenRouter up"/)
     expect(order).toMatch(/disabled=""[^>]*aria-label="Move Gemini down"/)
   })

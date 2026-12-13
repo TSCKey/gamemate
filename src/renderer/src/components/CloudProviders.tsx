@@ -253,7 +253,9 @@ export function ProviderOrder({
       <ol className="provider-order">
         {ready.map((id, i) => (
           <li key={id}>
-            <span>{ABOUT[id].title}</span>
+            <span>
+              {i + 1}. {ABOUT[id].title}
+            </span>
             <button
               type="button"
               className="icon-button"
@@ -277,7 +279,9 @@ export function ProviderOrder({
           </li>
         ))}
         <li>
-          <span>{t('aiPanel.onThisPc', { name: localName })}</span>
+          <span>
+            {ready.length + 1}. {t('aiPanel.onThisPc', { name: localName })}
+          </span>
         </li>
       </ol>
     </Field>

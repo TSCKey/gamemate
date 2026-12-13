@@ -46,7 +46,7 @@
 
 ### Task 3: Ordered fallback
 
-**Files:** Modify `engines.ts`, `ipc/assistant.ts`, `ipc/models.ts`, `ollamaClient.ts`, `geis/adapters/modelLook.ts`; create `src/main/ai/fallback.ts`, `tests/engine-chain.test.ts`.
+**Files:** Modify `engines.ts`, `ipc/assistant.ts`, `ipc/models.ts`, `ollamaClient.ts`, `geis/adapters/modelLook.ts`; create `src/main/ai/engines.ts`, `tests/engine-chain.test.ts`.
 
 **Produces:** `routeQuestion(question, hasImages, messages): Route` with `fallbacks: LlmEngine[]`; `engineFor(job, needs?)`; `askInOrder(route, ask, { signal, onRetry })`.
 
