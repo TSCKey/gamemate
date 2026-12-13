@@ -1,14 +1,9 @@
 # GameMate support
 
-Draft of the public support page (the Store listing's support link). Publish it as described in
-`docs/store/README.md` under "Public pages".
-
----
-
 ## Getting help
 
-- **Questions and problems:** open an issue on GameMate's GitHub page (Issues → New issue → Bug
-  report), or email **TSCKey1@outlook.com**.
+- **Questions and problems:** open an issue on
+  [GameMate's GitHub page](https://github.com/TSCKey/gamemate/issues) (New issue → Bug report), or email **TSCKey1@outlook.com**.
 - **Security problems:** email TSCKey1@outlook.com, not a public issue.
 - Please say which GameMate version you use (Settings → About GameMate) and which AI answered
   ("On this PC", Ollama or an online AI).
