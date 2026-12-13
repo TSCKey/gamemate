@@ -99,6 +99,8 @@ export interface Settings {
   model: string
   // Whether the floating window sends a screenshot of the screen with each question.
   overlayScreenshot: boolean
+  // Answers to questions asked with the shortcuts are only read aloud: no window over the game.
+  answersAloudOnly: boolean
   companionMode: CompanionMode
   commentaryFrequency: CommentaryFrequency
   commentaryIntensity: ReactionIntensity

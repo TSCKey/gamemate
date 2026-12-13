@@ -18,6 +18,7 @@ By default everything runs **on your own computer**. GameMate comes with its own
 - **Real Minecraft recipes.** Ask "How do I craft a bookshelf?" and GameMate looks up the actual recipe and shows it as a crafting grid, instead of guessing. It uses the newest Minecraft, or your modpack's version.
 - **Always-on companion (optional).** Turn on Commentary mode and GameMate watches your game, reacting like a friend beside you: kills and deaths it can see on screen, rounds won and lost, objectives, danger and great finds. You decide how chatty it is and how it sounds.
 - **Talk to it.** Press **Alt + V** and ask your question out loud, in your language. GameMate can read its answers and comments aloud, too. Speech recognition and the voice both run on your PC.
+- **Just listen, if you like.** Turn on **Read answers aloud only** and nothing covers your game: ask with the shortcut and hear the answer.
 - **Ask about your screen.** Attach a screenshot of your game window or your whole screen and ask "What is this creature?" or "What should I do next?". GameMate picks your Minecraft window automatically when it's open.
 - **Download and play.** No other installs: GameMate downloads its AI with one click the first time you open it. Choose from three models, from fast to best, or use your Ollama models.
 - **Nothing left running.** GameMate's AI starts when you ask something, frees your graphics card and memory 30 seconds after you last used it (you can choose a longer wait), and stops completely when GameMate quits.
@@ -56,6 +57,7 @@ Already use Ollama? Click **I use Ollama** instead, or switch any time in **⚙ 
 - Asked the wrong thing, or the answer is taking too long? Click **■** while GameMate is answering. It stops, and your question goes back into the box so you can fix it.
 - Follow-up questions continue the same conversation. Click **✕** to start a new one. The conversation starts fresh by itself if you haven't used GameMate for 10 minutes.
 - Drag the 🎮 icon to move the window.
+- Don't want a window over your game? Turn on **Read answers aloud only** in **⚙ Settings → General**. With the voice shortcut (**Alt + V**) you hear a sound, ask, and hear the answer; no window opens. With **Alt + Space** the window closes when you press **Enter**, and the answer is read aloud. Press either shortcut again to stop the reading. The next time you open the window within 10 minutes, the answer is there with its sources and pictures. It needs a downloaded voice (**⚙ Settings → Voice**); when GameMate can't read aloud, the window opens and says why.
 - Prefer other keys? Click **Change** next to **Shortcut** (or **Voice shortcut**) in **⚙ Settings → General** and press the keys you want, for example **Ctrl + Shift + G** or **F9**. Shortcuts need Alt, the Windows key or Ctrl + Shift (or be an F key), so they don't get in the way of typing in other apps.
 - For the window to appear over your game, set the game to **windowed** or **borderless/windowed fullscreen**. Windows doesn't let other apps draw over exclusive fullscreen.
 
@@ -100,7 +102,7 @@ Click the companion mode at the top of the chat window (for example **On-demand 
 
 ### AI models
 
-Open **⚙ Settings → Models** to choose the AI that runs on your PC:
+Open **⚙ Settings → Models** to choose the AI that runs on your PC. Not sure how to set one up? The **?** beside each AI, here and in **AI & online**, opens a short guide with the steps and the cost.
 
 | Model                  | Download | Good for                                                     |
 | ---------------------- | -------- | ------------------------------------------------------------ |

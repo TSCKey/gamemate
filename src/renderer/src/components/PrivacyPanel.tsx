@@ -232,7 +232,7 @@ function PrivacyPanel({
           <li>
             <Trans
               i18nKey="privacyPanel.wikiLicenses"
-              components={{ b: <strong />, link: <ExternalLink href={LINKS.wikiDisclaimer} /> }}
+              components={{ b: <strong />, page: <ExternalLink href={LINKS.wikiDisclaimer} /> }}
             />
           </li>
         </ul>

@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import type {
   AppInfo,
   Settings,
@@ -10,6 +9,7 @@ import type {
 import { SUPERTONIC_VOICES, VOICE_ENGINES } from '../../../shared/types'
 import { VOICE_NAMES, kokoroHasOneVoice, voiceHint } from '../voice/voiceHint'
 import { speak } from '../voice/speak'
+import { useSpeechModels } from '../hooks/useSpeechModels'
 import { Field, Section, Slider, Toggle } from './ui'
 import { t } from '../i18n'
 import { languageInfo } from '../../../shared/languages'
@@ -100,12 +100,7 @@ function VoicePanel({
   update: (patch: Partial<Settings>) => void
   appInfo: AppInfo | null
 }): React.JSX.Element {
-  const [models, setModels] = useState<SpeechModelStatus[]>([])
-
-  useEffect(() => {
-    window.api.voice.models().then(setModels)
-    return window.api.voice.onModels(setModels)
-  }, [])
+  const models = useSpeechModels()
 
   const listen = models.filter((m) => m.kind === 'listen')
   const selected = models.find((m) => m.id === settings.speechModel)

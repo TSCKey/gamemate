@@ -92,6 +92,7 @@ const DEFAULTS: Settings = {
   freeModelsAfter: DEFAULT_FREE_MODELS_AFTER,
   model: '',
   overlayScreenshot: true,
+  answersAloudOnly: false,
   // Watching the screen is opt-in.
   companionMode: 'on-demand',
   commentaryFrequency: 'normal',
@@ -299,6 +300,7 @@ export function updateSettings(patch: unknown): Settings {
   if (isFreeModelsAfter(p.freeModelsAfter)) next.freeModelsAfter = p.freeModelsAfter
   if (typeof p.model === 'string') next.model = p.model.slice(0, 200)
   if (typeof p.overlayScreenshot === 'boolean') next.overlayScreenshot = p.overlayScreenshot
+  if (typeof p.answersAloudOnly === 'boolean') next.answersAloudOnly = p.answersAloudOnly
   if (COMPANION_MODES.includes(p.companionMode as CompanionMode)) {
     next.companionMode = p.companionMode as CompanionMode
   }

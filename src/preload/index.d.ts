@@ -33,6 +33,17 @@ export type * from '../shared/types'
 export type * from '../shared/providers'
 export type { Box, SilksongMeasure }
 
+export interface SpeakOptions {
+  // 'noVoice' comes back the first time nothing is said because no voice is downloaded.
+  notice?: boolean
+  // A sample of this Kokoro voice, without choosing it.
+  kokoroVoice?: string
+  // An answer that is only read aloud: the shortcut stops it.
+  answer?: boolean
+  // A companion comment: not spoken over such an answer.
+  comment?: boolean
+}
+
 export interface Api {
   listModels: () => Promise<ModelInfo[]>
   // onText receives the answer so far while it is written (empty when it starts over).
@@ -131,11 +142,7 @@ export interface Api {
   voice: {
     models: () => Promise<SpeechModelStatus[]>
     // Speaks with the voice, volume and speed from settings, replacing anything still playing.
-    // With notice, 'noVoice' the first time nothing is said because no voice is downloaded.
-    speak: (
-      text: string,
-      options?: { notice?: boolean; kokoroVoice?: string }
-    ) => Promise<'noVoice' | undefined>
+    speak: (text: string, options?: SpeakOptions) => Promise<'noVoice' | undefined>
     stop: () => Promise<void>
     download: (id: SpeechModelId) => Promise<void>
     remove: (id: SpeechModelId) => Promise<void>
@@ -155,8 +162,8 @@ export interface Api {
     onShow: (callback: (text: string) => void) => () => void
     // The pop-up's page is listening for comments and sentences.
     ready: () => Promise<void>
-    // The natural voice finished (or was stopped) saying the latest sentence.
-    doneSpeaking: () => Promise<void>
+    // The natural voice finished (or was stopped) saying the latest sentence, or failed.
+    doneSpeaking: (failed: boolean) => Promise<void>
   }
   // For the pop-up window, which streams the game window and measures it for the companion.
   screen: {
@@ -170,6 +177,8 @@ export interface Api {
   }
   overlay: {
     hide: () => Promise<void>
+    // Opens the window from a question asked without it, when it can't go on without the window.
+    show: () => Promise<void>
     setHeight: (height: number) => Promise<void>
     takeScreenshot: () => Promise<Screenshot | null>
     // Starts loading the AI model, once the player begins a question.
@@ -178,6 +187,10 @@ export interface Api {
     onShown: (callback: (listen: boolean) => void) => () => void
     // The voice shortcut was pressed while the window was already open.
     onListen: (callback: () => void) => () => void
+    // The voice shortcut, with answers only read aloud: listen without opening the window.
+    onListenQuietly: (callback: () => void) => () => void
+    // The window opened because the voice failed while reading the answer aloud.
+    onUnheard: (callback: () => void) => () => void
   }
 }
 

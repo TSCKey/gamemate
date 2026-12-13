@@ -4,16 +4,22 @@ import { useState } from 'react'
 export function Section({
   title,
   description,
+  guide,
   children
 }: {
   title: string
   description?: React.ReactNode
+  // The ? that opens a setup guide, beside the title.
+  guide?: React.ReactNode
   children: React.ReactNode
 }): React.JSX.Element {
   return (
     <section className="card">
       <header className="card-header">
-        <h3>{title}</h3>
+        <div className="card-title">
+          <h3>{title}</h3>
+          {guide}
+        </div>
         {description && <p>{description}</p>}
       </header>
       <div className="card-body">{children}</div>

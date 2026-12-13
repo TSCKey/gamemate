@@ -17,7 +17,8 @@ vi.mock('../src/main/system/settings', () => ({
 }))
 
 const sayInToast = vi.hoisted(() => vi.fn(() => true))
-vi.mock('../src/main/windows/toast', () => ({ sayInToast, hushToast: () => {} }))
+const hushToast = vi.hoisted(() => vi.fn())
+vi.mock('../src/main/windows/toast', () => ({ sayInToast, hushToast }))
 
 const installed = vi.hoisted(() => new Set<string>())
 vi.mock('../src/main/voice/voiceModels', () => ({
@@ -30,6 +31,7 @@ vi.mock('../src/main/voice/voiceModels', () => ({
 
 const { registerVoiceHandlers } = await import('../src/main/ipc/voice')
 registerVoiceHandlers()
+const aloud = await import('../src/main/voice/aloud')
 const speak = (text: string, options?: unknown): unknown =>
   handlers.get('voice:speak')?.({}, text, options)
 
@@ -141,6 +143,46 @@ describe('reading aloud', () => {
     expect(current.settings.voiceNoticeShown).toBe(false)
     installed.clear()
     expect(await speak('Guter Schuss!', { notice: true })).toBe('noVoice')
+  })
+
+  it('is stopped by the shortcut only while it reads an answer', async () => {
+    hushToast.mockClear()
+    await speak('Nice shot!', { comment: true })
+    expect(aloud.stopReadingAnswer()).toBe(false)
+    expect(hushToast).not.toHaveBeenCalled()
+    await speak('Use torches.', { answer: true })
+    expect(aloud.stopReadingAnswer()).toBe(true)
+    expect(hushToast).toHaveBeenCalledOnce()
+    expect(aloud.stopReadingAnswer()).toBe(false)
+  })
+
+  it('doesn’t speak comments over an answer', async () => {
+    await speak('Use torches.', { answer: true })
+    sayInToast.mockClear()
+    await speak('Nice shot!', { comment: true, notice: true })
+    expect(sayInToast).not.toHaveBeenCalled()
+    aloud.readingDone(false)
+    await speak('Nice shot!', { comment: true })
+    expect(sayInToast).toHaveBeenCalledOnce()
+  })
+
+  it('knows when an answer wasn’t heard because the voice failed', async () => {
+    await speak('Use torches.', { answer: true })
+    expect(aloud.readingDone(true)).toBe(true)
+    await speak('Use torches.', { answer: true })
+    expect(aloud.readingDone(false)).toBe(false)
+    await speak('Nice shot!', { comment: true })
+    expect(aloud.readingDone(true)).toBe(false)
+  })
+
+  it('can’t be heard without a voice for the language, or at volume 0', () => {
+    const can = (more: Partial<Settings>): boolean =>
+      aloud.canReadAloud({ ...current.settings, ...more } as Settings)
+    expect(can({})).toBe(true)
+    expect(can({ voiceVolume: 0 })).toBe(false)
+    expect(can({ voiceEngine: 'kokoro' })).toBe(false)
+    installed.clear()
+    expect(can({})).toBe(false)
   })
 
   it('has no Windows voices to list or add any more', () => {

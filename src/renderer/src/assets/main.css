@@ -743,7 +743,42 @@ kbd {
   font-weight: 700;
 }
 
-.card-header p {
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.guide-button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 50%;
+}
+
+.setup-guide {
+  line-height: 1.5;
+}
+
+.setup-guide ol {
+  margin: 12px 0;
+  padding-inline-start: 22px;
+  list-style: decimal;
+}
+
+.setup-guide li {
+  margin: 8px 0;
+}
+
+.setup-guide dt {
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.card-header > p {
   margin-top: 2px;
   font-size: 13px;
   color: var(--text-2);

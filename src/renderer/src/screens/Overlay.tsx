@@ -11,8 +11,11 @@ import { answering } from '../hooks/answering'
 import { isCloudProvider, PROVIDERS } from '../../../shared/providers'
 import { localModelInfo, useLocalModels } from '../hooks/useLocalModels'
 import { useGames } from '../hooks/useGames'
-import { speakOrNotice, stopSpeaking } from '../voice/speak'
-import { useVoiceInput } from '../voice/useVoiceInput'
+import { speak, speakOrNotice, stopSpeaking } from '../voice/speak'
+import { aloudProblem } from '../voice/aloudProblem'
+import { playCue, type Cue } from '../voice/cues'
+import { useSpeechModels } from '../hooks/useSpeechModels'
+import { useVoiceInput, type VoiceEvent } from '../voice/useVoiceInput'
 import { t, useAppLanguage } from '../i18n'
 import { withLatestScreenshotOnly } from '../../../shared/chat'
 
@@ -36,6 +39,8 @@ function Overlay(): React.JSX.Element {
   const [error, setError] = useState<string | null>(null)
   // Told once: the answer wasn't read aloud because no voice is downloaded.
   const [voiceNotice, setVoiceNotice] = useState(false)
+  // The answer should have been read aloud, but the voice failed.
+  const [unheard, setUnheard] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const lastActivity = useRef(0)
@@ -47,6 +52,14 @@ function Overlay(): React.JSX.Element {
     warmed.current = true
     window.api.overlay.warmUp()
   }
+
+  // Answers are only read aloud: the window hides for them, unless they couldn't be heard.
+  const speechModels = useSpeechModels()
+  const wantsAloud = settings?.answersAloudOnly ?? false
+  const cantHear = settings && wantsAloud ? aloudProblem(settings, speechModels) : null
+  const aloudOnly = wantsAloud && speechModels.length > 0 && !cantHear
+  const cue = (sound: Cue): Promise<void> =>
+    playCue(sound, settings?.voiceVolume ?? 1).catch((e) => console.error('No sound', e))
 
   const engine = settings?.answersEngine ?? 'local'
   const local = settings ? localModelInfo(settings, localModels, models) : null
@@ -60,15 +73,20 @@ function Overlay(): React.JSX.Element {
   const lastAnswer = history.at(-1)?.role === 'assistant' ? history.at(-1) : undefined
   const answeredBy = lastAnswer?.answeredBy
   const listenRef = useRef<() => void>(() => {})
+  const listenQuietlyRef = useRef<() => void>(() => {})
+
+  const freshen = (): void => {
+    warmed.current = false
+    if (Date.now() - lastActivity.current > FRESH_CONVERSATION_MS) {
+      setHistory([])
+      setError(null)
+    }
+  }
 
   useEffect(
     () =>
       window.api.overlay.onShown((listen) => {
-        warmed.current = false
-        if (Date.now() - lastActivity.current > FRESH_CONVERSATION_MS) {
-          setHistory([])
-          setError(null)
-        }
+        freshen()
         inputRef.current?.focus()
         inputRef.current?.select()
         if (listen) listenRef.current()
@@ -77,6 +95,8 @@ function Overlay(): React.JSX.Element {
   )
 
   useEffect(() => window.api.overlay.onListen(() => listenRef.current()), [])
+  useEffect(() => window.api.overlay.onListenQuietly(() => listenQuietlyRef.current()), [])
+  useEffect(() => window.api.overlay.onUnheard(() => setUnheard(true)), [])
 
   // Grow and shrink the window with its content.
   useLayoutEffect(() => {
@@ -100,8 +120,10 @@ function Overlay(): React.JSX.Element {
     asking.current = mine
     setError(null)
     setVoiceNotice(false)
+    setUnheard(false)
     setThinking(true)
     lastActivity.current = Date.now()
+    if (aloudOnly) window.api.overlay.hide()
     try {
       // The screenshot was taken when the shortcut was pressed, so it shows the game.
       const shot = useScreenshot ? await window.api.overlay.takeScreenshot() : null
@@ -117,11 +139,15 @@ function Overlay(): React.JSX.Element {
       if (asking.current !== mine) return
       setHistory([...next, reply])
       const say = settings?.speakAnswers
-      if (settings && (say === 'always' || (say === 'voice' && byVoice))) {
+      if (aloudOnly) speak(reply.content, { answer: true })
+      else if (settings && (say === 'always' || (say === 'voice' && byVoice))) {
         speakOrNotice(reply.content).then((notice) => notice && setVoiceNotice(true))
       }
     } catch (e) {
-      if (asking.current === mine) setError(errorMessage(e))
+      if (asking.current === mine) {
+        setError(errorMessage(e))
+        if (aloudOnly) speak(errorMessage(e), { answer: true })
+      }
     } finally {
       if (asking.current === mine) {
         asking.current = null
@@ -146,13 +172,32 @@ function Overlay(): React.JSX.Element {
   }
 
   // Spoken questions are sent as soon as they're transcribed.
-  const voice = useVoiceInput(settings, (text) => send(text, true))
+  // With answers only read aloud, sounds and the voice say what the window would show.
+  const onVoice = (event: VoiceEvent): void | Promise<void> => {
+    if (!aloudOnly) return
+    if (event.type === 'failed') return speak(event.message, { answer: true })
+    return cue(event.type === 'nothing' ? 'stopped' : event.type)
+  }
+  const voice = useVoiceInput(settings, (text) => send(text, true), onVoice)
   const listen = (): void => {
     warmUp()
     voice.toggle()
   }
+  // The voice shortcut without the window: asks, or stops what is going on.
+  const listenQuietly = (): void => {
+    if (thinking) {
+      stop()
+      cue('stopped')
+      return
+    }
+    freshen()
+    // The window says what is missing: an AI model, or one that understands speech.
+    if (!model || !voice.ready) window.api.overlay.show()
+    if (model) listen()
+  }
   useEffect(() => {
     listenRef.current = listen
+    listenQuietlyRef.current = listenQuietly
   })
 
   const hide = (): void => {
@@ -262,7 +307,7 @@ function Overlay(): React.JSX.Element {
           )}
         </div>
 
-        {(lastQuestion || thinking || error || voice.error) && (
+        {(lastQuestion || thinking || error || voice.error || cantHear) && (
           <div className="overlay-body">
             {lastQuestion && (
               <div className="overlay-question" dir="auto">
@@ -297,8 +342,11 @@ function Overlay(): React.JSX.Element {
                 />
               </div>
             )}
-            {!thinking && voiceNotice && (
+            {!thinking && voiceNotice && !cantHear && (
               <div className="overlay-notice">{t('voiceNotice.downloadInSettings')}</div>
+            )}
+            {!thinking && (cantHear || unheard) && (
+              <div className="overlay-notice">{cantHear ?? t('voiceNotice.voiceFailed')}</div>
             )}
             {(error || voice.error) && <div className="overlay-error">{error ?? voice.error}</div>}
           </div>

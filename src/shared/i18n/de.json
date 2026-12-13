@@ -195,7 +195,9 @@
     "chatScreenshotHelp": "Im Chatfenster ist 📷 in jedem neuen Chat eingeschaltet.",
     "whatsNew": "Was ist neu",
     "whatsNewHelp": "Was sich in jeder Version von GameMate geändert hat.",
-    "showWhatsNew": "Anzeigen"
+    "showWhatsNew": "Anzeigen",
+    "answersAloudOnly": "Antworten nur vorlesen",
+    "answersAloudOnlyHelp": "Nichts verdeckt dein Spiel. Nach dem Sprach-Tastenkürzel hörst du einen Ton, fragst und hörst die Antwort. Nach dem normalen Tastenkürzel schließt sich das Fenster, sobald du Enter drückst. Drücke ein Tastenkürzel erneut, um das Vorlesen zu stoppen. Wenn du das Fenster das nächste Mal öffnest, steht die Antwort dort."
   },
   "modelMenu": {
     "builtInAi": "Integrierte KI",
@@ -311,7 +313,7 @@
     },
     "aLogOfWhatGamemate": "Ein Protokoll dessen, was GameMate getan hat (etwa die KI gestartet oder nach Updates gesucht), um Probleme zu finden. Es enthält nie deine Fragen oder Antworten und wird nirgendwohin gesendet.",
     "geminiTerms": "<b>Google Gemini:</b> <terms>Gemini-API-Bedingungen</terms> und <privacy>Datenschutzerklärung von Google</privacy>.",
-    "wikiLicenses": "<b>Spiele-Wikis und Modrinth:</b> Der Text jedes Wikis steht unter seiner eigenen Lizenz (angezeigt bei jeder Antwort, die ihn nutzt, zum Beispiel <link>minecraft.wiki</link>), daher verlinken Antworten die Seite. Bilder in Antworten werden von denselben Wikis heruntergeladen und verlinken ihre Seite dort.",
+    "wikiLicenses": "<b>Spiele-Wikis und Modrinth:</b> Der Text jedes Wikis steht unter seiner eigenen Lizenz (angezeigt bei jeder Antwort, die ihn nutzt, zum Beispiel <page>minecraft.wiki</page>), daher verlinken Antworten die Seite. Bilder in Antworten werden von denselben Wikis heruntergeladen und verlinken ihre Seite dort.",
     "thirdPartySoftware": "Software von Drittanbietern",
     "includesThirdPartySoftware": "GameMate enthält Software von Drittanbietern unter deren eigenen Lizenzen, etwa eSpeak NG (GPL-3.0-or-later) für die Aussprache von Kokoro.",
     "openLicenseFolder": "Lizenzordner öffnen",
@@ -829,7 +831,9 @@
     "noVoice": "Es ist keine Stimme heruntergeladen, daher kann GameMate nichts vorlesen.",
     "openVoiceSettings": "Einstellungen → Stimme öffnen",
     "downloadInSettings": "Es ist keine Stimme heruntergeladen, daher kann GameMate nichts vorlesen. Lade unter Einstellungen → Stimme eine herunter.",
-    "dismiss": "Schließen"
+    "dismiss": "Schließen",
+    "volumeIsZero": "Die Lautstärke der Stimme steht auf 0, du würdest GameMate also nicht hören. Erhöhe sie unter Einstellungen → Stimme.",
+    "voiceFailed": "Die Stimme hat diesmal nicht funktioniert, hier ist die Antwort zum Lesen."
   },
   "patchNotes": {
     "title": "Was ist neu in GameMate {{version}}"
@@ -909,7 +913,7 @@
     "turnOn": "{{provider}} einschalten",
     "turnOff": "{{provider}} ausschalten",
     "turnOffHelp": "Löscht deinen Schlüssel. Die Aufgaben gehen zurück an die KI auf diesem PC.",
-    "getKey": "Einen Schlüssel bekommst du auf <link>{{site}}</link>. GameMate prüft ihn bei {{company}}, bevor er gespeichert wird.",
+    "getKey": "Einen Schlüssel bekommst du auf <page>{{site}}</page>. GameMate prüft ihn bei {{company}}, bevor er gespeichert wird.",
     "keyOf": "{{provider}}-API-Schlüssel",
     "modelOf": "{{provider}}-Modell",
     "modelHelp": {
@@ -927,5 +931,55 @@
     "autoHelp": "Automatisch: Schnelle Fragen und Rezepte bleiben auf diesem PC. Screenshots und Fragen, die mehr Nachdenken brauchen (Strategie, Builds, Farmen, Bosse), gehen an {{provider}}. Ist eine KI nicht erreichbar, antwortet die nächste.",
     "companionHelp": "Beobachtet dein Spiel. Mit einer Online-KI werden alle paar Sekunden Screenshots gesendet, was die Limits eines kostenlosen Schlüssels aufbrauchen oder Geld kosten kann.",
     "companionCantSee": "Das Modell, das du für diese KI gewählt hast, kann keine Screenshots sehen, daher kann der Begleiter dein Spiel damit nicht beobachten. Wähle ein anderes Modell oder eine andere KI."
+  },
+  "guides": {
+    "open": "Anleitung: {{name}}",
+    "costTitle": "Kosten",
+    "tipTitle": "Tipp",
+    "what": {
+      "gemini": "Die KI von Google. Sie versteht Screenshots gut, und GameMate kann über sie im Web suchen.",
+      "openai": "Die GPT-Modelle von OpenAI, die auch hinter ChatGPT stecken.",
+      "openrouter": "Ein Konto und ein Schlüssel für Modelle vieler Firmen.",
+      "local": "Die eigene KI von GameMate. Sie läuft auf diesem PC, funktioniert offline, und nichts, was du fragst, verlässt den PC.",
+      "commentary": "Ein kleines Zusatzmodell, das die Kommentare des Begleiters schneller schreibt. Du brauchst es nur, wenn du den Begleiter nutzt.",
+      "killfeed": "Ein kleiner Textleser für den Killfeed von VALORANT und Apex Legends. Deine Grafikkarte bleibt damit frei für das Spiel.",
+      "ollama": "Ein anderes Programm, das KI-Modelle auf deinem PC ausführt. Es lohnt sich nur, wenn du es schon nutzt oder ein Modell möchtest, das GameMate nicht anbietet."
+    },
+    "steps": {
+      "agree": "Drücke „{{setUp}}“, lies, was gesendet wird, setze das Häkchen und drücke „{{turnOn}}“.",
+      "key": "Öffne <page>{{site}}</page>, melde dich an und erstelle einen API-Schlüssel. Kopiere ihn.",
+      "creditNeeded": "Lade auf dieser Website unter „Billing“ Guthaben auf. Ohne Guthaben funktioniert der Schlüssel nicht.",
+      "creditOptional": "Lade für kostenpflichtige Modelle auf dieser Website Guthaben auf. Kostenlose Modelle funktionieren ohne.",
+      "paste": "Füge den Schlüssel hier ein, drücke „{{save}}“ und wähle ein Modell.",
+      "choose": "Wähle oben auf dieser Seite {{provider}} für deine Fragen, den Begleiter oder beides.",
+      "pickLocal": "Wähle ein Modell. Qwen3.5 2B passt für die meisten PCs, 4B am besten ab 6 GB Grafikspeicher, 9B ab 10 GB.",
+      "downloadLocal": "Drücke „{{download}}“ und warte, bis der Download fertig ist. Das ist nur einmal nötig.",
+      "useLocal": "Drücke „{{use}}“, falls dort nicht schon „{{inUse}}“ steht. Stell dann eine Frage im Chat.",
+      "downloadHelper": "Drücke „{{download}}“ und warte, bis der Download fertig ist.",
+      "writeWith": "Prüfe, ob „{{writeWith}}“ eingeschaltet ist.",
+      "commentaryMode": "Öffne Einstellungen → Begleiter und wähle „{{commentary}}“.",
+      "justPlay": "Spiele VALORANT oder Apex Legends. GameMate nutzt den Leser von selbst.",
+      "installOllama": "Installiere Ollama von <page>{{site}}</page> und starte es.",
+      "ollamaModel": "Lade in Ollama ein Modell herunter. Nimm eines, das Bilder sehen kann, wenn du Fragen zu deinem Bildschirm stellen möchtest.",
+      "useOllama": "Schalte hier „{{useOllama}}“ ein und wähle das Modell."
+    },
+    "cost": {
+      "gemini": "Kostenlos innerhalb der Limits von Google. Wenn du bei Google die Abrechnung aktivierst, zahlst du für die Nutzung.",
+      "openai": "Du bezahlst OpenAI für die Nutzung. Ein ChatGPT-Abo enthält sie nicht.",
+      "openrouter": "Du bezahlst OpenRouter für die Nutzung. Kostenlose Modelle kosten nichts, erlauben aber nur eine begrenzte Zahl von Fragen pro Tag.",
+      "local": "Kostenlos. Ein Modell braucht 1,9 bis 6,6 GB Speicherplatz.",
+      "commentary": "Kostenlos. Braucht 0,7 GB Speicherplatz.",
+      "killfeed": "Kostenlos. Braucht 31 MB Speicherplatz.",
+      "ollama": "Kostenlos für Modelle, die auf deinem PC laufen."
+    },
+    "tip": {
+      "gemini": "In der EU/im EWR, in der Schweiz und im Vereinigten Königreich verlangen die Bedingungen von Google einen Schlüssel mit aktivierter Abrechnung.",
+      "openai": "Fang mit einem kleinen Betrag an und lass das automatische Aufladen aus, damit dich die Kosten nicht überraschen.",
+      "openrouter": "Manche kostenlosen Modelle funktionieren hier nicht, weil GameMate nur Firmen zulässt, die deine Daten nicht sammeln.",
+      "local": "Sind die Antworten langsam oder ruckelt dein Spiel? Nimm ein kleineres Modell und lass „{{saveMemory}}“ eingeschaltet.",
+      "commentary": "Es schreibt nur Englisch. In anderen Sprachen schreibt dein Hauptmodell die Kommentare.",
+      "killfeed": "Gib unter Einstellungen → Begleiter deinen Spielernamen ein, damit GameMate weiß, welche Kills deine sind.",
+      "ollama": "Fehlt dein Modell in der Liste? Prüfe, ob Ollama läuft, und drücke dann ↻."
+    }
   }
 }

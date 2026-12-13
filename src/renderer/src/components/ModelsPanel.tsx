@@ -4,6 +4,7 @@ import { Trans } from 'react-i18next'
 import { formatSize, useHelperModel } from '../hooks/useLocalModels'
 import { LINKS } from '../constants'
 import { providerTitle } from '../cloudProviders'
+import { GuideButton } from './SetupGuide'
 import { ExternalLink, Field, Section, Toggle } from './ui'
 import { t } from '../i18n'
 import { FREE_MODELS_AFTER, type FreeModelsAfter } from '../../../shared/idle'
@@ -98,6 +99,7 @@ function KillfeedReader({
     <Section
       title={t('modelsPanel.killfeedReader')}
       description={t('modelsPanel.killfeedReaderIntro')}
+      guide={<GuideButton id="killfeed" name={t('modelsPanel.killfeedReader')} />}
     >
       <HelperModelRow
         model={model}
@@ -137,6 +139,7 @@ function CommentaryWriter({
     <Section
       title={t('modelsPanel.commentaryWriter')}
       description={t('modelsPanel.commentaryWriterIntro')}
+      guide={<GuideButton id="commentary" name={t('modelsPanel.commentaryWriter')} />}
     >
       <HelperModelRow
         model={model}
@@ -208,6 +211,7 @@ function ModelsPanel({
       <Section
         title={t('modelsPanel.aiModelsOnThisPc')}
         description={t('modelsPanel.theyRunOnYourGraphics')}
+        guide={<GuideButton id="local" name={t('modelsPanel.aiModelsOnThisPc')} />}
       >
         {localModels.map((m, i) => (
           <div key={m.id} className="model-row">
@@ -317,7 +321,11 @@ function ModelsPanel({
         />
       )}
 
-      <Section title="Ollama" description={t('modelsPanel.alreadyUseOllamaGamemateCan')}>
+      <Section
+        title="Ollama"
+        description={t('modelsPanel.alreadyUseOllamaGamemateCan')}
+        guide={<GuideButton id="ollama" name="Ollama" />}
+      >
         <Field
           label={t('modelsPanel.useMyOllamaModels')}
           help={t('modelsPanel.ollamaMustBeRunningGamemate')}

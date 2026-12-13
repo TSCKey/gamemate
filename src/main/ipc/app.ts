@@ -11,7 +11,14 @@ import { reportUrl } from '../../shared/report'
 import { APP_VERSION } from '../../shared/version'
 import { deleteLogs, logFolder } from '../system/log'
 import { clearEvents, getObserverState, setPaused } from '../companion/observer'
-import { hideOverlay, setOverlayHeight, takePendingScreenshot } from '../windows/overlay'
+import {
+  hideOverlay,
+  setOverlayHeight,
+  showOverlay,
+  showUnheardAnswer,
+  takePendingScreenshot
+} from '../windows/overlay'
+import { readingDone } from '../voice/aloud'
 import { clearAllKeys } from '../system/secrets'
 import { handle } from '../system/security'
 import { getSettings, resetSettings, updateSettings } from '../system/settings'
@@ -117,6 +124,8 @@ export function registerAppHandlers(
   handle('app:system-language', () => systemLanguage())
 
   handle('overlay:hide', () => hideOverlay())
+  // A question or answer without the window can't go on without it (no voice, no microphone).
+  handle('overlay:show', () => showOverlay())
   handle('overlay:set-height', (_event, height: unknown) => setOverlayHeight(height))
   handle('overlay:take-screenshot', () => takePendingScreenshot())
   // The player started typing (or speaking) a question: load the AI model while they finish.
@@ -125,7 +134,11 @@ export function registerAppHandlers(
   handle('toast:hide', () => hideToast())
   handle('toast:set-height', (_event, height: unknown) => setToastHeight(height))
   handle('toast:ready', () => toastReady())
-  handle('toast:done-speaking', () => toastDoneSpeaking())
+  handle('toast:done-speaking', (_event, failed: unknown) => {
+    toastDoneSpeaking()
+    // The voice failed on an answer the player would only have heard: show it instead.
+    if (readingDone(failed === true)) showUnheardAnswer()
+  })
   // The pop-up window's measurements of the game's screen, and the regions it was asked for.
   // Only that window watches the screen; screenWatch checks what it sends.
   handle('screen:measure', (event, m: unknown) => {

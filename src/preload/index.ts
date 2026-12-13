@@ -123,7 +123,7 @@ const api: Api = {
     setHeight: (height) => ipcRenderer.invoke('toast:set-height', height),
     onShow: (callback) => listen<[string]>('toast:show', callback),
     ready: () => ipcRenderer.invoke('toast:ready'),
-    doneSpeaking: () => ipcRenderer.invoke('toast:done-speaking')
+    doneSpeaking: (failed) => ipcRenderer.invoke('toast:done-speaking', failed)
   },
   screen: {
     onStart: (callback) => listen<[ScreenStart]>('screen:start', callback),
@@ -134,11 +134,14 @@ const api: Api = {
   },
   overlay: {
     hide: () => ipcRenderer.invoke('overlay:hide'),
+    show: () => ipcRenderer.invoke('overlay:show'),
     setHeight: (height) => ipcRenderer.invoke('overlay:set-height', height),
     takeScreenshot: () => ipcRenderer.invoke('overlay:take-screenshot'),
     warmUp: () => ipcRenderer.invoke('overlay:warm-up'),
     onShown: (callback) => listen<[boolean]>('overlay:shown', callback),
-    onListen: (callback) => listen('overlay:listen', callback)
+    onListen: (callback) => listen('overlay:listen', callback),
+    onListenQuietly: (callback) => listen('overlay:listen-quietly', callback),
+    onUnheard: (callback) => listen('overlay:unheard', callback)
   }
 }
 

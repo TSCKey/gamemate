@@ -199,7 +199,9 @@
     "chatScreenshotHelp": "En la ventana del chat, 📷 viene activado en cada chat nuevo.",
     "whatsNew": "Novedades",
     "whatsNewHelp": "Qué ha cambiado en cada versión de GameMate.",
-    "showWhatsNew": "Ver"
+    "showWhatsNew": "Ver",
+    "answersAloudOnly": "Solo leer las respuestas en voz alta",
+    "answersAloudOnlyHelp": "Nada tapa tu juego. Tras el atajo de voz oyes un sonido, preguntas y escuchas la respuesta. Tras el atajo normal, la ventana se cierra al pulsar Intro. Pulsa un atajo otra vez para detener la lectura. La próxima vez que abras la ventana, la respuesta estará ahí."
   },
   "modelMenu": {
     "builtInAi": "IA integrada",
@@ -315,7 +317,7 @@
     },
     "aLogOfWhatGamemate": "Un registro de lo que hizo GameMate (como iniciar la IA o buscar actualizaciones), para encontrar problemas. Nunca contiene tus preguntas ni las respuestas y nunca se envía a ninguna parte.",
     "geminiTerms": "<b>Google Gemini:</b> <terms>condiciones de la API de Gemini</terms> y <privacy>Política de Privacidad de Google</privacy>.",
-    "wikiLicenses": "<b>Wikis de juegos y Modrinth:</b> el texto de cada wiki tiene su propia licencia (se muestra con cada respuesta que lo usa, por ejemplo <link>minecraft.wiki</link>), por eso las respuestas enlazan la página. Las imágenes de las respuestas se descargan de esas mismas wikis y enlazan su página allí.",
+    "wikiLicenses": "<b>Wikis de juegos y Modrinth:</b> el texto de cada wiki tiene su propia licencia (se muestra con cada respuesta que lo usa, por ejemplo <page>minecraft.wiki</page>), por eso las respuestas enlazan la página. Las imágenes de las respuestas se descargan de esas mismas wikis y enlazan su página allí.",
     "thirdPartySoftware": "Software de terceros",
     "includesThirdPartySoftware": "GameMate incluye software de terceros con sus propias licencias, como eSpeak NG (GPL-3.0-or-later) para la pronunciación de Kokoro.",
     "openLicenseFolder": "Abrir la carpeta de licencias",
@@ -833,7 +835,9 @@
     "noVoice": "No hay ninguna voz descargada, así que GameMate no puede leer en voz alta.",
     "openVoiceSettings": "Abrir Ajustes → Voz",
     "downloadInSettings": "No hay ninguna voz descargada, así que GameMate no puede leer en voz alta. Descarga una en Ajustes → Voz.",
-    "dismiss": "Cerrar"
+    "dismiss": "Cerrar",
+    "volumeIsZero": "El volumen de la voz está en 0, así que no oirías a GameMate. Súbelo en Ajustes → Voz.",
+    "voiceFailed": "La voz no ha funcionado esta vez, así que aquí tienes la respuesta para leerla."
   },
   "patchNotes": {
     "title": "Novedades de GameMate {{version}}"
@@ -913,7 +917,7 @@
     "turnOn": "Activar {{provider}}",
     "turnOff": "Desactivar {{provider}}",
     "turnOffHelp": "Borra tu clave. Sus tareas vuelven a la IA de este PC.",
-    "getKey": "Consigue una en <link>{{site}}</link>. GameMate la comprueba con {{company}} antes de guardarla.",
+    "getKey": "Consigue una en <page>{{site}}</page>. GameMate la comprueba con {{company}} antes de guardarla.",
     "keyOf": "Clave de API de {{provider}}",
     "modelOf": "Modelo de {{provider}}",
     "modelHelp": {
@@ -931,5 +935,55 @@
     "autoHelp": "Automático: las preguntas rápidas y las recetas se quedan en este PC; las capturas y las preguntas que requieren pensar más (estrategia, builds, granjas, jefes) van a {{provider}}. Si una IA no está disponible, responde la siguiente.",
     "companionHelp": "Sigue tu partida. Con una IA en línea se envían capturas cada pocos segundos, lo que puede agotar los límites de una clave gratuita o costar dinero.",
     "companionCantSee": "El modelo que elegiste para esta IA no puede ver capturas, así que el compañero no puede seguir tu partida con él. Elige otro modelo u otra IA."
+  },
+  "guides": {
+    "open": "Guía de configuración: {{name}}",
+    "costTitle": "Coste",
+    "tipTitle": "Consejo",
+    "what": {
+      "gemini": "La IA de Google. Entiende bien las capturas de pantalla y GameMate puede buscar en la web con ella.",
+      "openai": "Los modelos GPT de OpenAI, los que usa ChatGPT.",
+      "openrouter": "Una sola cuenta y una sola clave para modelos de muchas empresas.",
+      "local": "La IA propia de GameMate. Funciona en este PC y sin conexión, y nada de lo que preguntas sale del PC.",
+      "commentary": "Un pequeño modelo adicional que escribe más rápido los comentarios del compañero. Solo lo necesitas si usas el compañero.",
+      "killfeed": "Un pequeño lector de texto para el registro de bajas de VALORANT y Apex Legends. Deja tu tarjeta gráfica libre para el juego.",
+      "ollama": "Otro programa que ejecuta modelos de IA en tu PC. Solo merece la pena si ya lo usas o quieres un modelo que GameMate no ofrece."
+    },
+    "steps": {
+      "agree": "Pulsa «{{setUp}}», lee qué se envía, marca la casilla y pulsa «{{turnOn}}».",
+      "key": "Abre <page>{{site}}</page>, inicia sesión y crea una clave de API. Cópiala.",
+      "creditNeeded": "Añade saldo en «Billing» en ese sitio. Sin saldo, la clave no funciona.",
+      "creditOptional": "Para los modelos de pago, añade saldo en ese sitio. Los gratuitos funcionan sin él.",
+      "paste": "Pega la clave aquí, pulsa «{{save}}» y elige un modelo.",
+      "choose": "Arriba en esta página, elige {{provider}} para tus preguntas, el compañero o ambos.",
+      "pickLocal": "Elige un modelo. Qwen3.5 2B va bien en la mayoría de los PC, 4B mejor con 6 GB o más de memoria gráfica, 9B con 10 GB o más.",
+      "downloadLocal": "Pulsa «{{download}}» y espera a que termine. Solo se hace una vez.",
+      "useLocal": "Pulsa «{{use}}», salvo que ya ponga «{{inUse}}». Después pregunta algo en el chat.",
+      "downloadHelper": "Pulsa «{{download}}» y espera a que termine.",
+      "writeWith": "Comprueba que «{{writeWith}}» está activado.",
+      "commentaryMode": "Abre Ajustes → Compañero y elige «{{commentary}}».",
+      "justPlay": "Juega a VALORANT o Apex Legends. GameMate usa el lector por sí solo.",
+      "installOllama": "Instala Ollama desde <page>{{site}}</page> e inícialo.",
+      "ollamaModel": "Descarga un modelo en Ollama. Elige uno que vea imágenes si quieres preguntar por tu pantalla.",
+      "useOllama": "Activa «{{useOllama}}» aquí y elige el modelo."
+    },
+    "cost": {
+      "gemini": "Gratis dentro de los límites de Google. Si activas la facturación en Google, pagas lo que uses.",
+      "openai": "Pagas a OpenAI lo que uses. Una suscripción a ChatGPT no lo incluye.",
+      "openrouter": "Pagas a OpenRouter lo que uses. Los modelos gratuitos no cuestan nada, pero permiten un número limitado de preguntas al día.",
+      "local": "Gratis. Un modelo ocupa de 1,9 a 6,6 GB en el disco.",
+      "commentary": "Gratis. Ocupa 0,7 GB en el disco.",
+      "killfeed": "Gratis. Ocupa 31 MB en el disco.",
+      "ollama": "Gratis con los modelos que funcionan en tu PC."
+    },
+    "tip": {
+      "gemini": "En la UE/EEE, Suiza y el Reino Unido, las condiciones de Google piden una clave con la facturación activada.",
+      "openai": "Empieza con una cantidad pequeña y deja desactivada la recarga automática para que el gasto no te sorprenda.",
+      "openrouter": "Algunos modelos gratuitos no funcionan aquí, porque GameMate solo admite empresas que no recopilan tus datos.",
+      "local": "¿Las respuestas van lentas o el juego da tirones? Usa un modelo más pequeño y deja activado «{{saveMemory}}».",
+      "commentary": "Solo escribe en inglés. En otros idiomas, tu modelo principal escribe los comentarios.",
+      "killfeed": "Escribe tu nombre en el juego en Ajustes → Compañero para que GameMate sepa qué bajas son tuyas.",
+      "ollama": "¿Tu modelo no está en la lista? Comprueba que Ollama está en ejecución y pulsa ↻."
+    }
   }
 }
