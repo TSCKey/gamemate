@@ -106,7 +106,7 @@ Run Microsoft's Windows App Certification Kit (part of the Windows SDK) in a ter
 **as administrator**:
 
 ```powershell
-& "${env:ProgramFiles(x86)}\Windows Kits\10\App Certification Kit\appcert.exe" test -appxpackagepath "$PWD\dist\GameMate-0.6.1.appx" -reportoutputpath "$PWD\dist\wack-report.xml"
+& "${env:ProgramFiles(x86)}\Windows Kits\10\App Certification Kit\appcert.exe" test -appxpackagepath "$PWD\dist\GameMate-0.6.2.appx" -reportoutputpath "$PWD\dist\wack-report.xml"
 ```
 
 The result is "PASSED" or "FAILED" at the top of the report (open the XML in a browser). Partner
@@ -116,7 +116,7 @@ To try a test package on this PC (Developer Mode is on here):
 
 1. `npm run build:store -- --test`
 2. Unpack it with the SDK's makeappx (7-Zip loses a file):
-   `makeappx unpack /p dist\GameMate-0.6.1.appx /d <empty folder> /o`
+   `makeappx unpack /p dist\GameMate-0.6.2.appx /d <empty folder> /o`
 3. Delete `AppxBlockMap.xml` and `[Content_Types].xml` from that folder, then
    `Add-AppxPackage -Register <folder>\AppxManifest.xml`.
 4. Start **Game Mate** from the Start menu. It reads your real `%APPDATA%\gamemate` through

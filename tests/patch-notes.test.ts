@@ -32,7 +32,7 @@ describe('the patch notes', () => {
   it('are bundled with the app in the player’s language', () => {
     const notes = allPatchNotes('de')
     expect(notes[0].version).toBe(version)
-    expect(notes[0].markdown).toContain('Anschlussfragen')
+    expect(notes[0].markdown).toContain('Antworten ohne Fenster')
   })
 })
 
