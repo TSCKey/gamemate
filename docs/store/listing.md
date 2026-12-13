@@ -115,7 +115,7 @@ with real item icons (those pictures come from a game's wiki).
 
 ## Other listing fields
 
-- **Copyright and trademark info:** © 2026 Omar Abulebda. GameMate is free software under the
+- **Copyright and trademark info:** © 2026 TSCKey. GameMate is free software under the
   GNU General Public License v3.0 or later.
 - **Privacy policy URL:** see `docs/store/README.md` (Public pages).
 - **Website / Support contact:** the support page URL (Public pages), or TSCKey1@outlook.com.
