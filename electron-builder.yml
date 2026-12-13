@@ -10,6 +10,8 @@ files:
   - '!scripts/*'
   - '!.github/*'
   - '!licenses/*'
+  # Working folders on a developer's PC (copies of the project among them), never in a release.
+  - '!{.claude,.superpowers,.signpath,dist}/**'
   # GameMate's eSpeak NG build is bundled into the interface (out/renderer) when it's built.
   - '!vendor/*'
   - '!{electron.vite.config,vitest.config}.{js,ts,mjs,cjs,mts}'

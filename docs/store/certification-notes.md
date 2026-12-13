@@ -39,7 +39,7 @@ OPT-IN ONLY: The microphone (Alt + V) and screenshots are off until turned on in
 
 ONLINE AIS ARE OPTIONAL: Google Gemini, OpenAI and OpenRouter need the user's own API key, an age confirmation and consent in Settings > AI & online. No key is provided or needed to test; the local AI handles everything.
 
-AI CONTENT: Answers come from AI models (local, or an online AI if enabled); a notice says they can be wrong and are not from game publishers. Each answer shows which AI wrote it.
+AI CONTENT: Answers come from AI models (local, or an online AI if enabled); a notice says they can be wrong and are not from game publishers. A built-in filter that cannot be turned off blocks sexual content, drugs, slurs, graphic gore and harm in everything an AI writes, and masks swear words. Under every answer, "Report this answer" opens an email to the developer (policy 11.16).
 
 UPDATES: This version is updated by the Store only; it makes no update checks of its own (Settings > About GameMate says so).
 

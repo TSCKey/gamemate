@@ -119,7 +119,10 @@ describe('answers about a modpack', () => {
       { engine, game, webLookup: true, modpackSearch: search },
       question('how do I do the wisp miner ritual')
     )
-    expect(search).toHaveBeenCalledWith('how do I do the wisp miner ritual', undefined)
+    expect(search).toHaveBeenCalledWith(
+      'how do I do the wisp miner ritual',
+      expect.any(AbortSignal)
+    )
     const material = packMessage()
     expect(material).toContain('installed modpack "My Pack"')
     expect(material).toContain('This pack changes some recipes with KubeJS')
@@ -162,7 +165,7 @@ describe('answers about a modpack', () => {
       { engine, game, webLookup: false, modpackSearch: search },
       question('hello')
     )
-    expect(search).toHaveBeenCalledWith('wisp miner ritual', undefined)
+    expect(search).toHaveBeenCalledWith('wisp miner ritual', expect.any(AbortSignal))
     expect(reply.sources?.[0]?.pack?.kind).toBe('ritual')
     const toolReply = seen.messages.at(-1)!.find((m) => m.role === 'tool')!.content
     expect(toolReply).toContain('installed modpack "My Pack"')

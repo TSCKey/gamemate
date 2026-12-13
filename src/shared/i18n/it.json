@@ -700,6 +700,8 @@
       "cantSee": "{{provider}} non può vedere gli screenshot"
     },
     "noAnswer": "Non ho trovato una risposta affidabile a questa domanda.",
+    "blocked": "Non posso aiutarti con questo. Chiedimi qualcosa sul tuo gioco.",
+    "blockedSelfHarm": "Mi dispiace che tu stia passando questo momento. Parla con una persona di fiducia o con una linea di ascolto: findahelpline.com elenca quelle gratuite per paese. Se sei in pericolo adesso, chiama il numero di emergenza.",
     "meant": "Penso che tu intenda {{name}}.",
     "notFound": {
       "name": "Non sono riuscito a trovare “{{name}}”.",
@@ -872,6 +874,10 @@
       "corrupt": "Il download era danneggiato ed è stato eliminato. Riprova."
     },
     "fromStore": "Gli aggiornamenti arrivano dal Microsoft Store."
+  },
+  "reportAnswer": {
+    "link": "Segnala questa risposta",
+    "help": "Apre un'e-mail a {{email}} con questa domanda e risposta. Non viene inviato nulla finché non la invii tu."
   },
   "aiNotice": {
     "text": "Le risposte e i commenti sono scritti da modelli di IA: uno che funziona sul tuo PC, oppure un'IA online se ne attivi una. Possono essere sbagliati e non provengono dai creatori dei tuoi giochi."

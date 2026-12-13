@@ -1,4 +1,5 @@
 import { t } from '../system/i18n'
+import { BlockedError } from './contentFilter'
 import { QuotaError, UnreachableError } from './errors'
 import { requestSignal, throwIfStopped } from './stop'
 // Minimal client for Google's Gemini API (generateContent), used only when the player opts in.
@@ -33,6 +34,7 @@ export interface GeminiRequest {
   systemInstruction?: { parts: { text: string }[] }
   contents: GeminiContent[]
   tools?: ({ functionDeclarations: GeminiFunction[] } | { googleSearch: Record<string, never> })[]
+  safetySettings?: { category: string; threshold: string }[]
   generationConfig?: {
     responseMimeType?: string
     responseSchema?: object
@@ -40,6 +42,17 @@ export interface GeminiRequest {
     thinkingConfig?: { thinkingLevel: 'minimal' | 'low' | 'medium' | 'high' }
   }
 }
+
+// Google's own safety check, set explicitly because its defaults differ between models. Strict,
+// but "dangerous content" one step less: questions about fighting in a game have to get through.
+const SAFETY_SETTINGS = [
+  { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+  { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_LOW_AND_ABOVE' },
+  { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+  { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' }
+]
+// How Gemini says that check stopped it.
+const REFUSED = /^(SAFETY|PROHIBITED_CONTENT|BLOCKLIST|SPII|IMAGE_SAFETY)$/
 
 interface GeminiResponse {
   candidates?: {
@@ -267,13 +280,9 @@ export async function generate(
   onText?: (delta: string) => void
 ): Promise<GeminiContent> {
   if (!/^[\w.-]+$/.test(model)) throw new Error('Invalid Gemini model name.')
+  const body = { ...request, safetySettings: SAFETY_SETTINGS }
   if (!onText) {
-    const data = await call<GeminiResponse>(
-      apiKey,
-      `models/${model}:generateContent`,
-      request,
-      stop
-    )
+    const data = await call<GeminiResponse>(apiKey, `models/${model}:generateContent`, body, stop)
     return contentOf(data, data.candidates?.[0]?.content?.parts)
   }
   // Every part is kept as it came, thought signatures included (Gemini needs them back).
@@ -282,7 +291,7 @@ export async function generate(
   await callStreaming(
     apiKey,
     `models/${model}:streamGenerateContent?alt=sse`,
-    request,
+    body,
     (chunk) => {
       last = chunk
       for (const part of chunk.candidates?.[0]?.content?.parts ?? []) {
@@ -296,8 +305,10 @@ export async function generate(
 }
 
 function contentOf(data: GeminiResponse, parts: GeminiPart[] | undefined): GeminiContent {
+  const reason = data.promptFeedback?.blockReason ?? data.candidates?.[0]?.finishReason
+  // Also when it stopped halfway through an answer.
+  if (reason && REFUSED.test(reason)) throw new BlockedError(`Gemini refused: ${reason}`)
   if (!parts) {
-    const reason = data.promptFeedback?.blockReason ?? data.candidates?.[0]?.finishReason
     throw new Error(t('errors.gemini.noAnswer', { reason: reason ? ` (${reason})` : '' }))
   }
   return { role: 'model', parts }
@@ -368,7 +379,8 @@ export async function searchWeb(
         ]
       }
     ],
-    tools: [{ googleSearch: {} }]
+    tools: [{ googleSearch: {} }],
+    safetySettings: SAFETY_SETTINGS
   } satisfies GeminiRequest).catch((error: unknown) => {
     if (error instanceof QuotaError) searchPausedUntil = error.until
     throw error

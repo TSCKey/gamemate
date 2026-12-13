@@ -218,6 +218,10 @@ Another app may already use that shortcut, for example PowerToys Run. The chat w
 **The GameMate window doesn't show up over my game**
 Switch the game to windowed or borderless fullscreen. In Minecraft, press **F11** to toggle fullscreen.
 
+**GameMate says "I can't help with that"**
+
+Everything the AI writes goes through a filter that blocks sexual content, drugs, slurs, graphic gore and help with hurting people, and replaces swear words with \*\*\*. Questions about fighting, weapons and potions are fine. Questions about drugs are blocked even in games that have them. The filter works with word lists, so it can be wrong: try other words, or report it.
+
 **A recipe looks wrong or is missing**
 GameMate knows the crafting-table recipes of the newest plain Minecraft (or your modpack's Minecraft version). Items that are smelted, brewed, traded or built in the world (such as Nether portals) don't have a crafting recipe. Recipes for items from mods come from your modpack's own files (see **Minecraft modpacks** above); if your pack changes them with scripts, check the recipe viewer in the game (JEI or EMI).
 

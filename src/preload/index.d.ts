@@ -1,5 +1,6 @@
 // The API GameMate's windows get from the preload script. The data types are shared with the
 // main process (src/shared/types.ts).
+import type { AnswerReport } from '../shared/report'
 import type {
   SettingsPatch,
   AppInfo,
@@ -63,6 +64,8 @@ export interface Api {
   }
   // Opens a minecraft.wiki page (or one of GameMate's policy links) in the default browser.
   openSource: (url: string) => Promise<void>
+  // Opens an email draft about an AI answer in the player's mail program; sends nothing.
+  reportAnswer: (report: AnswerReport) => Promise<void>
   // Deletes the key, AI and speech models, companion log and settings stored by GameMate.
   deleteData: () => Promise<void>
   // Forgets the official news and patch notes GameMate saved.

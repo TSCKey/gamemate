@@ -46,9 +46,11 @@ describe('stopping an answer', () => {
       [{ role: 'user', content: 'How do I beat the Last Judge?' }]
     )
     await until(() => calls.length > 0)
-    expect(calls[0].signal).toBe(signal)
+    expect(calls[0].signal?.aborted).toBe(false)
 
     stopAnswer('window-1:1')
+    // The AI itself is stopped too.
+    expect(calls[0].signal?.aborted).toBe(true)
     const error = await answer.catch((e: unknown) => e)
     expect(error).toBeInstanceOf(StoppedError)
     // A stop is not "the AI is unreachable", so Auto mode doesn't ask the other AI.

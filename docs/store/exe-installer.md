@@ -51,7 +51,7 @@ OPT-IN ONLY: The microphone (Alt + V) and screenshots are off until turned on in
 
 ONLINE AIS ARE OPTIONAL: Google Gemini, OpenAI and OpenRouter need the user's own API key, an age confirmation and consent in Settings > AI & online. No key is provided or needed to test; the local AI handles everything.
 
-AI CONTENT: Answers come from AI models (local, or an online AI if enabled); a notice says they can be wrong and are not from game publishers. Each answer shows which AI wrote it.
+AI CONTENT: Answers come from AI models (local, or an online AI if enabled); a notice says they can be wrong and are not from game publishers. Under every answer, "Report this answer" opens an email to the developer (policy 11.16).
 
 UNINSTALL: Settings > Apps > Installed apps > GameMate > Uninstall, or silently: "%LOCALAPPDATA%\Programs\gamemate\Uninstall GameMate.exe" /S. User data in %APPDATA%\gamemate stays unless "Delete my data" (Settings > Privacy & legal) is used first.
 

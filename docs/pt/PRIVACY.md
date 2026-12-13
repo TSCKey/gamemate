@@ -13,7 +13,7 @@ E-mail: [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com)
 
 ## 2. Em resumo
 
-- O GameMate roda no seu PC. **Não recebemos, coletamos nem armazenamos nenhum dos seus dados.** Não há servidor do GameMate, conta, publicidade, análise nem rastreamento.
+- O GameMate roda no seu PC. **Não recebemos, coletamos nem armazenamos nenhum dos seus dados.** Não há servidor do GameMate, conta, publicidade, análise nem rastreamento. A única exceção é o que você mesmo nos envia por e-mail.
 - Tudo o que o GameMate guarda fica no seu PC, na sua pasta de usuário do Windows.
 - O GameMate só se conecta a serviços de outras empresas quando você usa um recurso que precisa deles. Os recursos que enviam seus dados para outro lugar (Google Gemini, OpenAI, OpenRouter, pesquisa na web, consultas on-line, busca das wikis dos seus jogos) ficam **desativados até que você os ative**, e você pode desativá-los a qualquer momento. Você pode ativar a busca dos seus jogos e as consultas on-line na tela que o GameMate mostra depois que você aceita os Termos de uso, ou qualquer um desses recursos mais tarde em **Configurações**.
 - **Apagar meus dados** em **Configurações → Privacidade e aspectos legais** remove tudo o que o GameMate guardou no seu PC.
@@ -91,6 +91,7 @@ Quando o OpenRouter responde às suas perguntas ou acompanha seu jogo, o GameMat
 
 - **Os downloads que você inicia** (modelos de IA, modelos de fala e as vozes naturais Kokoro (cerca de 345 MB) e Supertonic (401 MB) do Hugging Face) se conectam a esses serviços quando você clica em **Baixar**, porque você os pediu (art. 6 (1) (b) RGPD). Marcar um download nessa tela e clicar em **Continuar** também o inicia. O GameMate baixa apenas dados (modelos e vozes), nunca programas, e verifica cada arquivo antes de usá-lo.
 - **A busca por atualizações** pergunta ao GitHub qual é a versão mais recente do GameMate e as notas dela, logo depois de ele iniciar e a cada poucas horas. Uma nova versão só é baixada quando você clica em **Baixar**, ou sozinha se você ativar **Baixar atualizações automaticamente**, e é instalada quando você reinicia ou fecha o GameMate. Fazemos isso para entregar correções de segurança e melhorias (nosso interesse legítimo, art. 6 (1) (f) RGPD). Você pode desativar a busca em **Configurações → Sobre o GameMate**. O GameMate não procura atualizações antes de você aceitar os Termos de uso. Uma atualização só é instalada se corresponder à soma de verificação publicada com ela no GitHub. Na versão da Microsoft Store, a Store instala as atualizações e o GameMate não procura atualizações por conta própria.
+- **Denunciar uma resposta ou escrever para nós:** **Denunciar esta resposta** abre no seu próprio programa de e-mail uma mensagem com a sua pergunta, a resposta, a IA que a escreveu e a versão do GameMate. Você pode alterá-la, e nada é enviado até você enviar. Então recebemos o seu endereço de e-mail e o que você escreveu, usamos isso só para tratar da sua mensagem (nosso interesse legítimo, art. 6 (1) (f) do GDPR) e apagamos quando terminar. O seu provedor de e-mail e o nosso (Microsoft Outlook) transmitem a mensagem.
 
 Como qualquer conexão na internet, essas solicitações mostram ao serviço o seu endereço IP e informações técnicas básicas (como o nome e a versão do aplicativo). Nós nunca recebemos essas informações.
 

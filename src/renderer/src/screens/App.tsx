@@ -391,7 +391,7 @@ function App(): React.JSX.Element {
           </div>
         )}
         {messages.map((m, i) => (
-          <ChatBubble key={i} message={m} onAuto={onAuto} />
+          <ChatBubble key={i} message={m} question={messages[i - 1]?.content} onAuto={onAuto} />
         ))}
         {loading && written && (
           <div className="bubble bubble-assistant" dir="auto">

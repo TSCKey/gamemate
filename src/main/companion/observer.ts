@@ -12,6 +12,7 @@ import type { GameProfile } from '../games/catalog'
 import { complete } from '../ai/llm'
 import { commentaryWriterFor, engineFor, engineReady, writeComment } from '../ai/engines'
 import { isAsking } from '../ai/assistant'
+import { unsuitable } from '../ai/contentFilter'
 import { getSettings, onSettingsChanged, termsAccepted, type Settings } from '../system/settings'
 import { EVENT_TYPES } from '../../shared/types'
 import type { CompanionState, CompanionStatus, EventType, ObservedEvent } from '../../shared/types'
@@ -126,7 +127,8 @@ function logEvents(events: GameEvent[], fallback: string): void {
     time: e.time + i,
     type: e.type,
     importance: e.importance,
-    description: e.detail || fallback,
+    // Written by the vision model, or read off the screen.
+    description: e.detail && !unsuitable(e.detail) ? e.detail : fallback,
     comment: '',
     spoken: false
   }))

@@ -11,7 +11,7 @@ Email: [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com)
 
 ## 2. The short version
 
-- GameMate runs on your PC. **We do not receive, collect or store any of your data.** There is no GameMate server, no account, no advertising, no analytics and no tracking.
+- GameMate runs on your PC. **We do not receive, collect or store any of your data.** There is no GameMate server, no account, no advertising, no analytics and no tracking. The only exception is what you email us yourself.
 - Everything GameMate keeps stays on your PC, in your Windows user folder.
 - GameMate only connects to other companies' services when you use a feature that needs them. Features that send your data elsewhere (Google Gemini, OpenAI, OpenRouter, web search, online lookups, finding your games' wikis) are **off until you turn them on**, and you can turn them off at any time. You can turn on finding your games and online lookups on the screen GameMate shows after you accept the Terms of Use, or any of these features later in **Settings**.
 - **Delete my data** in **Settings → Privacy & legal** removes everything GameMate stored on your PC.
@@ -89,6 +89,7 @@ When OpenRouter answers your questions or watches your game, GameMate sends Open
 
 - **Downloads you start** (AI models, speech models and the natural voices Kokoro (about 345 MB) and Supertonic (401 MB) from Hugging Face) connect to those services when you click **Download**, because you asked for them (Art. 6 (1) (b) GDPR). Ticking a download on that screen and pressing **Continue** also starts it. GameMate downloads only data (models and voices), never programs, and checks each file before using it.
 - **Update checks** ask GitHub for the latest version of GameMate and its patch notes, shortly after GameMate starts and every few hours. A new version is downloaded only when you click **Download**, or by itself if you turn on **Download updates automatically**, and it installs when you restart or quit GameMate. We do this to deliver security fixes and improvements (our legitimate interest, Art. 6 (1) (f) GDPR). You can turn the checks off in **Settings → About GameMate**. GameMate makes no update check before you have accepted the Terms of Use. An update is installed only if it matches the checksum published with it on GitHub. In the version from the Microsoft Store, the Store installs updates and GameMate makes no update checks of its own.
+- **Reporting an answer or writing to us:** **Report this answer** opens an email in your own mail program with your question, the answer, which AI wrote it and GameMate's version. You can change it, and nothing is sent until you send it. We then receive your email address and what you wrote, use them only to handle your message (our legitimate interest, Art. 6 (1) (f) GDPR), and delete them when that is done. Your mail provider and ours (Microsoft Outlook) carry the email.
 
 Like any connection on the internet, these requests show the service your IP address and basic technical information (such as the app's name and version). We never receive this information.
 

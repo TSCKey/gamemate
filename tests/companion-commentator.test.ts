@@ -896,3 +896,19 @@ describe('a single-player session seen through the screen', () => {
     expect(h.prompts[0]).toContain('attempt 1')
   })
 })
+
+describe('the content filter', () => {
+  it('drops a comment with swear words and asks once more', async () => {
+    const { play, replies, delivered } = harness()
+    replies.push('Holy shit, what a win!', 'What a win, that was close!')
+    await play(0, [{ type: 'victory' }])
+    expect(delivered).toEqual(['What a win, that was close!'])
+  })
+
+  it('says nothing when the second try is no better', async () => {
+    const { play, replies, delivered } = harness()
+    replies.push('Holy shit, what a win!', 'Fucking brilliant win!')
+    await play(0, [{ type: 'victory' }])
+    expect(delivered).toEqual([])
+  })
+})
