@@ -119,7 +119,10 @@ describe('answers about a modpack', () => {
       { engine, game, webLookup: true, modpackSearch: search },
       question('how do I do the wisp miner ritual')
     )
-    expect(search).toHaveBeenCalledWith('how do I do the wisp miner ritual', expect.any(AbortSignal))
+    expect(search).toHaveBeenCalledWith(
+      'how do I do the wisp miner ritual',
+      expect.any(AbortSignal)
+    )
     const material = packMessage()
     expect(material).toContain('installed modpack "My Pack"')
     expect(material).toContain('This pack changes some recipes with KubeJS')
