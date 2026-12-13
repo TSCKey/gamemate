@@ -1893,3 +1893,27 @@ body:lang(hi),
   justify-content: flex-end;
   margin-top: 14px;
 }
+
+/* The order the online AIs are asked in. */
+.provider-order {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.provider-order li {
+  display: list-item;
+  padding: 2px 0;
+}
+
+.provider-order li .icon-button {
+  margin-inline-start: 6px;
+}
+
+/* OpenRouter's model names are long. */
+.model-select {
+  max-width: 280px;
+}

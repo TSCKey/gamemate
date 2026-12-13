@@ -2,7 +2,7 @@
 
 Esta es una traducción para tu comodidad. La [versión en inglés](../TERMS.md) es la vinculante.
 
-Versión 3 · Última actualización: 27 de noviembre de 2026
+Versión 4 · Última actualización: 13 de diciembre de 2026
 
 Estos términos son un acuerdo entre tú y el proveedor de GameMate. Léelos antes de usar GameMate. Los aceptas al iniciar GameMate por primera vez, y puedes retirar tu aceptación en cualquier momento en **Ajustes → Privacidad y aspectos legales**.
 
@@ -13,7 +13,7 @@ Contacto: [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com)
 
 ## 2. Qué es GameMate
 
-GameMate es una aplicación de escritorio gratuita para Windows que te ayuda mientras juegas a videojuegos. Responde preguntas con un modelo de IA que se ejecuta en tu PC o, si lo eliges, con Google Gemini. Puede mirar tu pantalla cuando se lo pides, leer wikis de juegos, encontrar los juegos instalados en tu PC, escuchar tu voz y leer las respuestas en voz alta. Lo que cada función hace con tus datos se explica en la [Política de privacidad](PRIVACY.md).
+GameMate es una aplicación de escritorio gratuita para Windows que te ayuda mientras juegas a videojuegos. Responde preguntas con un modelo de IA que se ejecuta en tu PC o, si lo eliges, con una IA en línea (Google Gemini, OpenAI u OpenRouter). Puede mirar tu pantalla cuando se lo pides, leer wikis de juegos, encontrar los juegos instalados en tu PC, escuchar tu voz y leer las respuestas en voz alta. Lo que cada función hace con tus datos se explica en la [Política de privacidad](PRIVACY.md).
 
 GameMate es gratuito. No hay cuenta, ni suscripción, ni compras dentro de la aplicación.
 
@@ -21,7 +21,7 @@ GameMate es gratuito. No hay cuenta, ni suscripción, ni compras dentro de la ap
 
 Debes tener al menos **16 años** para usar GameMate, o contar con el permiso de un padre, una madre o un tutor legal. Si tienes menos de 16 años, tu padre, madre o tutor debería leer estos términos y la Política de privacidad contigo.
 
-Google exige que tengas al menos **18 años** para usar Gemini. No actives Gemini en GameMate si eres menor.
+Google exige que tengas al menos **18 años** para usar Gemini. OpenRouter también exige que tengas al menos **18 años**. OpenAI exige que tengas al menos **13 años** y, si eres menor de 18, el permiso de un padre, una madre o un tutor. No actives una IA en línea en GameMate si no cumples su requisito.
 
 ## 4. Tu derecho a usar GameMate
 
@@ -42,6 +42,7 @@ Algunos juegos, sobre todo los juegos en línea competitivos, no permiten ayuda 
 Algunas funciones se conectan a servicios de otras empresas. Cada una tiene sus propios términos, que se aplican cuando las usas a través de GameMate:
 
 - **Google Gemini y la búsqueda web** (solo si las activas): [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) y [Política de privacidad de Google](https://policies.google.com/privacy). Los resultados de la búsqueda proceden de sitios web gestionados por otros, que GameMate no revisa.
+- **OpenAI y OpenRouter** (solo si los activas): [Acuerdo de Servicios de OpenAI](https://openai.com/policies/services-agreement/) y [Política de Privacidad de OpenAI](https://openai.com/policies/privacy-policy/); [Condiciones del Servicio de OpenRouter](https://openrouter.ai/terms) y [Política de Privacidad de OpenRouter](https://openrouter.ai/privacy). Cobran en tu propia cuenta lo que uses, y GameMate no puede ver ni limitar esos gastos. OpenRouter pasa tus preguntas a la empresa que ejecuta el modelo que elijas, cuyas condiciones también se aplican.
 - **Wikis de juegos y Modrinth** (solo si activas las consultas en línea): los textos e imágenes de cada wiki los comparten sus autores bajo la licencia propia del wiki, que GameMate muestra con cada respuesta que los usa.
 - **Hugging Face** (modelos de IA, modelos de voz y las voces naturales) y **GitHub** (el motor de IA de GameMate y las actualizaciones): solo cuando descargas algo o buscas actualizaciones.
 

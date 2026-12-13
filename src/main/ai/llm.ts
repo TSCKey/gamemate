@@ -1,5 +1,5 @@
-// One interface over the two AI engines: the local Ollama model and, if the player opts in,
-// Google Gemini. Callers build a provider-neutral conversation; each adapter translates it.
+// One interface over the AI engines: the models on this PC (GameMate's own engine or Ollama) and,
+// if the player opts in, Google Gemini, OpenAI and OpenRouter. Callers build a provider-neutral conversation; each adapter translates it.
 import { chatOnce, type OllamaMessage } from './ollamaClient'
 import {
   GeminiRequestError,
@@ -10,10 +10,13 @@ import {
 } from './gemini'
 import { chatCompletion } from './llamaClient'
 import { withEngine } from './llamaEngine'
+import { chatWithProvider } from './openai'
 import { t } from '../system/i18n'
+import { PROVIDERS, type Capabilities, type CloudProvider } from '../../shared/providers'
 
-// GameMate's built-in engine (llama.cpp), an Ollama install, or Google Gemini.
-export type Provider = 'builtin' | 'ollama' | 'gemini'
+// How an engine is talked to: GameMate's built-in engine (llama.cpp), an Ollama install, Google's
+// Gemini API, or OpenAI's Chat Completions (OpenAI itself and OpenRouter).
+export type Provider = 'builtin' | 'ollama' | 'gemini' | 'openai'
 
 export interface LlmToolCall {
   id?: string
@@ -55,10 +58,16 @@ export interface LlmReply {
 
 export interface LlmEngine {
   provider: Provider
-  // Built-in: the catalog id (see localModels.ts). Ollama and Gemini: the model name.
+  // Who runs it: 'openai' and 'openrouter' share an adapter.
+  providerId: 'builtin' | 'ollama' | CloudProvider
+  // Built-in: the catalog id (see localModels.ts). The others: the model name.
   model: string
-  // Gemini only.
+  // What the model can do; a job only goes to an engine that fits it.
+  capabilities: Capabilities
+  // Online AIs only.
   apiKey?: string
+  // The Chat Completions address.
+  baseUrl?: string
 }
 
 async function viaOllama(
@@ -242,17 +251,21 @@ async function viaGemini(
   }
 }
 
-export function complete(
+export async function complete(
   engine: LlmEngine,
   messages: LlmMessage[],
   options: LlmOptions = {}
 ): Promise<LlmReply> {
-  if (engine.provider === 'gemini') {
-    if (!engine.apiKey) throw new Error(t('errors.gemini.addKey'))
-    return viaGemini(engine.apiKey, engine.model, messages, options)
-  }
   if (engine.provider === 'builtin') {
     return withEngine(engine.model, (server) => chatCompletion(server, messages, options))
   }
-  return viaOllama(engine.model, messages, options)
+  if (engine.provider === 'ollama') return viaOllama(engine.model, messages, options)
+  if (!engine.apiKey) {
+    const provider = PROVIDERS[engine.providerId as CloudProvider].name
+    throw new Error(t('errors.cloud.addKey', { provider }))
+  }
+  if (engine.provider === 'gemini') {
+    return viaGemini(engine.apiKey, engine.model, messages, options)
+  }
+  return chatWithProvider(engine, messages, options)
 }

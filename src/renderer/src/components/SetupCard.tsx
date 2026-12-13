@@ -58,7 +58,7 @@ function SetupCard({
           {t('setupCard.iUseOllama')}
         </button>
         <button type="button" className="link" onClick={onOpenAi}>
-          {t('setupCard.useGeminiCloud')}
+          {t('setupCard.useOnlineAi')}
         </button>
       </div>
     </div>

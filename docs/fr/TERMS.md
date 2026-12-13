@@ -2,7 +2,7 @@
 
 Ceci est une traduction fournie pour votre confort. Seule la [version anglaise](../TERMS.md) fait foi.
 
-Version 3 · Dernière mise à jour : 27 novembre 2026
+Version 4 · Dernière mise à jour : 13 décembre 2026
 
 Ces conditions sont un accord entre vous et le fournisseur de GameMate. Veuillez les lire avant d'utiliser GameMate. Vous les acceptez au premier démarrage de GameMate, et vous pouvez retirer votre acceptation à tout moment dans **Paramètres → Confidentialité et mentions légales**.
 
@@ -13,7 +13,7 @@ Contact : [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com)
 
 ## 2. Ce qu'est GameMate
 
-GameMate est une application de bureau gratuite pour Windows qui vous aide pendant que vous jouez à des jeux vidéo. Elle répond aux questions avec un modèle d'IA qui fonctionne sur votre PC ou, si vous le choisissez, avec Google Gemini. Elle peut regarder votre écran quand vous le demandez, lire des wikis de jeux, trouver les jeux installés sur votre PC, écouter votre voix et lire les réponses à voix haute. Ce que chaque fonction fait de vos données est expliqué dans la [Politique de confidentialité](PRIVACY.md).
+GameMate est une application de bureau gratuite pour Windows qui vous aide pendant que vous jouez à des jeux vidéo. Elle répond aux questions avec un modèle d'IA qui fonctionne sur votre PC ou, si vous le choisissez, avec une IA en ligne (Google Gemini, OpenAI ou OpenRouter). Elle peut regarder votre écran quand vous le demandez, lire des wikis de jeux, trouver les jeux installés sur votre PC, écouter votre voix et lire les réponses à voix haute. Ce que chaque fonction fait de vos données est expliqué dans la [Politique de confidentialité](PRIVACY.md).
 
 GameMate est gratuit. Il n'y a ni compte, ni abonnement, ni achat intégré.
 
@@ -21,7 +21,7 @@ GameMate est gratuit. Il n'y a ni compte, ni abonnement, ni achat intégré.
 
 Vous devez avoir au moins **16 ans** pour utiliser GameMate, ou avoir la permission d'un parent ou d'un tuteur légal. Si vous avez moins de 16 ans, votre parent ou tuteur devrait lire ces conditions et la Politique de confidentialité avec vous.
 
-Google exige que vous ayez au moins **18 ans** pour utiliser Gemini. N'activez pas Gemini dans GameMate si vous êtes plus jeune.
+Google exige que vous ayez au moins **18 ans** pour utiliser Gemini. OpenRouter exige aussi que vous ayez au moins **18 ans**. OpenAI exige que vous ayez au moins **13 ans** et, en dessous de 18 ans, la permission d'un parent ou d'un tuteur. N'activez pas une IA en ligne dans GameMate si vous ne remplissez pas sa condition.
 
 ## 4. Votre droit d'utiliser GameMate
 
@@ -42,6 +42,7 @@ Certains jeux, en particulier les jeux en ligne compétitifs, n'autorisent pas d
 Certaines fonctions se connectent à des services d'autres entreprises. Chacune a ses propres conditions, qui s'appliquent lorsque vous les utilisez via GameMate :
 
 - **Google Gemini et la recherche sur le web** (uniquement si vous les activez) : [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) et [Règles de confidentialité de Google](https://policies.google.com/privacy). Les résultats de la recherche viennent de sites web gérés par d'autres, que GameMate ne vérifie pas.
+- **OpenAI et OpenRouter** (uniquement si vous les activez) : [contrat de services d'OpenAI](https://openai.com/policies/services-agreement/) et [politique de confidentialité d'OpenAI](https://openai.com/policies/privacy-policy/) ; [conditions d'utilisation d'OpenRouter](https://openrouter.ai/terms) et [politique de confidentialité d'OpenRouter](https://openrouter.ai/privacy). Ils facturent votre utilisation sur votre propre compte ; GameMate ne peut ni voir ni limiter ces coûts. OpenRouter transmet vos questions à l'entreprise qui exploite le modèle que vous choisissez, dont les conditions s'appliquent aussi.
 - **Wikis de jeux et Modrinth** (uniquement si vous activez les recherches en ligne) : les textes et images de chaque wiki sont partagés par leurs auteurs sous la licence propre au wiki, que GameMate affiche avec chaque réponse qui les utilise.
 - **Hugging Face** (modèles d'IA, modèles vocaux et les voix naturelles) et **GitHub** (le moteur d'IA de GameMate et les mises à jour) : uniquement lorsque vous téléchargez quelque chose ou recherchez des mises à jour.
 

@@ -10,6 +10,16 @@ import { existsSync } from 'fs'
 import { DEFAULT_SHORTCUT, DEFAULT_VOICE_SHORTCUT, isValidShortcut } from '../../shared/shortcuts'
 import { isLanguageCode, languageInfo } from '../../shared/languages'
 import { isKokoroVoice } from '../../shared/voices'
+import {
+  capabilitiesOf,
+  CLOUD_PROVIDERS,
+  isCloudProvider,
+  providerAllowed,
+  PROVIDERS,
+  type Capabilities,
+  type CloudProvider,
+  type ProviderSettings
+} from '../../shared/providers'
 import { APP_VERSION } from '../../shared/version'
 import { DEFAULT_FREE_MODELS_AFTER, isFreeModelsAfter } from '../../shared/idle'
 import {
@@ -65,6 +75,13 @@ const ALL_CATEGORIES = Object.fromEntries(
   COMMENTARY_CATEGORIES.map((category) => [category, true])
 ) as CommentaryCategories
 
+const providerOff = (id: CloudProvider): ProviderSettings => ({
+  consent: false,
+  enabled: false,
+  model: '',
+  capabilities: capabilitiesOf(id, '')
+})
+
 const DEFAULTS: Settings = {
   // New players get the built-in engine: no other install needed.
   localBackend: 'builtin',
@@ -101,7 +118,10 @@ const DEFAULTS: Settings = {
   commentaryEngine: 'local',
   // Turned on when the player downloads the comment writer.
   commentaryModel: false,
-  geminiModel: '',
+  providers: Object.fromEntries(
+    CLOUD_PROVIDERS.map((id) => [id, providerOff(id)])
+  ) as Settings['providers'],
+  providerOrder: [...CLOUD_PROVIDERS],
   webLookup: false,
   // Part of online lookups: read games' official news and patch notes too.
   officialLookups: true,
@@ -113,7 +133,6 @@ const DEFAULTS: Settings = {
   termsVersion: 0,
   termsAcceptedAt: '',
   consents: {},
-  geminiConsent: false,
   closeToTray: true,
   featureChoices: 'ask',
   chatScreenshot: false,
@@ -145,18 +164,84 @@ const installedVoices = (): Record<'kokoro' | 'supertonic', boolean> => ({
 const file = (): string => join(app.getPath('userData'), 'settings.json')
 let current: Settings | null = null
 
+// From GameMate 0.5.2 or earlier, which knew only Gemini.
+interface GeminiOnly {
+  geminiConsent?: boolean
+  geminiModel?: string
+}
+
+// The saved online AIs, one by one, so a provider added later starts switched off.
+function savedProviders(saved: Partial<Settings> & GeminiOnly): Settings['providers'] {
+  const before =
+    saved.providers === undefined && saved.geminiConsent === true
+      ? { gemini: { consent: true, enabled: true, model: saved.geminiModel ?? '' } }
+      : undefined
+  return changedProviders(DEFAULTS.providers, saved.providers ?? before)
+}
+
+// The player's order, with every provider in it once.
+const fullOrder = (order: unknown): CloudProvider[] => [
+  ...new Set([...(Array.isArray(order) ? order.filter(isCloudProvider) : []), ...CLOUD_PROVIDERS])
+]
+
+// Applies a change to some of the online AIs. Without consent a provider is off and forgotten;
+// giving it turns the provider on.
+function changedProviders(now: Settings['providers'], patch: unknown): Settings['providers'] {
+  if (typeof patch !== 'object' || patch === null) return now
+  const next = { ...now }
+  for (const id of CLOUD_PROVIDERS) {
+    const change = (patch as Record<string, unknown>)[id]
+    if (typeof change !== 'object' || change === null) continue
+    const p = change as Record<string, unknown>
+    const consent = typeof p.consent === 'boolean' ? p.consent : now[id].consent
+    if (!consent) {
+      next[id] = providerOff(id)
+      continue
+    }
+    const model =
+      typeof p.model === 'string' && PROVIDERS[id].modelPattern.test(p.model)
+        ? p.model.slice(0, 150)
+        : now[id].model
+    next[id] = {
+      consent,
+      enabled: typeof p.enabled === 'boolean' ? p.enabled : now[id].enabled || !now[id].consent,
+      model,
+      capabilities:
+        savedCapabilities(p.capabilities) ??
+        (model === now[id].model ? now[id].capabilities : capabilitiesOf(id, model))
+    }
+  }
+  return next
+}
+
+function savedCapabilities(value: unknown): Capabilities | null {
+  if (typeof value !== 'object' || value === null) return null
+  const c = value as Record<string, unknown>
+  const { vision, tools, jsonSchema, streaming } = c
+  return typeof vision === 'boolean' &&
+    typeof tools === 'boolean' &&
+    typeof jsonSchema === 'boolean' &&
+    typeof streaming === 'boolean'
+    ? { vision, tools, jsonSchema, streaming }
+    : null
+}
+
 export function getSettings(): Settings {
   if (!current) {
     try {
-      const saved = JSON.parse(readFileSync(file(), 'utf8')) as Partial<Settings>
+      const saved = JSON.parse(readFileSync(file(), 'utf8')) as Partial<Settings> & GeminiOnly
       current = {
         ...DEFAULTS,
         ...saved,
-        commentaryCategories: { ...ALL_CATEGORIES, ...saved.commentaryCategories }
+        commentaryCategories: { ...ALL_CATEGORIES, ...saved.commentaryCategories },
+        providers: savedProviders(saved),
+        providerOrder: fullOrder(saved.providerOrder)
       }
+      delete (current as Settings & GeminiOnly).geminiConsent
+      delete (current as Settings & GeminiOnly).geminiModel
       // From before GameMate recorded consent dates: the consent stands, its date is unknown.
       current.consents = {
-        ...(current.geminiConsent ? { gemini: '' } : {}),
+        ...(current.providers.gemini.consent ? { gemini: '' } : {}),
         ...(current.deviceConsent ? { games: '' } : {}),
         ...(current.webLookup ? { lookups: '' } : {}),
         ...(current.webSearch ? { search: '' } : {}),
@@ -274,9 +359,8 @@ export function updateSettings(patch: unknown): Settings {
     next.commentaryEngine = p.commentaryEngine as Engine
   }
   if (typeof p.commentaryModel === 'boolean') next.commentaryModel = p.commentaryModel
-  if (typeof p.geminiModel === 'string' && /^[\w.-]{0,100}$/.test(p.geminiModel)) {
-    next.geminiModel = p.geminiModel
-  }
+  next.providers = changedProviders(next.providers, p.providers)
+  if (Array.isArray(p.providerOrder)) next.providerOrder = fullOrder(p.providerOrder)
   if (isLanguageCode(p.language)) {
     // The first language chosen (on a first start, or after updating from a GameMate without
     // languages) comes with a voice that speaks it, unless the voice was chosen with it.
@@ -292,7 +376,6 @@ export function updateSettings(patch: unknown): Settings {
   if (typeof p.keylessSearch === 'boolean') next.keylessSearch = p.keylessSearch
   if (typeof p.officialLookups === 'boolean') next.officialLookups = p.officialLookups
   if (typeof p.detailedAnswers === 'boolean') next.detailedAnswers = p.detailedAnswers
-  if (typeof p.geminiConsent === 'boolean') next.geminiConsent = p.geminiConsent
   if (typeof p.closeToTray === 'boolean') next.closeToTray = p.closeToTray
   // The screen can be answered, never reopened from a page.
   if (p.featureChoices === 'answered') next.featureChoices = 'answered'
@@ -329,12 +412,17 @@ export function updateSettings(patch: unknown): Settings {
     next.currentGame = 'minecraft'
     next.minecraftModpack = 'auto'
   }
-  // Nothing goes to Google without the player's consent (web search goes through Gemini too).
-  if (!next.geminiConsent) {
+  // Nothing goes to an online AI the player hasn't agreed to, or has switched off.
+  const allowed = (id: CloudProvider): boolean => providerAllowed(next, id)
+  if (isCloudProvider(next.answersEngine) && !allowed(next.answersEngine)) {
     next.answersEngine = 'local'
-    next.commentaryEngine = 'local'
-    next.webSearch = false
   }
+  if (next.answersEngine === 'auto' && !CLOUD_PROVIDERS.some(allowed)) next.answersEngine = 'local'
+  if (isCloudProvider(next.commentaryEngine) && !allowed(next.commentaryEngine)) {
+    next.commentaryEngine = 'local'
+  }
+  // Google searches go through Gemini.
+  if (!allowed('gemini')) next.webSearch = false
   next.consents = consentDates(next)
 
   save(next)
@@ -347,7 +435,9 @@ function consentDates(next: Settings): Settings['consents'] {
   const date = (on: boolean, was: string | undefined): string | undefined =>
     on ? (was ?? now) : undefined
   const dates = {
-    gemini: date(next.geminiConsent, next.consents.gemini),
+    gemini: date(next.providers.gemini.consent, next.consents.gemini),
+    openai: date(next.providers.openai.consent, next.consents.openai),
+    openrouter: date(next.providers.openrouter.consent, next.consents.openrouter),
     games: date(next.deviceConsent, next.consents.games),
     lookups: date(next.webLookup, next.consents.lookups),
     search: date(next.webSearch, next.consents.search),

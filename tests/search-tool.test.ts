@@ -2,6 +2,7 @@ import { mkdtempSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { describe, expect, it, vi } from 'vitest'
+import { cloudEngine } from './helpers/engines'
 
 // While web search is paused (its quota is used up), the AI isn't offered the web_search tool,
 // so it doesn't spend a round on a search that can only fail.
@@ -39,7 +40,7 @@ describe('the web search tool', () => {
   it('is not offered while web search is paused', async () => {
     await ask(
       {
-        engine: { provider: 'gemini', model: 'gemini-3.5-flash', apiKey: 'key' },
+        engine: cloudEngine('gemini', 'gemini-3.5-flash'),
         game: { name: 'Overwatch' },
         webLookup: false,
         search: { apiKey: 'key', model: 'gemini-3.5-flash' }

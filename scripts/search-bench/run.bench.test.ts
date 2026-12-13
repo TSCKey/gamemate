@@ -17,6 +17,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { afterAll, describe, it, vi } from 'vitest'
+import { localEngine } from '../../tests/helpers/engines'
 import { corpusIds, fakeWeb, loadCorpus } from '../../tests/helpers/fakeWeb'
 import {
   breakdown,
@@ -166,7 +167,7 @@ async function runA(q: Question): Promise<Observed> {
   const game = await gameContext(q.question)
   await ask(
     {
-      engine: { provider: 'ollama', model: 'bench' },
+      engine: localEngine('ollama'),
       game,
       webLookup: true,
       officialLookups: true,

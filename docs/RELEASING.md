@@ -71,7 +71,7 @@ dev`) never checks. Only one check runs at a time. It asks github.com for the re
 - **Installing.** Only when the player presses **Restart and update**, or when they quit GameMate
   (the installer then runs silently, without starting GameMate). Nothing restarts on its own.
   The one-click, per-user installer replaces the program files only; the player's data in
-  `%APPDATA%\GameMate` (settings, the encrypted Gemini key, downloaded models and voices) isn't
+  `%APPDATA%\GameMate` (settings, the encrypted API keys, downloaded models and voices) isn't
   touched.
 - **Logs.** One line per check or download, with the error's code and first line; web addresses
   are written without their query strings. GameMate sends no tokens for updates.
@@ -116,5 +116,5 @@ A real update can only be tried with packaged builds:
    `npm run build` and `npx electron-builder --win --publish never`, then run the installer in
    `dist`).
 2. Start it, let it find the newest published release, download it and restart.
-3. Check that it starts as the new version and that settings, the Gemini key (Settings → AI) and
+3. Check that it starts as the new version and that settings, the API keys (Settings → AI) and
    downloaded models and voices are still there.

@@ -1,10 +1,5 @@
 {
   "aiPanel": {
-    "geminiIsAnOptionalCloud": "Gemini ذكاء اصطناعي سحابي اختياري من Google. إذا فعّلته:",
-    "forTheJobsYouSet": "في المهام التي تسندها إلى Gemini، تُرسَل أسئلتك والمحادثة حتى الآن وأي لقطات شاشة إلى Google وتُعالَج على خوادمها، وقد تكون خارج بلدك.",
-    "googleRequiresYouToBe": "تشترط Google أن يكون عمرك 18 عامًا أو أكثر. وفي الاتحاد الأوروبي والمنطقة الاقتصادية الأوروبية وسويسرا والمملكة المتحدة، تطلب شروط Google مفتاح API مدفوعًا (مع تفعيل الفوترة) في تطبيقات كهذه.",
-    "youCanTurnGeminiOff": "يمكنك إيقاف Gemini في أي وقت، وعندها يحذف GameMate مفتاحك.",
-    "turnOnGemini": "تفعيل Gemini",
     "ifYouTurnOnWeb": "إذا فعّلت البحث على الويب:",
     "forQuestionsAboutWhatS": "في الأسئلة عن الوضع الحالي (الميتا والتحديثات والمواسم) أو عمّا يوصي به اللاعبون، وعندما لا يجد الويكي الإجابة، يصوغ GameMate أو الذكاء الاصطناعي استعلام بحث قصيرًا من الكلمات المهمة في سؤالك واسم اللعبة (مثل \"Overwatch characters currently meta\"). يُرسَل هذا الاستعلام وحده إلى Google عبر Gemini بمفتاح API الخاص بك، ولا تُرسَل معه محادثتك ولا لقطات الشاشة.",
     "searchesCountTowardYourKey": "تُحتسَب عمليات البحث من حصة البحث المجانية في Google Search لمفتاحك، وإذا كانت الفوترة مفعّلة لمفتاحك فقد تفرض Google رسومًا على ما يتجاوزها.",
@@ -18,25 +13,18 @@
     "youCanTurnLookupsOff": "يمكنك إيقاف البحث في أي وقت من هنا أو من الإعدادات ← الخصوصية والقانون.",
     "turnOnLookups": "تفعيل البحث",
     "whichAiAnswers": "أي ذكاء اصطناعي يجيب",
-    "everythingRunsOnThisPc": "كل شيء يعمل على هذا الحاسوب ما لم تختر Gemini لمهمة ما.",
     "yourQuestions": "أسئلتك",
     "chatAndTheInGame": "المحادثة والنافذة داخل اللعبة.",
     "aiForQuestions": "الذكاء الاصطناعي للأسئلة",
     "companion": "الرفيق",
-    "watchingYourGameOnGemini": "متابعة لعبتك. مع Gemini تُرسَل لقطات شاشة كل بضع ثوانٍ، وقد يستهلك ذلك حدود المفتاح المجاني.",
     "aiForTheCompanion": "الذكاء الاصطناعي للرفيق",
-    "smarterAnswersAndBetterScreen": "إجابات أذكى وفهم أفضل للشاشة، باستخدام مفتاح Google API الخاص بك.",
     "model": "النموذج",
-    "flashModelsAreFastAnd": "نماذج Flash سريعة وتتيح أكبر قدر من الاستخدام المجاني.",
     "choose": "اختر…",
     "apiKey": "مفتاح API",
     "savedOnThisPcEncrypted": "محفوظ على هذا الحاسوب ومشفّر بواسطة Windows.",
     "removeKey": "إزالة المفتاح",
     "pasteYourKey": "الصق مفتاحك",
-    "geminiApiKey": "مفتاح Gemini API",
     "checking": "جارٍ التحقق…",
-    "turnOffGemini": "إيقاف Gemini",
-    "deletesYourKeyAndGoes": "يحذف مفتاحك ويعود إلى الذكاء الاصطناعي المحلي.",
     "turnOff": "إيقاف",
     "answers": "الإجابات",
     "detailedAnswers": "إجابات مفصّلة",
@@ -49,14 +37,10 @@
     "searchTheWeb": "البحث على الويب",
     "letsTheAiSearchThe": "يتيح للذكاء الاصطناعي البحث على الويب باستخدام Google (عبر Gemini) عن التحديثات والاستراتيجيات والنصائح التي لا يغطيها الويكي. يُرسَل استعلام البحث فقط.",
     "searchesTheWebWithGoogle": "يبحث على الويب باستخدام Google عمّا لا يغطيه الويكي. يحتاج إلى Gemini: فعّله وأضف مفتاحك أعلاه أولًا.",
-    "googleHandlesThatData": "تتعامل Google مع هذه البيانات وفق <terms>شروط Gemini API</terms> و<privacy>سياسة خصوصية Google</privacy>، لا وفق شروط GameMate. مع المفتاح المجاني، قد تستخدم Google ما ترسله لتحسين منتجاتها وقد يراجعه أشخاص، إلا في الاتحاد الأوروبي والمنطقة الاقتصادية الأوروبية وسويسرا والمملكة المتحدة. لا تشارك معلومات شخصية.",
-    "iM18OrOlder": "عمري 18 عامًا أو أكثر وأوافق على إرسال هذه البيانات إلى Google.",
     "googleSearchesTheWeb": "تبحث Google على الويب، بما في ذلك منتديات مثل Reddit، وفق <terms>شروط Gemini API</terms> و<privacy>سياسة خصوصية Google</privacy>. تعرض الإجابات الصفحات المستخدمة واقتراحات بحث Google.",
     "autoDecidePerQuestion": "تلقائي (يقرّر لكل سؤال)",
     "autoAddAKeyFirst": "تلقائي (يقرّر لكل سؤال) (أضف مفتاحًا أولًا)",
     "onThisPc": "على هذا الحاسوب ({{name}})",
-    "geminiAddAKeyFirst": "Gemini (أضف مفتاحًا أولًا)",
-    "getOneAt": "احصل على مفتاح من <link>aistudio.google.com</link>. يتحقق GameMate منه لدى Google قبل حفظه.",
     "save": "حفظ",
     "officialNewsHelp": "عند تشغيل البحث عبر الإنترنت، تكون ملاحظات التحديث والإعلانات الرسمية للعبة نفسها (موقعها وSteam) مصدرًا إضافيًا إلى جانب الويكي: يُجاب منها عن الأسئلة حول آخر باتش أو تحديث أو تغييرات التوازن، مع تاريخها، وتُستخدم في الأسئلة الأخرى عندما يتناول المنشور ما سألت عنه. لا يُرسل أي شيء من سؤالك.",
     "savedPatchNotes": "ملاحظات التحديث المحفوظة",
@@ -235,18 +219,18 @@
     "chooseAModel": "اختر نموذجًا",
     "whichAiAnswers": "أي ذكاء اصطناعي يجيب",
     "whichAiAnswersYourQuestions": "أي ذكاء اصطناعي يجيب عن أسئلتك",
-    "picksThisPcOrGemini": "يختار هذا الحاسوب أو Gemini لكل سؤال",
-    "picksThisPcOrGemini2": "يختار هذا الحاسوب أو Gemini لكل سؤال. أعِدّ Gemini أولًا.",
     "onThisPc": "على هذا الحاسوب",
     "canSeeScreenshots": "{{label}} · يرى لقطات الشاشة",
     "downloadAModel": "تنزيل نموذج…",
     "runsOnYourGraphicsCard": "يعمل على بطاقة الرسوميات ودون اتصال",
     "canSeeScreenshots2": "يرى لقطات الشاشة",
     "textOnly": "نص فقط",
-    "geminiCloud": "Gemini (سحابي)",
-    "setUpGemini": "إعداد Gemini…",
-    "smarterAnswersWithYourOwn": "إجابات أذكى بمفتاح Google API الخاص بك",
-    "manageModels": "إدارة النماذج…"
+    "smarterAnswersWithYourOwn": "إجابات أذكى بمفتاح API الخاص بك",
+    "manageModels": "إدارة النماذج…",
+    "cloud": "{{provider}} (سحابي)",
+    "picksForEachQuestion": "يختار هذا الحاسوب أو ذكاءً اصطناعيًا عبر الإنترنت لكل سؤال",
+    "picksSetUpFirst": "يختار هذا الحاسوب أو ذكاءً اصطناعيًا عبر الإنترنت لكل سؤال. أعِدّ واحدًا أولًا.",
+    "setUpOnline": "إعداد ذكاء اصطناعي عبر الإنترنت…"
   },
   "modelsPanel": {
     "aiModelsOnThisPc": "نماذج الذكاء الاصطناعي على هذا الحاسوب",
@@ -279,7 +263,7 @@
     "reload": "إعادة التحميل",
     "cloudModels": "نماذج سحابية",
     "runOnAnotherCompanyS": "تعمل على خوادم شركة أخرى. يطلب كل منها موافقتك قبل إرسال أي شيء.",
-    "smarterAnswersAndBetterScreen": "إجابات أذكى وفهم أفضل للشاشة، بمفتاح Google API الخاص بك.",
+    "smarterAnswersAndBetterScreen": "إجابات أذكى وفهم أفضل للشاشة، بمفتاح API الخاص بك.",
     "setUp": "إعداد",
     "modelDetails": "{{description}} {{size}}. يرى لقطات الشاشة.",
     "download": "تنزيل",
@@ -288,12 +272,12 @@
     "commentaryDetails": "{{description}} {{size}}. يكتب التعليقات فقط، بالإنجليزية.",
     "useCommentaryModel": "كتابة التعليقات به",
     "useCommentaryModelHelp": "التعليقات بلغات أخرى، وما لا يستطيع كتابته، يكتبها نموذجك الرئيسي.",
-    "commentaryGemini": "يكتب Gemini تعليقاتك الآن، لذلك لا يُستخدم هذا النموذج.",
     "commentaryEnglishOnly": "يكتب بالإنجليزية فقط حاليًا، لذلك يكتب نموذجك الرئيسي التعليقات بلغة GameMate.",
     "commentaryLicense": "LFM2.5 من إنتاج Liquid AI ويُستخدم بموجب <license>LFM Open License v1.0</license>، التي لا تشمل الاستخدام التجاري من قبل المؤسسات التي تبلغ إيراداتها السنوية 10 ملايين دولار أمريكي أو أكثر.",
     "killfeedReader": "قارئ سجل القتل",
     "killfeedReaderIntro": "يقرأ الأسماء في سجل القتل في ألعاب التصويب باستخدام المعالج، لتبقى بطاقة الرسوميات متفرغة للعبة. لـ VALORANT وApex Legends حاليًا؛ ومن دونه يقرأ نموذجك الرئيسي السجل من لقطات الشاشة.",
-    "killfeedDetails": "{{description}} {{size}}. يعمل على المعالج."
+    "killfeedDetails": "{{description}} {{size}}. يعمل على المعالج.",
+    "commentaryOnline": "يكتب ذكاء اصطناعي عبر الإنترنت تعليقاتك الآن، لذلك لا يُستخدم هذا النموذج."
   },
   "pictures": {
     "openOnThe": "فتح في {{wiki}}"
@@ -319,7 +303,6 @@
     "storedOnThisPc": "ما يُحفَظ على هذا الحاسوب",
     "onlyInYourWindowsUser": "في مجلد مستخدم Windows الخاص بك فقط، ولا يقرؤه إلا حسابك في Windows.",
     "yourSettings": "إعداداتك.",
-    "yourGeminiApiKeyIf": "مفتاح Gemini API الخاص بك إن أضفته، مشفّرًا بواسطة Windows.",
     "aiModelsGamemateSAi": "نماذج الذكاء الاصطناعي ومحرّك GameMate ونماذج الكلام والأصوات التي نزّلتها.",
     "gamesFoundOrAddedTheir": "الألعاب التي عُثِر عليها أو أُضيفت: اسمها ومجلدها أو برنامجها وعنوان الويكي.",
     "openLogFolder": "فتح مجلد السجل",
@@ -331,7 +314,7 @@
     "cancel": "إلغاء",
     "withdrawAcceptance": "سحب القبول",
     "deleteMyData": "حذف بياناتي",
-    "removesEverythingAboveFromThis": "يزيل كل ما سبق من هذا الحاسوب ويعيد ضبط GameMate كأنه ثُبِّت للتو. البيانات المرسلة إلى Google تخضع لسياسات Google.",
+    "removesEverythingAboveFromThis": "يزيل كل ما سبق من هذا الحاسوب ويعيد ضبط GameMate كأنه ثُبِّت للتو. البيانات المرسلة إلى خدمة عبر الإنترنت تخضع لسياسات تلك الخدمة.",
     "doneEverythingGamemateStoredHas": "تم. حُذف كل ما حفظه GameMate.",
     "yesDeleteEverything": "نعم، احذف كل شيء",
     "summary": {
@@ -340,7 +323,7 @@
       "findingYourGames": "<b>العثور على ألعابك</b> لا يحدث إلا بعد أن تسمح به في الإعدادات ← الألعاب. عندها يقرأ GameMate قوائم ألعاب مشغّلاتك (Steam وEpic Games وBattle.net وRiot) وحزم تعديلات CurseForge واسم البرنامج الظاهر في المقدمة. يبقى ذلك على حاسوبك؛ وللعثور على مواقع الويكي لا تُرسَل إلا أسماء الألعاب إلى wiki.gg وFandom.",
       "yourMicrophone": "<b>الميكروفون</b> لا يُستخدَم إلا عندما يكون الإدخال الصوتي مفعّلًا وتضغط اختصار الصوت أو 🎤. يتحوّل الكلام إلى نص على هذا الحاسوب.",
       "chatsAndTheCompanionLog": "<b>المحادثات وسجل الرفيق</b> لا تُحفَظ إلا ما دام GameMate مفتوحًا.",
-      "onlineFeaturesAreOffUntil": "<b>الميزات عبر الإنترنت متوقفة حتى تفعّلها:</b> البحث في ويكي لعبتك أو Modrinth (يُرسَل الموضوع فقط) وGoogle Gemini (تُرسَل أسئلتك ولقطات الشاشة إلى Google). تتم التنزيلات مرة واحدة عندما تطلبها: نماذج الذكاء الاصطناعي والكلام والصوت من Hugging Face، ومحرّك GameMate من GitHub. يسأل التحقق من التحديثات GitHub عن أحدث إصدار من GameMate (ويمكنك إيقافه)."
+      "onlineFeaturesAreOffUntil": "<b>الميزات عبر الإنترنت متوقفة حتى تفعّلها:</b> البحث في ويكي لعبتك أو Modrinth (يُرسَل الموضوع فقط) والذكاء الاصطناعي عبر الإنترنت: Google Gemini وOpenAI وOpenRouter (تُرسَل أسئلتك ولقطات الشاشة إلى ما تستخدمه منها). تتم التنزيلات مرة واحدة عندما تطلبها: نماذج الذكاء الاصطناعي والكلام والصوت من Hugging Face، ومحرّك GameMate من GitHub. يسأل التحقق من التحديثات GitHub عن أحدث إصدار من GameMate (ويمكنك إيقافه)."
     },
     "aLogOfWhatGamemate": "سجل بما فعله GameMate (مثل تشغيل الذكاء الاصطناعي أو البحث عن تحديثات) للعثور على المشكلات. لا يحتوي أبدًا على أسئلتك أو الإجابات ولا يُرسَل إلى أي مكان.",
     "geminiTerms": "<b>Google Gemini:</b> <terms>شروط Gemini API</terms> و<privacy>سياسة خصوصية Google</privacy>.",
@@ -348,7 +331,10 @@
     "thirdPartySoftware": "برامج من جهات خارجية",
     "includesThirdPartySoftware": "يتضمن GameMate برامج من جهات خارجية بتراخيصها الخاصة، مثل eSpeak NG (GPL-3.0-or-later) لنطق Kokoro.",
     "openLicenseFolder": "فتح مجلد التراخيص",
-    "webSearchKeyless": "البحث على الويب دون Gemini ‏(DuckDuckGo)"
+    "webSearchKeyless": "البحث على الويب دون Gemini ‏(DuckDuckGo)",
+    "yourApiKeys": "مفاتيح API التي أضفتها للذكاء الاصطناعي عبر الإنترنت، مشفّرة بواسطة Windows.",
+    "openaiTerms": "<b>OpenAI:</b> <terms>اتفاقية الخدمات</terms> و<privacy>سياسة الخصوصية</privacy>.",
+    "openrouterTerms": "<b>OpenRouter:</b> <terms>شروط الخدمة</terms> و<privacy>سياسة الخصوصية</privacy>."
   },
   "recipeCard": {
     "craftingGridFor": "شبكة الصنع لـ {{item}}",
@@ -363,9 +349,9 @@
     "cancel": "إلغاء",
     "otherModels": "نماذج أخرى",
     "iUseOllama": "أستخدم Ollama",
-    "useGeminiCloud": "استخدام Gemini (سحابي)",
     "downloading": "جارٍ تنزيل {{name}}: {{percent}}% من {{size}}",
-    "download": "تنزيل {{name}} ({{size}})"
+    "download": "تنزيل {{name}} ({{size}})",
+    "useOnlineAi": "استخدام ذكاء اصطناعي عبر الإنترنت"
   },
   "shortcutField": {
     "thatIsAlreadyGamemateS": "هذا هو اختصار GameMate الآخر بالفعل.",
@@ -541,14 +527,14 @@
     "screenshotOff": "لقطة الشاشة متوقفة",
     "newConversation": "محادثة جديدة",
     "thinking": "جارٍ التفكير…",
-    "answersComeFromGeminiGoogle": "تأتي الإجابات من Gemini (Google)",
-    "gamematePicksTheLocalAi": "يختار GameMate الذكاء الاصطناعي المحلي أو Gemini لكل سؤال",
     "auto": "✦ تلقائي",
     "theGameGamemateHelpsWith": "اللعبة التي يساعدك فيها GameMate",
-    "autoGemini": "✦ تلقائي: ☁ Gemini",
     "autoThisPc": "✦ تلقائي: هذا الحاسوب",
     "hint": "Enter للسؤال · Esc للإخفاء",
-    "hintWithVoice": "Enter للسؤال · {{voiceShortcut}} للتحدث · Esc للإخفاء"
+    "hintWithVoice": "Enter للسؤال · {{voiceShortcut}} للتحدث · Esc للإخفاء",
+    "answersComeFrom": "تأتي الإجابات من {{provider}}",
+    "picksForEachQuestion": "يختار GameMate الذكاء الاصطناعي المحلي أو آخر عبر الإنترنت لكل سؤال",
+    "autoOnline": "✦ تلقائي: ☁ {{provider}}"
   },
   "settingsScreen": {
     "settings": "الإعدادات",
@@ -635,12 +621,10 @@
   "errors": {
     "ai": {
       "noLocalModel": "نزّل نموذج ذكاء اصطناعي في GameMate أولًا (الإعدادات ← النماذج).",
-      "pickModel": "اختر نموذجًا في GameMate أولًا."
+      "pickModel": "اختر نموذجًا في GameMate أولًا.",
+      "needsVision": "لا يستطيع هذا الذكاء الاصطناعي رؤية لقطات الشاشة. اختر واحدًا يستطيع ذلك في الإعدادات ← الذكاء الاصطناعي والإنترنت، أو اسأل دون لقطة شاشة."
     },
     "gemini": {
-      "turnOn": "فعّل Gemini في إعدادات GameMate (الذكاء الاصطناعي والإنترنت) أولًا.",
-      "addKey": "أضف مفتاح Gemini API في إعدادات الذكاء الاصطناعي لـ GameMate أولًا.",
-      "pickModel": "اختر نموذج Gemini في إعدادات الذكاء الاصطناعي لـ GameMate.",
       "timeout": "استغرق Gemini وقتًا طويلًا للرد.",
       "unreachable": "تعذّر الوصول إلى Gemini. تحقّق من اتصالك بالإنترنت.",
       "badKey": "رفض Gemini مفتاح API. تحقّق منه في إعدادات الذكاء الاصطناعي لـ GameMate.",
@@ -648,10 +632,24 @@
       "usageLimit": "بلغت حد استخدام Gemini. حاول لاحقًا أو انتقل إلى النموذج المحلي.",
       "error": "خطأ من Gemini‏ {{status}}{{detail}}",
       "noAnswer": "لم يُجب Gemini{{reason}}.",
-      "needConsent": "وافق على شروط Gemini أولًا.",
-      "notAKey": "لا يبدو هذا مفتاح Gemini API.",
-      "cantEncrypt": "لا يستطيع Windows تشفير المفتاح على هذا الحاسوب، لذا لن يحفظه GameMate.",
       "busy": "Gemini مشغول الآن (تُبلغ Google عن ضغط كبير). حاول مرة أخرى بعد قليل، أو انتقل إلى الذكاء الاصطناعي المدمج."
+    },
+    "cloud": {
+      "turnOn": "فعّل {{provider}} في إعدادات GameMate (الذكاء الاصطناعي والإنترنت) أولًا.",
+      "addKey": "أضف مفتاح {{provider}} API في إعدادات الذكاء الاصطناعي لـ GameMate أولًا.",
+      "pickModel": "اختر نموذج {{provider}} في إعدادات الذكاء الاصطناعي لـ GameMate.",
+      "timeout": "استغرق {{provider}} وقتًا طويلًا للرد.",
+      "unreachable": "تعذّر الوصول إلى {{provider}}. تحقّق من اتصالك بالإنترنت.",
+      "badKey": "رفض {{provider}} مفتاح API. تحقّق منه في إعدادات الذكاء الاصطناعي لـ GameMate.",
+      "error": "خطأ من {{provider}}‏ {{status}}{{detail}}",
+      "noAnswer": "لم يُجب {{provider}}{{reason}}.",
+      "needConsent": "وافق على شروط {{provider}} أولًا.",
+      "notAKey": "لا يبدو هذا مفتاح {{provider}} API.",
+      "notAllowed": "رفض {{provider}} هذا الطلب{{detail}}.",
+      "usageLimit": "بلغت حد استخدام {{provider}}. حاول لاحقًا أو انتقل إلى ذكاء اصطناعي آخر.",
+      "noCredit": "لم يبقَ رصيد في حسابك لدى {{provider}} أو بلغ حد الإنفاق. أضف رصيدًا هناك أو انتقل إلى ذكاء اصطناعي آخر.",
+      "busy": "{{provider}} مشغول الآن. حاول مرة أخرى بعد قليل، أو انتقل إلى ذكاء اصطناعي آخر.",
+      "cantEncrypt": "لا يستطيع Windows تشفير المفتاح على هذا الحاسوب، لذا لن يحفظه GameMate."
     },
     "builtin": {
       "failed": "فشل الذكاء الاصطناعي المدمج: {{detail}}",
@@ -701,7 +699,6 @@
   },
   "answers": {
     "reason": {
-      "geminiNotSetUp": "Gemini غير مُعَدّ",
       "noLocalModel": "لا يوجد نموذج محلي",
       "screenshot": "قراءة لقطة شاشة",
       "recipe": "وصفة من بيانات GameMate",
@@ -709,8 +706,10 @@
       "longQuestion": "سؤال طويل",
       "longConversation": "محادثة طويلة",
       "quick": "سؤال سريع",
-      "geminiUnreachable": "تعذّر الوصول إلى Gemini",
-      "localUnreachable": "تعذّر الوصول إلى النموذج المحلي"
+      "localUnreachable": "تعذّر الوصول إلى النموذج المحلي",
+      "onlineNotSetUp": "لم يُعَدّ أي ذكاء اصطناعي عبر الإنترنت",
+      "cloudUnreachable": "تعذّر الوصول إلى {{provider}}",
+      "cantSee": "لا يستطيع {{provider}} رؤية لقطات الشاشة"
     },
     "noAnswer": "لم أجد إجابة موثوقة عن ذلك.",
     "meant": "أظن أنك تقصد {{name}}.",
@@ -884,5 +883,55 @@
       "download": "لم يكتمل التنزيل. حاول مرة أخرى.",
       "corrupt": "كان التنزيل تالفًا، لذا تم حذفه. حاول مرة أخرى."
     }
+  },
+  "cloud": {
+    "about": {
+      "gemini": "إجابات أذكى وفهم أفضل للشاشة، باستخدام مفتاح Google API الخاص بك.",
+      "openai": "نماذج GPT من OpenAI، باستخدام مفتاح API الخاص بك.",
+      "openrouter": "نماذج من شركات كثيرة بمفتاح واحد خاص بك. أنت تختار النموذج."
+    },
+    "setUp": "إعداد {{provider}}",
+    "setUpFirst": "{{provider}} (أعِدّه أولًا)",
+    "intro": "{{provider}} ذكاء اصطناعي سحابي اختياري. إذا فعّلته:",
+    "sent": "عندما يجيب {{provider}}، تُرسَل أسئلتك والمحادثة حتى الآن وما بحث عنه GameMate من أجلها وأي لقطات شاشة إلى {{company}}، وقد تكون خوادمها خارج بلدك.",
+    "stepsIn": "يتولى {{provider}} المهام التي تختاره لها، ويجيب أيضًا عندما يتعذّر ذلك على ذكاء اصطناعي آخر تستخدمه عبر الإنترنت. أما المهام المضبوطة على «على هذا الحاسوب» فلا تخرج إلى الإنترنت أبدًا.",
+    "handles": {
+      "gemini": "تتعامل Google مع هذه البيانات وفق <terms>شروط Gemini API</terms> و<privacy>سياسة خصوصية Google</privacy>، لا وفق شروط GameMate. مع المفتاح المجاني، قد تستخدم Google ما ترسله لتحسين منتجاتها وقد يراجعه أشخاص، إلا في الاتحاد الأوروبي والمنطقة الاقتصادية الأوروبية وسويسرا والمملكة المتحدة. لا تشارك معلومات شخصية.",
+      "openai": "تتعامل OpenAI مع هذه البيانات وفق <terms>اتفاقية الخدمات</terms> و<privacy>سياسة الخصوصية</privacy> الخاصتين بها، لا وفق شروط GameMate. وتقول OpenAI إنها لا تدرّب نماذجها على ما يُرسَل بمفتاح API إلا إذا سمحت بذلك، وإنها تحتفظ به حتى 30 يومًا للتحقق من إساءة الاستخدام. لا تشارك معلومات شخصية.",
+      "openrouter": "يمرّرها OpenRouter إلى الشركة التي تشغّل النموذج الذي تختاره، في أي بلد كانت، ويتعامل معها وفق <terms>شروطه</terms> و<privacy>سياسة خصوصيته</privacy>، لا وفق شروط GameMate. يطلب GameMate منه ألا يستخدم إلا شركات لا تجمع بياناتك، لذلك لا تعمل بعض النماذج المجانية. لا تشارك معلومات شخصية."
+    },
+    "cost": "يُحاسَب حسابك لدى {{provider}} على ما تستخدمه. لا يستطيع GameMate رؤية هذه التكاليف أو الحدّ منها.",
+    "age": {
+      "gemini": "تشترط Google أن يكون عمرك 18 عامًا أو أكثر. وفي الاتحاد الأوروبي والمنطقة الاقتصادية الأوروبية وسويسرا والمملكة المتحدة، تطلب شروط Google مفتاح API مدفوعًا (مع تفعيل الفوترة) في تطبيقات كهذه.",
+      "openai": "تشترط OpenAI أن يكون عمرك 13 عامًا على الأقل، وأن يأذن لك أحد والديك أو ولي أمرك إذا كنت دون 18 عامًا.",
+      "openrouter": "يشترط OpenRouter أن يكون عمرك 18 عامًا أو أكثر."
+    },
+    "canTurnOff": "يمكنك إيقاف {{provider}} في أي وقت، وعندها يحذف GameMate مفتاحك.",
+    "agree": {
+      "gemini": "عمري 18 عامًا أو أكثر وأوافق على إرسال هذه البيانات إلى Google.",
+      "openai": "عمري 18 عامًا أو أكثر، أو لدي إذن من أحد والديّ أو ولي أمري، وأوافق على إرسال هذه البيانات إلى OpenAI.",
+      "openrouter": "عمري 18 عامًا أو أكثر وأوافق على إرسال هذه البيانات إلى OpenRouter وإلى الشركة التي تشغّل النموذج."
+    },
+    "turnOn": "تفعيل {{provider}}",
+    "turnOff": "إيقاف {{provider}}",
+    "turnOffHelp": "يحذف مفتاحك، وتعود مهامه إلى الذكاء الاصطناعي على هذا الحاسوب.",
+    "getKey": "احصل على مفتاح من <link>{{site}}</link>. يتحقق GameMate منه لدى {{company}} قبل حفظه.",
+    "keyOf": "مفتاح {{provider}} API",
+    "modelOf": "نموذج {{provider}}",
+    "modelHelp": {
+      "gemini": "نماذج Flash سريعة وتتيح أكبر قدر من الاستخدام المجاني.",
+      "openai": "النماذج التي في اسمها «mini» أو «luna» أسرع وأرخص.",
+      "openrouter": "تختلف الأسعار كثيرًا بين النماذج: تحقق منها أولًا على openrouter.ai."
+    },
+    "use": "استخدام {{provider}}",
+    "useHelp": "أوقف هذا الخيار لإيقاف {{provider}} مؤقتًا دون حذف مفتاحك.",
+    "order": "ترتيب الذكاء الاصطناعي عبر الإنترنت",
+    "orderHelp": "إذا تعذّر الوصول إلى أحدها أو استُنفد حدّه، يسأل GameMate التالي. ويأتي الذكاء الاصطناعي على هذا الحاسوب أخيرًا دائمًا.",
+    "moveUp": "نقل {{provider}} إلى أعلى",
+    "moveDown": "نقل {{provider}} إلى أسفل",
+    "everythingRunsOnThisPc": "كل شيء يعمل على هذا الحاسوب ما لم تختر ذكاءً اصطناعيًا عبر الإنترنت لمهمة ما.",
+    "autoHelp": "تلقائي: تبقى الأسئلة السريعة والوصفات على هذا الحاسوب، وتذهب لقطات الشاشة والأسئلة التي تحتاج إلى تفكير أكثر (الاستراتيجية والتجهيزات والمزارع والزعماء) إلى {{provider}}. وإذا تعذّر الوصول إلى أحدها، يجيب التالي.",
+    "companionHelp": "متابعة لعبتك. مع ذكاء اصطناعي عبر الإنترنت تُرسَل لقطات شاشة كل بضع ثوانٍ، وقد يستهلك ذلك حدود المفتاح المجاني أو يكلّف مالًا.",
+    "companionCantSee": "النموذج الذي اخترته لهذا الذكاء الاصطناعي لا يستطيع رؤية لقطات الشاشة، لذلك لا يمكن للرفيق متابعة لعبتك به. اختر نموذجًا آخر أو ذكاءً اصطناعيًا آخر."
   }
 }

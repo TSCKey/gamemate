@@ -16,6 +16,12 @@ export const LINKS = {
   geminiTerms: 'https://ai.google.dev/gemini-api/terms',
   googlePrivacy: 'https://policies.google.com/privacy',
   geminiKey: 'https://aistudio.google.com/apikey',
+  openaiTerms: 'https://openai.com/policies/services-agreement/',
+  openaiPrivacy: 'https://openai.com/policies/privacy-policy/',
+  openaiKey: 'https://platform.openai.com/api-keys',
+  openrouterTerms: 'https://openrouter.ai/terms',
+  openrouterPrivacy: 'https://openrouter.ai/privacy',
+  openrouterKey: 'https://openrouter.ai/settings/keys',
   wikiDisclaimer: 'https://minecraft.wiki/w/Minecraft_Wiki:General_disclaimer',
   lfmLicense: 'https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/blob/main/LICENSE'
 }

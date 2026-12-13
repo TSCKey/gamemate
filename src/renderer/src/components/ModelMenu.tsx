@@ -1,14 +1,35 @@
 import { useState } from 'react'
-import type { LocalModelStatus, ModelInfo, Settings } from '../../../preload/index.d'
+import type {
+  CloudModel,
+  CloudProvider,
+  LocalModelStatus,
+  ModelInfo,
+  Settings,
+  SettingsPatch
+} from '../../../preload/index.d'
+import {
+  CLOUD_PROVIDERS,
+  isCloudProvider,
+  PROVIDERS,
+  providerReady,
+  readyProviders
+} from '../../../shared/providers'
 import { Dropdown, MenuItem, MenuLabel, MenuSeparator } from './Menu'
 import { t } from '../i18n'
 
 // Gemini variants that can't chat (image, speech, embeddings…) aren't worth listing here.
-const CHAT_GEMINI = (name: string): boolean =>
-  !/image|tts|live|audio|embed|native|learnlm|robotics|computer-use/.test(name)
-const MAX_GEMINI_CHOICES = 6
+const NOT_CHAT = /image|tts|live|audio|embed|native|learnlm|robotics|computer-use/
+const MAX_CHOICES = 6
 
-// Small picker under the question box: Auto, a model on this PC (built-in or Ollama), or Gemini.
+// The models worth offering in the small menu. OpenRouter has hundreds: those are for Settings.
+function choicesFor(id: CloudProvider, chosen: CloudModel, models: CloudModel[]): CloudModel[] {
+  const others =
+    id === 'openrouter' ? [] : models.filter((m) => m.id !== chosen.id && !NOT_CHAT.test(m.id))
+  return [chosen, ...others].slice(0, MAX_CHOICES)
+}
+
+// Small picker under the question box: Auto, a model on this PC (built-in or Ollama), or one of
+// the online AIs the player set up.
 function ModelMenu({
   settings,
   update,
@@ -17,34 +38,25 @@ function ModelMenu({
   onOpenSettings
 }: {
   settings: Settings
-  update: (patch: Partial<Settings>) => void
+  update: (patch: SettingsPatch) => void
   // Ollama's models, if Ollama is running.
   models: ModelInfo[]
   localModels: LocalModelStatus[]
   onOpenSettings: (tab: 'models' | 'ai') => void
 }): React.JSX.Element {
-  // Loaded when the menu opens, so Google isn't asked for the list on every start.
-  const [gemini, setGemini] = useState<{ hasKey: boolean; models: string[] } | null>(null)
+  // Loaded when the menu opens, so nobody is asked for the list on every start.
+  const [cloudModels, setCloudModels] = useState<Partial<Record<CloudProvider, CloudModel[]>>>({})
+  const online = readyProviders(settings)
 
-  const loadGemini = async (): Promise<void> => {
-    if (!settings.geminiConsent) {
-      setGemini({ hasKey: false, models: [] })
-      return
-    }
-    const { hasKey } = await window.api.gemini.status()
-    const list = hasKey ? await window.api.gemini.models().catch(() => []) : []
-    setGemini({ hasKey, models: list })
+  const loadCloudModels = async (): Promise<void> => {
+    const listed = online.filter((id) => id !== 'openrouter')
+    const lists = await Promise.all(
+      listed.map((id) => window.api.providers.models(id).catch((): CloudModel[] => []))
+    )
+    setCloudModels(Object.fromEntries(listed.map((id, i) => [id, lists[i]])))
   }
 
   const engine = settings.answersEngine
-  // Settings may already say Gemini is usable before the menu has asked for the key status.
-  const geminiReady = settings.geminiConsent && (gemini?.hasKey ?? Boolean(settings.geminiModel))
-  const geminiChoices = [
-    settings.geminiModel,
-    ...(gemini?.models ?? []).filter((m) => CHAT_GEMINI(m) && m !== settings.geminiModel)
-  ]
-    .filter(Boolean)
-    .slice(0, MAX_GEMINI_CHOICES)
   const installed = localModels.filter((m) => m.installed)
   const builtinName =
     localModels.find((m) => m.id === settings.builtinModel)?.name ?? t('modelMenu.builtInAi')
@@ -52,8 +64,8 @@ function ModelMenu({
   const label =
     engine === 'auto'
       ? t('modelMenu.auto')
-      : engine === 'gemini'
-        ? `☁ ${settings.geminiModel || 'Gemini'}`
+      : isCloudProvider(engine)
+        ? `☁ ${settings.providers[engine].model || PROVIDERS[engine].name}`
         : settings.localBackend === 'builtin'
           ? builtinName
           : settings.model || t('modelMenu.chooseAModel')
@@ -66,16 +78,16 @@ function ModelMenu({
       triggerClassName="model-trigger"
       align="end"
       direction="up"
-      onOpen={loadGemini}
+      onOpen={loadCloudModels}
     >
       <>
         <MenuItem
           title={t('modelMenu.auto')}
           description={
-            geminiReady ? t('modelMenu.picksThisPcOrGemini') : t('modelMenu.picksThisPcOrGemini2')
+            online.length ? t('modelMenu.picksForEachQuestion') : t('modelMenu.picksSetUpFirst')
           }
           checked={engine === 'auto'}
-          disabled={!geminiReady}
+          disabled={!online.length}
           onSelect={() => update({ answersEngine: 'auto' })}
         />
         <MenuSeparator />
@@ -123,19 +135,35 @@ function ModelMenu({
           </>
         )}
         <MenuSeparator />
-        <MenuLabel>{t('modelMenu.geminiCloud')}</MenuLabel>
-        {geminiReady ? (
-          geminiChoices.map((m) => (
-            <MenuItem
-              key={m}
-              title={m}
-              checked={engine === 'gemini' && settings.geminiModel === m}
-              onSelect={() => update({ answersEngine: 'gemini', geminiModel: m })}
-            />
-          ))
-        ) : (
+        {online.map((id) => (
+          <div key={id} role="group" aria-label={PROVIDERS[id].name}>
+            <MenuLabel>{t('modelMenu.cloud', { provider: PROVIDERS[id].name })}</MenuLabel>
+            {choicesFor(
+              id,
+              {
+                id: settings.providers[id].model,
+                capabilities: settings.providers[id].capabilities
+              },
+              cloudModels[id] ?? []
+            ).map((m) => (
+              <MenuItem
+                key={m.id}
+                title={m.id}
+                description={m.capabilities.vision ? undefined : t('modelMenu.textOnly')}
+                checked={engine === id && settings.providers[id].model === m.id}
+                onSelect={() =>
+                  update({
+                    answersEngine: id,
+                    providers: { [id]: { model: m.id, capabilities: m.capabilities } }
+                  })
+                }
+              />
+            ))}
+          </div>
+        ))}
+        {CLOUD_PROVIDERS.some((id) => !providerReady(settings, id)) && (
           <MenuItem
-            title={t('modelMenu.setUpGemini')}
+            title={t('modelMenu.setUpOnline')}
             description={t('modelMenu.smarterAnswersWithYourOwn')}
             onSelect={() => onOpenSettings('ai')}
           />

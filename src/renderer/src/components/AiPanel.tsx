@@ -1,49 +1,16 @@
-import { useEffect, useState } from 'react'
-import type { AnswerEngine, Engine, Settings } from '../../../preload/index.d'
-import { errorMessage } from '../hooks/useSettings'
+import { useState } from 'react'
+import type { AnswerEngine, Engine, Settings, SettingsPatch } from '../../../preload/index.d'
+import {
+  isCloudProvider,
+  PROVIDERS,
+  providerReady,
+  readyProviders
+} from '../../../shared/providers'
 import { LINKS } from '../constants'
+import CloudProviders, { ProviderOrder } from './CloudProviders'
 import { ExternalLink, Field, Section, Toggle } from './ui'
 import { Trans } from 'react-i18next'
 import { t } from '../i18n'
-
-// A sensible default from the player's model list: a regular Flash model if there is one.
-function pickDefaultModel(models: string[]): string {
-  const flash = models.filter((m) => /flash/.test(m) && !/lite|image|tts|live|audio|embed/.test(m))
-  return (flash.find((m) => !/preview|exp/.test(m)) ?? flash[0] ?? models[0]) || ''
-}
-
-// What the player agrees to before anything is sent to Google.
-function GeminiConsent({ onAgree }: { onAgree: () => void }): React.JSX.Element {
-  const [checked, setChecked] = useState(false)
-  return (
-    <div className="consent">
-      <p>{t('aiPanel.geminiIsAnOptionalCloud')}</p>
-      <ul className="privacy-list">
-        <li>{t('aiPanel.forTheJobsYouSet')}</li>
-        <li>
-          <Trans
-            i18nKey="aiPanel.googleHandlesThatData"
-            components={{
-              terms: <ExternalLink href={LINKS.geminiTerms} />,
-              privacy: <ExternalLink href={LINKS.googlePrivacy} />
-            }}
-          />
-        </li>
-        <li>{t('aiPanel.googleRequiresYouToBe')}</li>
-        <li>{t('aiPanel.youCanTurnGeminiOff')}</li>
-      </ul>
-      <label className="check">
-        <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} />
-        {t('aiPanel.iM18OrOlder')}
-      </label>
-      <div className="button-row">
-        <button type="button" className="primary" disabled={!checked} onClick={onAgree}>
-          {t('aiPanel.turnOnGemini')}
-        </button>
-      </div>
-    </div>
-  )
-}
 
 // What the player agrees to before GameMate searches the web through Gemini.
 function SearchConsent({
@@ -117,61 +84,19 @@ function AiPanel({
   localName
 }: {
   settings: Settings
-  update: (patch: Partial<Settings>) => void
+  update: (patch: SettingsPatch) => void
   // The model "On this PC" stands for: built-in or Ollama.
   localName: string
 }): React.JSX.Element {
-  const [hasKey, setHasKey] = useState(false)
-  const [models, setModels] = useState<string[]>([])
-  const [keyInput, setKeyInput] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
-  const consent = settings.geminiConsent
   const [askLookups, setAskLookups] = useState(false)
   const [cleared, setCleared] = useState(false)
   const [askSearch, setAskSearch] = useState(false)
-  // Web search goes through Gemini, so it needs Gemini turned on with a key.
-  const searchPossible = consent && hasKey
-
-  useEffect(() => {
-    if (!consent) return
-    window.api.gemini.status().then(({ hasKey }) => {
-      setHasKey(hasKey)
-      if (hasKey) window.api.gemini.models().then(setModels, (e) => setError(errorMessage(e)))
-    })
-  }, [consent])
-
-  const saveKey = async (): Promise<void> => {
-    setBusy(true)
-    setError(null)
-    try {
-      const list = await window.api.gemini.setKey(keyInput)
-      setHasKey(true)
-      setModels(list)
-      setKeyInput('')
-      if (!list.includes(settings.geminiModel)) update({ geminiModel: pickDefaultModel(list) })
-    } catch (e) {
-      setError(errorMessage(e))
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  const removeKey = async (): Promise<void> => {
-    await window.api.gemini.clearKey()
-    setHasKey(false)
-    setModels([])
-    // Without a key Gemini can't be used, so fall back to the local model.
-    update({ answersEngine: 'local', commentaryEngine: 'local' })
-  }
-
-  const turnOff = (): void => {
-    // The main process deletes the key and switches both jobs back to the local model.
-    update({ geminiConsent: false })
-    setHasKey(false)
-    setModels([])
-  }
+  // Google's web search goes through Gemini, so it needs Gemini set up, whichever AI answers.
+  const searchPossible = providerReady(settings, 'gemini')
+  const online = readyProviders(settings)
+  const companionAi = settings.commentaryEngine
+  const companionBlind =
+    isCloudProvider(companionAi) && !settings.providers[companionAi].capabilities.vision
 
   const engineSelect = <T extends AnswerEngine>(
     value: T,
@@ -181,28 +106,31 @@ function AiPanel({
   ): React.JSX.Element => (
     <select value={value} aria-label={label} onChange={(e) => onChange(e.target.value as T)}>
       {withAuto && (
-        <option value="auto" disabled={!hasKey}>
-          {hasKey ? t('aiPanel.autoDecidePerQuestion') : t('aiPanel.autoAddAKeyFirst')}
+        <option value="auto" disabled={!online.length}>
+          {online.length ? t('aiPanel.autoDecidePerQuestion') : t('aiPanel.autoAddAKeyFirst')}
         </option>
       )}
       <option value="local">{t('aiPanel.onThisPc', { name: localName })}</option>
-      <option value="gemini" disabled={!hasKey}>
-        {hasKey ? 'Gemini' : t('aiPanel.geminiAddAKeyFirst')}
-      </option>
+      {settings.providerOrder.map((id) => {
+        const provider = PROVIDERS[id].name
+        const ready = providerReady(settings, id)
+        return (
+          <option key={id} value={id} disabled={!ready}>
+            {ready ? provider : t('cloud.setUpFirst', { provider })}
+          </option>
+        )
+      })}
     </select>
   )
 
   return (
     <>
-      <Section
-        title={t('aiPanel.whichAiAnswers')}
-        description={t('aiPanel.everythingRunsOnThisPc')}
-      >
+      <Section title={t('aiPanel.whichAiAnswers')} description={t('cloud.everythingRunsOnThisPc')}>
         <Field
           label={t('aiPanel.yourQuestions')}
           help={
             settings.answersEngine === 'auto'
-              ? 'Auto: quick questions and recipes stay on this PC; screenshots and questions that need more thinking (strategy, builds, farms, bosses) go to Gemini. If one AI can’t be reached, the other answers.'
+              ? t('cloud.autoHelp', { provider: online[0] ? PROVIDERS[online[0]].name : '' })
               : t('aiPanel.chatAndTheInGame')
           }
         >
@@ -213,86 +141,20 @@ function AiPanel({
             true
           )}
         </Field>
-        <Field label={t('aiPanel.companion')} help={t('aiPanel.watchingYourGameOnGemini')}>
+        <Field
+          label={t('aiPanel.companion')}
+          help={companionBlind ? t('cloud.companionCantSee') : t('cloud.companionHelp')}
+        >
           {engineSelect<Engine>(
             settings.commentaryEngine,
             (commentaryEngine) => update({ commentaryEngine }),
             t('aiPanel.aiForTheCompanion')
           )}
         </Field>
+        <ProviderOrder settings={settings} update={update} localName={localName} />
       </Section>
 
-      <Section title="Google Gemini" description={t('aiPanel.smarterAnswersAndBetterScreen')}>
-        {!consent ? (
-          <GeminiConsent onAgree={() => update({ geminiConsent: true })} />
-        ) : (
-          <>
-            {hasKey ? (
-              <>
-                <Field label={t('aiPanel.model')} help={t('aiPanel.flashModelsAreFastAnd')}>
-                  <select
-                    value={settings.geminiModel}
-                    onChange={(e) => update({ geminiModel: e.target.value })}
-                  >
-                    {!models.includes(settings.geminiModel) && (
-                      <option value={settings.geminiModel}>
-                        {settings.geminiModel || t('aiPanel.choose')}
-                      </option>
-                    )}
-                    {models.map((m) => (
-                      <option key={m} value={m}>
-                        {m}
-                      </option>
-                    ))}
-                  </select>
-                </Field>
-                <Field label={t('aiPanel.apiKey')} help={t('aiPanel.savedOnThisPcEncrypted')}>
-                  <button type="button" onClick={removeKey}>
-                    {t('aiPanel.removeKey')}
-                  </button>
-                </Field>
-              </>
-            ) : (
-              <Field
-                label={t('aiPanel.apiKey')}
-                help={
-                  <Trans
-                    i18nKey="aiPanel.getOneAt"
-                    components={{ link: <ExternalLink href={LINKS.geminiKey} /> }}
-                  />
-                }
-              >
-                <form
-                  className="key-form"
-                  onSubmit={(e) => {
-                    e.preventDefault()
-                    saveKey()
-                  }}
-                >
-                  <input
-                    type="password"
-                    value={keyInput}
-                    onChange={(e) => setKeyInput(e.target.value)}
-                    placeholder={t('aiPanel.pasteYourKey')}
-                    aria-label={t('aiPanel.geminiApiKey')}
-                    autoComplete="off"
-                    spellCheck={false}
-                  />
-                  <button type="submit" className="primary" disabled={busy || !keyInput.trim()}>
-                    {busy ? t('aiPanel.checking') : t('aiPanel.save')}
-                  </button>
-                </form>
-              </Field>
-            )}
-            {error && <p className="error-text">{error}</p>}
-            <Field label={t('aiPanel.turnOffGemini')} help={t('aiPanel.deletesYourKeyAndGoes')}>
-              <button type="button" className="danger" onClick={turnOff}>
-                {t('aiPanel.turnOff')}
-              </button>
-            </Field>
-          </>
-        )}
-      </Section>
+      <CloudProviders settings={settings} update={update} />
 
       <Section title={t('aiPanel.answers')}>
         <Field

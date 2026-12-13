@@ -1,6 +1,7 @@
-// The built-in engine's models and the player's Gemini key.
-import { primeCommentaryModel, primeModel } from '../ai/engines'
+// The built-in engine's models, and the online AIs' keys and models.
+import { clearRests, primeCommentaryModel, primeModel } from '../ai/engines'
 import { listGeminiModels } from '../ai/gemini'
+import { listProviderModels } from '../ai/openai'
 import { runningModel, stopCommentaryEngine, stopMainEngine } from '../ai/llamaEngine'
 import { stopPaddle } from '../ocr/paddle'
 import {
@@ -13,10 +14,32 @@ import {
   localModelStatuses,
   removeLocalModel
 } from '../ai/localModels'
-import { clearGeminiKey, getGeminiKey, hasGeminiKey, setGeminiKey } from '../system/secrets'
+import { clearKey, getKey, hasKey, setKey } from '../system/secrets'
 import { handle } from '../system/security'
 import { getSettings, updateSettings } from '../system/settings'
 import { t } from '../system/i18n'
+import {
+  capabilitiesOf,
+  isCloudProvider,
+  PROVIDERS,
+  readyProviders,
+  type CloudModel,
+  type CloudProvider
+} from '../../shared/providers'
+
+const modelsOf = async (id: CloudProvider, key: string): Promise<CloudModel[]> =>
+  id === 'gemini'
+    ? (await listGeminiModels(key)).map((model) => ({
+        id: model,
+        capabilities: capabilitiesOf(id, model)
+      }))
+    : listProviderModels(id, key)
+
+// Renderer input is untrusted.
+function providerId(value: unknown): CloudProvider {
+  if (!isCloudProvider(value)) throw new Error('Unknown provider.')
+  return value
+}
 
 export function registerModelHandlers(): void {
   handle('local-models:list', () => localModelStatuses())
@@ -50,25 +73,49 @@ export function registerModelHandlers(): void {
     else if (runningModel() === id) await stopMainEngine()
     await removeLocalModel(id)
   })
-  handle('gemini:status', () => ({ hasKey: hasGeminiKey() }))
-  handle('gemini:set-key', async (_event, key: unknown) => {
-    if (!getSettings().geminiConsent) throw new Error(t('errors.gemini.needConsent'))
+  handle('providers:status', (_event, id: unknown) => ({ hasKey: hasKey(providerId(id)) }))
+  handle('providers:set-key', async (_event, value: unknown, key: unknown) => {
+    const id = providerId(value)
+    const provider = PROVIDERS[id].name
+    if (!getSettings().providers[id].consent) {
+      throw new Error(t('errors.cloud.needConsent', { provider }))
+    }
     // Key formats change (newer ones contain dots), so only drop stray whitespace and quotes
-    // from copy-pasting and require characters that are safe in a header; Google does the
+    // from copy-pasting and require characters that are safe in a header; the provider does the
     // real check below.
     const trimmed =
       typeof key === 'string' ? key.replace(/\s+/g, '').replace(/^["']|["']$/g, '') : ''
     if (!/^[\x21-\x7e]{20,300}$/.test(trimmed)) {
-      throw new Error(t('errors.gemini.notAKey'))
+      throw new Error(t('errors.cloud.notAKey', { provider }))
     }
     // Check the key works before saving it.
-    const models = await listGeminiModels(trimmed)
-    setGeminiKey(trimmed)
+    const models = await modelsOf(id, trimmed)
+    // The consent may have been withdrawn meanwhile.
+    if (!getSettings().providers[id].consent) {
+      throw new Error(t('errors.cloud.needConsent', { provider }))
+    }
+    setKey(id, trimmed)
+    clearRests()
     return models
   })
-  handle('gemini:clear-key', () => clearGeminiKey())
-  handle('gemini:models', () => {
-    const key = getGeminiKey()
-    return key ? listGeminiModels(key) : []
+  // Without a key the provider can't be used: its jobs go back to the AI on this PC.
+  handle('providers:clear-key', (_event, value: unknown) => {
+    const id = providerId(value)
+    clearKey(id)
+    const settings = updateSettings({ providers: { [id]: { model: '' } } })
+    const { answersEngine, commentaryEngine } = settings
+    const orphaned =
+      answersEngine === id || (answersEngine === 'auto' && !readyProviders(settings).length)
+    return updateSettings({
+      ...(orphaned ? { answersEngine: 'local' } : {}),
+      ...(commentaryEngine === id ? { commentaryEngine: 'local' } : {}),
+      ...(id === 'gemini' ? { webSearch: false } : {})
+    })
+  })
+  handle('providers:models', (_event, value: unknown) => {
+    const id = providerId(value)
+    // Nothing is asked without consent, not even for its models.
+    const key = getSettings().providers[id].consent ? getKey(id) : null
+    return key ? modelsOf(id, key) : []
   })
 }

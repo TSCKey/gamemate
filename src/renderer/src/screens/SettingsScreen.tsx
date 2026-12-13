@@ -1,4 +1,10 @@
-import type { AppInfo, LocalModelStatus, ModelInfo, Settings } from '../../../preload/index.d'
+import type {
+  AppInfo,
+  LocalModelStatus,
+  ModelInfo,
+  Settings,
+  SettingsPatch
+} from '../../../preload/index.d'
 import AboutPanel from '../components/AboutPanel'
 import AiPanel from '../components/AiPanel'
 import CompanionPanel from '../components/CompanionPanel'
@@ -40,7 +46,7 @@ function SettingsScreen({
   onTab: (tab: SettingsTab) => void
   onClose: () => void
   settings: Settings
-  update: (patch: Partial<Settings>) => void
+  update: (patch: SettingsPatch) => void
   models: ModelInfo[]
   modelError: string | null
   reloadModels: () => void

@@ -2,6 +2,7 @@ import { mkdtempSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { localEngine } from './helpers/engines'
 import type { PackAnswer } from '../src/main/games/mods/service'
 
 // Questions about a modpack, answered from the pack's own mod files: what the AI is given, what
@@ -39,7 +40,7 @@ vi.mock('../src/main/ai/gemini', () => ({
 
 const { ask } = await import('../src/main/ai/assistant')
 
-const engine = { provider: 'ollama' as const, model: 'test' }
+const engine = localEngine('ollama')
 const modpack = {
   name: 'My Pack',
   path: 'C:/packs/my',

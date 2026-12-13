@@ -2,6 +2,7 @@ import { mkdtempSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { localEngine } from './helpers/engines'
 import type { PackAnswer } from '../src/main/games/mods/service'
 import type { KeylessRequest, KeylessResult } from '../src/main/web/keyless'
 import { LANGUAGES } from '../src/shared/languages'
@@ -69,7 +70,7 @@ const { ask } = await import('../src/main/ai/assistant')
 const { claimsNonexistence, mentions, notFoundText } = await import('../src/main/ai/honest')
 const { packToolText } = await import('../src/main/ai/packMaterial')
 
-const engine = { provider: 'ollama' as const, model: 'test' }
+const engine = localEngine('ollama')
 const game = {
   id: 'minecraft',
   name: 'Minecraft',

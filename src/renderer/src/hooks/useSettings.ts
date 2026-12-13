@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { ModelInfo, Settings } from '../../../preload/index.d'
+import type { ModelInfo, Settings, SettingsPatch } from '../../../preload/index.d'
 import { t } from '../i18n'
 
 export function errorMessage(error: unknown): string {
@@ -13,14 +13,14 @@ export function useSettings(): {
   settings: Settings | null
   models: ModelInfo[]
   modelError: string | null
-  update: (patch: Partial<Settings>) => void
+  update: (patch: SettingsPatch) => void
   reloadModels: () => Promise<void>
 } {
   const [settings, setSettings] = useState<Settings | null>(null)
   const [models, setModels] = useState<ModelInfo[]>([])
   const [modelError, setModelError] = useState<string | null>(null)
 
-  const update = useCallback((patch: Partial<Settings>) => {
+  const update = useCallback((patch: SettingsPatch) => {
     window.api.updateSettings(patch).then(setSettings)
   }, [])
 

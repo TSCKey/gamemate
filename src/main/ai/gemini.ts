@@ -1,5 +1,5 @@
 import { t } from '../system/i18n'
-import { UnreachableError } from './errors'
+import { QuotaError, UnreachableError } from './errors'
 import { requestSignal, throwIfStopped } from './stop'
 // Minimal client for Google's Gemini API (generateContent), used only when the player opts in.
 // The API key is sent in a header, never in the URL.
@@ -72,20 +72,14 @@ export class GeminiRequestError extends Error {
   }
 }
 
-// "Too many requests", with how long to wait from Google's own details: a daily limit lasts until
-// midnight Pacific time, a per-minute one only as long as Google asks (or a minute).
-export class QuotaError extends UnreachableError {
-  constructor(readonly until: number) {
-    super(t('errors.gemini.usageLimit'))
-  }
-}
-
 interface GoogleErrorDetail {
   '@type'?: string
   retryDelay?: string
   violations?: { quotaId?: string }[]
 }
 
+// How long Google asks to wait, from its own details: a daily limit lasts until midnight Pacific
+// time, a per-minute one only as long as Google asks (or a minute).
 function quotaWait(details: GoogleErrorDetail[], now = new Date()): number {
   const daily = details.some((d) =>
     (d.violations ?? []).some((v) => /per ?day/i.test(v.quotaId ?? ''))
@@ -154,7 +148,9 @@ async function send(
       throw new Error(t('errors.gemini.badKey'))
     }
     if (res.status === 403) throw new Error(t('errors.gemini.keyNotAllowed'))
-    if (res.status === 429) throw new QuotaError(quotaWait(details))
+    if (res.status === 429) {
+      throw new QuotaError(quotaWait(details), t('errors.gemini.usageLimit'))
+    }
     // Still busy after a second try: in Auto mode the built-in AI answers instead.
     if (BUSY.has(res.status)) throw new UnreachableError(t('errors.gemini.busy'))
     throw new GeminiRequestError(
@@ -358,7 +354,9 @@ export async function searchWeb(
   query: string
 ): Promise<WebSearchResult> {
   if (!/^[\w.-]+$/.test(model)) throw new Error('Invalid Gemini model name.')
-  if (webSearchPaused()) throw new QuotaError(searchPausedUntil)
+  if (webSearchPaused()) {
+    throw new QuotaError(searchPausedUntil, t('errors.gemini.usageLimit'))
+  }
   const data = await call<GeminiResponse>(apiKey, `models/${model}:generateContent`, {
     contents: [
       {
