@@ -17,15 +17,15 @@ session, on branch `guides-aloud`; tag `checkpoint-2026-12-13-before-guides-alou
 
 ## Tasks
 
-- [ ] 1. `Settings.answersAloudOnly: boolean` (default false). Test: companion-settings.
-- [ ] 2. `src/main/voice/aloud.ts`: `chosenVoice(settings)`, `canReadAloud(settings)`,
+- [x] 1. `Settings.answersAloudOnly: boolean` (default false). Test: companion-settings.
+- [x] 2. `src/main/voice/aloud.ts`: `chosenVoice(settings)`, `canReadAloud(settings)`,
       `readingStarted(answer: boolean)`, `readingAnswer()`, `stopReadingAnswer()`,
       `readingDone(failed)` (true when an answer wasn't heard). `voice:speak` takes
       `{ answer?, comment? }`. Test: voice-speak.
-- [ ] 3. `toggleOverlay` sends `overlay:listen-quietly` instead of showing the window; `showOverlay()`
+- [x] 3. `toggleOverlay` sends `overlay:listen-quietly` instead of showing the window; `showOverlay()`
       behind `overlay:show`. Test: overlay-window.
-- [ ] 4. `voice/cues.ts`, `recordQuestion(onLevel, onOpen)`, `useVoiceInput(settings, onText, onEvent)`,
+- [x] 4. `voice/cues.ts`, `recordQuestion(onLevel, onOpen)`, `useVoiceInput(settings, onText, onEvent)`,
       `aloudProblem(settings, models)`; the in-game window uses them. Test: aloud-only.
-- [ ] 5. The switch in General. Test: aloud-only.
-- [ ] 6. `SetupGuide.tsx` with `GuideButton({ id })`, `Section`'s `guide` prop. Test: setup-guides.
-- [ ] 7. Eight languages, README, all checks, the running app.
+- [x] 5. The switch in General. Test: aloud-only.
+- [x] 6. `SetupGuide.tsx` with `GuideButton({ id })`, `Section`'s `guide` prop. Test: setup-guides.
+- [x] 7. Eight languages, README, all checks, the running app.
