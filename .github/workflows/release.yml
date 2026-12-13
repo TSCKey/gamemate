@@ -71,7 +71,7 @@ jobs:
       - name: Upload the app folder for signing
         if: env.SIGNED == 'true'
         id: unsigned-app
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: unsigned-app
           path: dist/win-unpacked
@@ -98,7 +98,7 @@ jobs:
       - name: Upload the installer for signing
         if: env.SIGNED == 'true'
         id: unsigned-installer
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: unsigned-installer
           path: dist/GameMate-Setup-*.exe
@@ -184,7 +184,7 @@ jobs:
       - name: Build the Microsoft Store package
         run: node scripts/store/build-msix.mjs --if-ready
       - name: Keep the Microsoft Store package with this run
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: microsoft-store-package
           path: dist/GameMate-*.appx
