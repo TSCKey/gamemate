@@ -74,7 +74,7 @@ const PROPERTIES = new Set(
     combien vie degats faible faiblesse plus encore est-ce
     cuanto cuanta cuantos cuantas vida dano debil debilidad mas
     quanto quanta quantos quantas fraco fraqueza mais
-    quanti quante vita danno danni debole debolezza piu
+    cosa quanti quante vita danno danni debole debolezza piu
     كم صحه ضرر ضعف اكثر
     कितना कितनी कितने हेल्थ कमजोरी और`)
 )
@@ -101,7 +101,7 @@ const KINDS = new Set(
 
 // "And …", "what about …": the rest replaces or narrows what was asked before.
 const LEAD = new RegExp(
-  `^(?:(?:and|also|or|but|so|then|ok|okay|und|oder|aber|et|ou|mais|y|o|pero|e|ma|mas|aur|और)[ ,]+)*` +
+  `^(?:(?:and|also|or|but|so|then|ok|okay|und|oder|aber|et|ou|mais|y|o|pero|e|ma|mas|aur|और)[ ,]+|و(?=(?:في|مع|بدون)[ ]))*` +
     `(?:(?:what about|how about|was ist mit|wie sieht es mit|qu'en est-il (?:de|du|des)|et pour|que tal|y que tal|e quanto a|e per|ماذا عن|وماذا عن)[ ]+)?`
 )
 const QUESTION_WORDS = wholePhrases(
@@ -114,7 +114,7 @@ const QUESTION_WORDS = wholePhrases(
 )
 // "In expert mode", "with a bow": the same question under other conditions.
 const CONDITION =
-  /^(?:in|on|at|with|without|during|after|before|while|as|im|am|mit|ohne|beim|bei|nach|vor|dans|en|avec|sans|sur|con|sin|com|sem|no|na|nel|nella|senza|في|مع|بدون)\s/
+  /^(?:in|on|at|with|without|during|after|before|while|as|im|am|mit|ohne|beim|bei|nach|vor|dans|en|avec|sans|sur|con|sin|com|sem|no|na|nel|nella|senza|في|مع|بدون)\s|(?:में|पर|के साथ|के बिना)$/u
 const ARTICLES =
   /^(?:the|a|an|der|die|das|den|dem|ein|eine|einen|le|la|les|l'|un|une|el|los|las|una|o|os|as|um|uma|il|lo|gli|i)[ ]+/
 // Between a thing and "it", these keep both in the same question: "a piston and use it".
@@ -281,7 +281,8 @@ function resolve(
   const rest = written.slice(lead).trim()
   if (lead && rest && !QUESTION_WORDS.test(fold(rest))) {
     const before = withoutEnd(state.question)
-    if (CONDITION.test(fold(rest))) return { question: `${before} ${rest}`, subject, named: [] }
+    if (CONDITION.test(fold(withoutEnd(rest))))
+      return { question: `${before} ${rest}`, subject, named: [] }
     const thing = withoutEnd(rest).replace(new RegExp(ARTICLES, 'iu'), '')
     if (named.length) {
       // The same question about another thing.

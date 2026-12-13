@@ -106,6 +106,13 @@ describe('a follow-up question', () => {
     ['¿Cómo derroto al wither?', '¿dónde puedo encontrarlo?', 'wither'],
     ['Como derroto o wither?', 'o que ele solta?', 'wither'],
     ['Come sconfiggo il wither?', 'dove lo trovo?', 'wither'],
+    ['Come sconfiggo il wither?', 'cosa lascia?', 'wither'],
+    ['كيف أهزم Moon Lord؟', 'وفي وضع الخبير؟', 'كيف أهزم Moon Lord في وضع الخبير'],
+    [
+      'Moon Lord को कैसे हराएं?',
+      'और एक्सपर्ट मोड में?',
+      'Moon Lord को कैसे हराएं एक्सपर्ट मोड में'
+    ],
     ['كيف اهزم التنين؟', 'كيف اهزمه؟', 'dragon'],
     ['एंडर ड्रैगन को कैसे हराएं?', 'उसे कहाँ ढूंढें?', 'ender dragon']
   ])('works in every language: %s %s', (first, question, about) => {
