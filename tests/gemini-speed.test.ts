@@ -15,6 +15,7 @@ vi.mock('electron', () => ({
 const gemini = await import('../src/main/ai/gemini')
 const { complete } = await import('../src/main/ai/llm')
 const { isUnreachable } = await import('../src/main/ai/engines')
+const { BlockedError } = await import('../src/main/ai/contentFilter')
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -261,5 +262,36 @@ describe('Web search when Google says "too many requests"', () => {
     await expect(gemini.searchWeb('key', 'gemini-3.5-flash', 'meta')).rejects.toThrow()
     expect(fetch).toHaveBeenCalledTimes(1)
     expect(gemini.webSearchPaused()).toBe(true)
+  })
+})
+
+describe('Gemini’s own safety check', () => {
+  it('is asked for with every answer, strictly', async () => {
+    const fetch = vi.fn(async () => sse([chunk([{ text: 'Hi.' }], { finishReason: 'STOP' })]))
+    vi.stubGlobal('fetch', fetch)
+    await complete(engine, ask, { onText: () => {} })
+    const init = (fetch.mock.calls[0] as unknown[])[1] as { body: string }
+    const { safetySettings } = JSON.parse(init.body)
+    expect(safetySettings).toHaveLength(4)
+    expect(safetySettings[0]).toEqual({
+      category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+      threshold: 'BLOCK_LOW_AND_ABOVE'
+    })
+  })
+
+  it('counts as blocked when it stops an answer, also halfway through', async () => {
+    for (const chunks of [
+      [{ promptFeedback: { blockReason: 'PROHIBITED_CONTENT' } }],
+      [chunk([{ text: 'So, ' }]), { candidates: [{ finishReason: 'SAFETY' }] }]
+    ]) {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => sse(chunks))
+      )
+      const error = await complete(engine, ask, { onText: () => {} }).catch((e: unknown) => e)
+      expect(error).toBeInstanceOf(BlockedError)
+      // Auto mode must not hand the question to the next AI.
+      expect(isUnreachable(error)).toBe(false)
+    }
   })
 })

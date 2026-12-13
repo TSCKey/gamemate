@@ -696,6 +696,8 @@
       "cantSee": "{{provider}} kann keine Screenshots ansehen"
     },
     "noAnswer": "Dazu habe ich keine verlässliche Antwort gefunden.",
+    "blocked": "Dabei kann ich nicht helfen. Frag mich etwas zu deinem Spiel.",
+    "blockedSelfHarm": "Es tut mir leid, dass es dir so geht. Bitte sprich mit jemandem, dem du vertraust, oder mit einem Krisentelefon: findahelpline.com nennt kostenlose Angebote für jedes Land. Wenn du gerade in Gefahr bist, ruf den Notruf an.",
     "meant": "Ich glaube, du meinst {{name}}.",
     "notFound": {
       "name": "Ich konnte „{{name}}“ nicht finden.",

@@ -700,6 +700,8 @@
       "cantSee": "{{provider}} no puede ver capturas de pantalla"
     },
     "noAnswer": "No encontré una respuesta fiable a eso.",
+    "blocked": "No puedo ayudarte con eso. Pregúntame algo sobre tu juego.",
+    "blockedSelfHarm": "Siento que estés pasando por esto. Habla con alguien de confianza o con una línea de ayuda: findahelpline.com muestra líneas gratuitas por país. Si ahora mismo corres peligro, llama al número de emergencias.",
     "meant": "Creo que te refieres a {{name}}.",
     "notFound": {
       "name": "No he podido encontrar «{{name}}».",

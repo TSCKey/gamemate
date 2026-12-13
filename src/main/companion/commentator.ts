@@ -23,6 +23,7 @@ import { CorrelationEngine } from '../geis/correlation'
 import { RULES } from '../geis/rules'
 import { pipelineTap } from '../geis/tap'
 import { MatchMemory, type MatchContext } from './matchMemory'
+import { unsuitable } from '../ai/contentFilter'
 import { offVoice, voiceFor } from './gameVoice'
 import { SessionMemory } from './sessionMemory'
 import {
@@ -347,13 +348,15 @@ export class Commentator {
     const problem = (text: string): string | null =>
       !text
         ? 'the AI gave no usable line'
-        : isRepeat(text, recent)
-          ? 'too close to a recent comment'
-          : claimsTooMuch(text, decision.events)
-            ? 'it claimed more than was seen'
-            : wrongWord(text)
-              ? `it used a word that doesn't fit ${options.game.name}`
-              : null
+        : unsuitable(text)
+          ? "the content filter doesn't allow it"
+          : isRepeat(text, recent)
+            ? 'too close to a recent comment'
+            : claimsTooMuch(text, decision.events)
+              ? 'it claimed more than was seen'
+              : wrongWord(text)
+                ? `it used a word that doesn't fit ${options.game.name}`
+                : null
     const first = cleanReaction(await this.deps.generate(prompt), decision.tier)
     const firstProblem = problem(first)
     if (!firstProblem) return { text: first, why: '' }

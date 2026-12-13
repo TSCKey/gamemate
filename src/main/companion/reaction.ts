@@ -239,6 +239,7 @@ export function reactionPrompt(request: ReactionRequest): string {
           ]
         : []),
     '- Use game terms like clutch, ace or comeback only if the list above says so.',
+    '- Keep it suitable for teenagers: no swearing, nothing sexual, no drugs, no gore.',
     '- You do not know their name: never call the player by a name.',
     '- If a number comes from what you remember, say "at least" or avoid the exact number.',
     ...(game.competitive

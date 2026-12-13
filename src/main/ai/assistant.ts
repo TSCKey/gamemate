@@ -62,6 +62,14 @@ import {
   type WebSearchRequest
 } from './webSearch'
 import { buildQuery } from '../search/query'
+import {
+  BlockedError,
+  blockedText,
+  checkText,
+  SAFETY_RULE,
+  streamedText,
+  type Blocked
+} from './contentFilter'
 import { classifyIntent, TIME_SENSITIVE as CURRENT_INTENTS } from '../search/intent'
 export type { AnsweredBy }
 
@@ -211,6 +219,7 @@ function systemPrompt(ctx: AssistantContext): string {
     answerLanguageRule(ctx.language ?? 'en', ctx.webLookup && !!ctx.game.wiki),
     NO_ANSWER_RULE,
     HONEST_RULE,
+    SAFETY_RULE,
     'Write plain text: no Markdown, headings or bold.',
     'When the user attaches a screenshot, it shows their screen right now: base your answer on what is actually visible in it, and say so if something is unclear or not visible.',
     minecraftRules(ctx),
@@ -917,11 +926,65 @@ async function runTool(
 export async function ask(ctx: AssistantContext, history: ChatMessage[]): Promise<AssistantReply> {
   asking++
   try {
-    return await answer(ctx, history)
+    return await filtered(ctx, history)
   } finally {
     asking--
   }
 }
+
+// Every answer goes through the content filter here, whichever AI writes it: the question, the
+// text while it is written and the finished answer.
+async function filtered(ctx: AssistantContext, history: ChatMessage[]): Promise<AssistantReply> {
+  const refuse = (kind: Blocked | null): AssistantReply => {
+    // Which kind, never the words.
+    console.info(`Answer blocked by the content filter: ${kind ?? 'refused by the AI'}`)
+    const content = blockedText(kind)
+    ctx.onText?.(content)
+    return { role: 'assistant', content, answeredBy: answeredBy(ctx) }
+  }
+  throwIfStopped(ctx.signal)
+  const question = checkText(history.at(-1)?.content ?? '').blocked
+  if (question) return refuse(question)
+
+  let blocked: Blocked | null = null
+  // Stops the AI as soon as it writes something that can't be shown.
+  const halt = new AbortController()
+  const onText = ctx.onText
+    ? (text: string): void => {
+        if (blocked) return
+        const checked = streamedText(text)
+        blocked = checked.blocked
+        if (blocked) halt.abort()
+        else ctx.onText?.(checked.text)
+      }
+    : undefined
+  const signal = ctx.signal ? AbortSignal.any([ctx.signal, halt.signal]) : halt.signal
+  let reply: AssistantReply
+  try {
+    reply = await answer({ ...ctx, onText, signal }, history)
+  } catch (error) {
+    throwIfStopped(ctx.signal)
+    if (blocked || error instanceof BlockedError) return refuse(blocked)
+    throw error
+  }
+  const checked = checkText(reply.content)
+  if (blocked || checked.blocked) return refuse(blocked ?? checked.blocked)
+  // The last word was held back while the answer was written.
+  ctx.onText?.(checked.text)
+  // A page or picture with such a title isn't linked either.
+  const fits = (name: string): boolean => !checkText(name).blocked
+  return {
+    ...reply,
+    content: checked.text,
+    ...(reply.sources ? { sources: reply.sources.filter((s) => fits(s.title)) } : {}),
+    ...(reply.pictures ? { pictures: reply.pictures.filter((p) => fits(p.caption)) } : {})
+  }
+}
+
+const answeredBy = (ctx: AssistantContext): AnsweredBy => ({
+  provider: isCloudProvider(ctx.engine.providerId) ? ctx.engine.providerId : 'local',
+  model: ctx.engine.model
+})
 
 async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<AssistantReply> {
   throwIfStopped(ctx.signal)
@@ -1228,10 +1291,7 @@ async function finish(
   return {
     role: 'assistant',
     content: empty ? instead : content,
-    answeredBy: {
-      provider: isCloudProvider(ctx.engine.providerId) ? ctx.engine.providerId : 'local',
-      model: ctx.engine.model
-    },
+    answeredBy: answeredBy(ctx),
     ...(out.recipes.length && !empty ? { recipes: out.recipes } : {}),
     ...(sources.length ? { sources } : {}),
     ...(pictures.length ? { pictures } : {}),

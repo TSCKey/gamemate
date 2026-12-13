@@ -696,6 +696,8 @@
       "cantSee": "{{provider}} can’t look at screenshots"
     },
     "noAnswer": "I couldn’t find a reliable answer to that.",
+    "blocked": "I can’t help with that. Ask me something about your game.",
+    "blockedSelfHarm": "I’m sorry you’re going through this. Please talk to someone you trust or to a crisis line: findahelpline.com lists free ones by country. If you’re in danger right now, call your local emergency number.",
     "meant": "I think you mean {{name}}.",
     "notFound": {
       "name": "I couldn’t find “{{name}}”.",
