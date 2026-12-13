@@ -26,7 +26,9 @@ function ChatBubble({ message, onAuto }: { message: Message; onAuto: boolean }):
       <Pictures pictures={message.pictures} />
       <Sources sources={message.sources} />
       <SearchSuggestions html={message.searchSuggestions} />
-      {onAuto && message.answeredBy && <AnsweredByLabel by={message.answeredBy} />}
+      {message.answeredBy && (onAuto || message.answeredBy.reason) && (
+        <AnsweredByLabel by={message.answeredBy} />
+      )}
     </div>
   )
 }

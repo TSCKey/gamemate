@@ -47,19 +47,18 @@ the Microsoft Store Policies, so check the current text before submitting.
 
 ## Product identity
 
-When you reserve the name, Partner Center gives the package its identity (Apps and games →
-GameMate → Product management → **Product identity**). Copy these three values into
-`build/store-identity.json` and commit them (they're public: Windows shows them for every
-installed package):
+The name is reserved as **Game Mate** and the identity is filled in. Partner Center gives the package its identity (Apps and games →
+GameMate → Product management → **Product identity**). These three values are in
+`build/store-identity.json` (they're public: Windows shows them for every installed package).
+The package's display name must be the reserved name, so `electron-builder.yml` says "Game Mate":
 
-| Partner Center                          | store-identity.json    | Looks like                          |
-| --------------------------------------- | ---------------------- | ----------------------------------- |
-| Package/Identity/Name                   | `identityName`         | `12345TSCKey.GameMate`              |
-| Package/Identity/Publisher              | `publisher`            | `CN=1A2B3C4D-…` (a GUID)            |
-| Package/Properties/PublisherDisplayName | `publisherDisplayName` | `Omar Abulebda` (already filled in) |
+| Partner Center                          | store-identity.json    | Value                    |
+| --------------------------------------- | ---------------------- | ------------------------ |
+| Package/Identity/Name                   | `identityName`         | `TSCKey.GameMate`        |
+| Package/Identity/Publisher              | `publisher`            | `CN=ECEE3E56-…` (a GUID) |
+| Package/Properties/PublisherDisplayName | `publisherDisplayName` | `TSCKey`                 |
 
-Until they're filled in, `npm run build:store` stops with a message, and the release workflow
-skips the package. `npm run build:store -- --test` builds one with test values for trying it on
+`npm run build:store -- --test` builds one with test values for trying it on
 your own PC.
 
 ## Public pages (for the owner to publish)
@@ -93,8 +92,7 @@ question (see third-party-components.md).
 1. **Developer account:** register at Partner Center (storedeveloper.microsoft.com) as an
    individual. Microsoft announced in 2025 that individual registration is free; check the
    current terms when you register. This needs ID verification.
-2. **Reserve the name:** Partner Center → Apps and games → New product → **MSIX or PWA app** →
-   "GameMate". Copy the product identity into `build/store-identity.json` (above).
+2. **Reserve the name:** done ("Game Mate", December 2026).
 3. **Run the certification kit** on the package (below). It needs administrator rights.
 4. **Public pages:** publish the privacy policy and support page (above).
 5. **Enter the listing:** paste listing.md and the IARC answers; upload the screenshots; set the
@@ -107,7 +105,7 @@ Run Microsoft's Windows App Certification Kit (part of the Windows SDK) in a ter
 **as administrator**:
 
 ```powershell
-& "${env:ProgramFiles(x86)}\Windows Kits\10\App Certification Kit\appcert.exe" test -appxpackagepath "$PWD\dist\GameMate-0.6.0.appx" -reportoutputpath "$PWD\dist\wack-report.xml"
+& "${env:ProgramFiles(x86)}\Windows Kits\10\App Certification Kit\appcert.exe" test -appxpackagepath "$PWD\dist\GameMate-0.6.1.appx" -reportoutputpath "$PWD\dist\wack-report.xml"
 ```
 
 The result is "PASSED" or "FAILED" at the top of the report (open the XML in a browser). Partner
@@ -117,11 +115,11 @@ To try a test package on this PC (Developer Mode is on here):
 
 1. `npm run build:store -- --test`
 2. Unpack it with the SDK's makeappx (7-Zip loses a file):
-   `makeappx unpack /p dist\GameMate-0.6.0.appx /d <empty folder> /o`
+   `makeappx unpack /p dist\GameMate-0.6.1.appx /d <empty folder> /o`
 3. Delete `AppxBlockMap.xml` and `[Content_Types].xml` from that folder, then
    `Add-AppxPackage -Register <folder>\AppxManifest.xml`.
-4. Start **GameMate** from the Start menu. It reads your real `%APPDATA%\gamemate` through
-   Windows' merged view (settings, Gemini key, models), so quit your installed GameMate first.
+4. Start **Game Mate** from the Start menu. It reads your real `%APPDATA%\gamemate` through
+   Windows' merged view (settings, API keys, models), so quit your installed GameMate first.
 5. Remove it with `Get-AppxPackage GameMate.LocalTest | Remove-AppxPackage`.
 
 ## Pre-submission checklist

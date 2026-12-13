@@ -96,7 +96,7 @@ describe('every translation', () => {
       '⏸ Pause',
       'Modpack',
       '✦ Auto',
-      'Gemini (cloud)',
+      '{{provider}} (cloud)',
       'Volume',
       'Observation',
       'Expressive',
@@ -109,7 +109,7 @@ describe('every translation', () => {
     de: ['Modpack', 'Wiki: {{wiki}}', 'Updates', 'Status', '📷 Screenshot', 'Normal', 'Text'],
     es: ['Modpack', 'Wiki: {{wiki}}', 'General', 'Normal', 'ritual', 'mod'],
     pt: ['Modpack', 'Wiki: {{wiki}}', 'Volume', 'Normal', 'item', 'ritual', 'mod'],
-    it: ['Modpack', 'Wiki: {{wiki}}', 'Gemini (cloud)', 'Volume', '📷 Screenshot', 'mod']
+    it: ['Modpack', 'Wiki: {{wiki}}', '{{provider}} (cloud)', 'Volume', '📷 Screenshot', 'mod']
   }
 
   for (const { code } of LANGUAGES.filter((l) => l.code !== 'en')) {

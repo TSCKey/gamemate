@@ -58,6 +58,6 @@ describe('searchMods', () => {
   })
 
   it('says when nothing matches', () => {
-    expect(searchMods(pack, 'botania')).toMatch(/No installed mod/)
+    expect(searchMods(pack, 'botania')).toMatch(/found no installed mod/)
   })
 })

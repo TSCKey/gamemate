@@ -6,6 +6,7 @@ import { readdir, readFile, stat } from 'fs/promises'
 import { homedir } from 'os'
 import { basename, dirname, join } from 'path'
 import { promisify } from 'util'
+import { matchName } from '../search/fuzzy'
 import type { WikiLookup } from './wiki'
 import type { ModpackSummary } from '../../shared/types'
 export type { ModpackSummary }
@@ -17,6 +18,9 @@ export interface Mod {
 
 export interface Modpack {
   name: string
+  // The pack's name for searches online ("StoneBlock 4"), '' for one the player put together
+  // themself: what they called it says nothing to anyone else.
+  searchName?: string
   // The pack's folder.
   path: string
   // e.g. "26.1.2" ('' if unknown).
@@ -31,6 +35,9 @@ interface CurseForgeInstance {
   gameVersion?: string
   lastPlayed?: string
   baseModLoader?: { name?: string } | null
+  // 0 for a profile the player made themself.
+  projectID?: number
+  installedModpack?: { name?: string } | null
   installedAddons?: { name?: string; webSiteURL?: string; isEnabled?: boolean }[]
 }
 
@@ -55,6 +62,20 @@ function loaderName(raw: string | undefined): string {
   // Fabric and Quilt repeat the Minecraft version at the end ("0.20.1-1.20.1").
   const number = version.join('-').replace(/-\d+\.\d+(\.\d+)?$/, '')
   return `${names[kind.toLowerCase()] ?? kind} ${number}`.trim()
+}
+
+// A pack's name as players and websites write it: "FTB StoneBlock 4" → "StoneBlock 4", "All the
+// Mods 10 - ATM10" → "All the Mods 10".
+export function packSearchName(name: string): string {
+  const clean = name
+    .replace(/[_�]+/g, ' ')
+    .replace(/\([^)]*\)|\[[^\]]*\]/g, ' ')
+    .replace(/\bv?\d+\.\d+(\.\d+)*\S*/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  const first = clean.split(/ [-–|] /)[0].trim()
+  const short = (first.length >= 4 ? first : clean).replace(/^FTB (Presents )?(?=\S{4,})/i, '')
+  return short.slice(0, 60).trim()
 }
 
 async function readInstance(dir: string): Promise<CurseForgeInstance | null> {
@@ -112,6 +133,9 @@ export async function readModpack(path: string): Promise<Modpack | null> {
   if (instance) {
     return {
       name: instance.name || basename(path),
+      searchName: instance.projectID
+        ? packSearchName(instance.installedModpack?.name || instance.name || basename(path))
+        : '',
       path,
       minecraftVersion: instance.gameVersion ?? '',
       loader: loaderName(instance.baseModLoader?.name),
@@ -129,6 +153,7 @@ export async function readModpack(path: string): Promise<Modpack | null> {
   const folder = /^\.?minecraft$/i.test(basename(path)) ? basename(dirname(path)) : basename(path)
   return {
     name: folder,
+    searchName: packSearchName(folder),
     path,
     minecraftVersion: '',
     loader: '',
@@ -160,17 +185,28 @@ export async function gameDirOfProcess(pid: number): Promise<string | null> {
   }
 }
 
-// Mods whose name contains every word of the query.
+// Mods whose name fits a query: the ones that have every word of it first, then close ones
+// (typos, parts of the name, words in another order).
 export function searchMods(pack: Modpack, query: string): string {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
-  const hits = pack.mods.filter((m) => words.every((w) => m.name.toLowerCase().includes(w)))
-  if (!words.length) return `"${pack.name}" has ${pack.mods.length} mods.`
-  return hits.length
-    ? `Installed in "${pack.name}": ${hits
-        .slice(0, 20)
-        .map((m) => m.name)
-        .join(', ')}${hits.length > 20 ? ` and ${hits.length - 20} more` : ''}.`
-    : `No installed mod in "${pack.name}" matches "${query}".`
+  const asked = query.toLowerCase().split(/\s+/).filter(Boolean)
+  if (!asked.length) return `"${pack.name}" has ${pack.mods.length} mods.`
+  const list = (mods: Mod[]): string =>
+    `${mods
+      .slice(0, 20)
+      .map((m) => m.name)
+      .join(', ')}${mods.length > 20 ? ` and ${mods.length - 20} more` : ''}`
+  const hits = pack.mods.filter((m) => asked.every((w) => m.name.toLowerCase().includes(w)))
+  if (hits.length) return `Installed in "${pack.name}": ${list(hits)}.`
+  const close = pack.mods
+    .flatMap((mod) => {
+      const match = matchName(query, mod.name)
+      return match ? [{ mod, score: match.score }] : []
+    })
+    .sort((a, b) => b.score - a.score)
+  if (close.length) {
+    return `Installed in "${pack.name}" with a name close to "${query}": ${list(close.map((c) => c.mod))}. If one is what the player means, begin with "I think you mean" and its name.`
+  }
+  return `GameMate found no installed mod in "${pack.name}" with a name like "${query}". It may go by another name, or be something the pack itself adds: say you couldn't find it, not that it doesn't exist.`
 }
 
 function cleanMarkdown(text: string): string {
@@ -201,12 +237,16 @@ export async function modInfo(name: string): Promise<WikiLookup> {
   const search = await modrinth<{ hits: { project_id: string; title: string }[] }>(
     `/search?query=${encodeURIComponent(query)}&limit=5&facets=${facets}`
   )
-  const wanted = query.toLowerCase()
-  const hit =
-    search.hits.find((h) => h.title.toLowerCase() === wanted) ??
-    search.hits.find((h) => h.title.toLowerCase().includes(wanted)) ??
-    search.hits[0]
-  if (!hit) return { text: `Modrinth has no mod called "${query}".`, source: null }
+  // Modrinth always returns something: only a mod whose name fits is read.
+  const hit = search.hits
+    .map((h) => ({ ...h, score: matchName(query, h.title)?.score ?? 0 }))
+    .sort((a, b) => b.score - a.score)[0]
+  if (!hit || hit.score < 0.6) {
+    return {
+      text: `GameMate found no mod with a name like "${query}" on Modrinth. It may be on another site or go by another name: say you couldn't find it, not that it doesn't exist.`,
+      source: null
+    }
+  }
   const project = await modrinth<{
     slug: string
     title: string

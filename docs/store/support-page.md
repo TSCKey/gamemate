@@ -11,7 +11,7 @@ Draft of the public support page (the Store listing's support link). Publish it 
   report), or email **TSCKey1@outlook.com**.
 - **Security problems:** email TSCKey1@outlook.com, not a public issue.
 - Please say which GameMate version you use (Settings → About GameMate) and which AI answered
-  ("On this PC", Ollama or Gemini).
+  ("On this PC", Ollama or an online AI).
 
 ## Common questions
 
@@ -34,7 +34,7 @@ from the makers of your games. Check important things yourself.
 
 **What does GameMate send over the internet?**
 Nothing about you until you turn on a feature that needs it. The Privacy Policy lists every
-connection. Google Gemini is optional and uses your own API key.
+connection. Google Gemini, OpenAI and OpenRouter are optional and use your own API key.
 
 **How do I remove my data?**
 Settings → Privacy & legal → Delete my data removes everything GameMate stored on your PC.

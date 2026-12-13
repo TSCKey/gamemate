@@ -9,6 +9,8 @@ import type { Worker } from 'worker_threads'
 import { freeModelsAfterMs, idleTimer } from '../../../shared/idle'
 import { getSettings } from '../../system/settings'
 import { allowModPage, allowWiki } from '../../system/links'
+import { isLookup } from '../../search/lookup'
+import { modInfo } from '../modpacks'
 import { lookupWiki, type WikiLookup } from '../wiki'
 import type { BuildJob, BuildMessage } from './build.worker'
 import { MINECRAFT_LANGUAGE } from './jarScan'
@@ -42,12 +44,23 @@ export interface IndexStatus {
 }
 
 export interface PackAnswer {
-  // 'building': the index isn't ready yet (it is being built); 'nothing': nothing in the pack's
-  // files fits the question.
-  status: 'ok' | 'nothing' | 'building' | 'off'
+  // 'building': the index isn't ready yet (it is being built); 'failed': it couldn't be built;
+  // 'nothing': neither the pack's files nor the mods' pages have what the question is about.
+  status: 'ok' | 'nothing' | 'building' | 'failed' | 'off'
   findings: Finding[]
   // Pages from the mods' own wikis about what was found.
   wiki: { finding: number; lookup: WikiLookup; site: WikiSite; general: boolean }[]
+  // The mod's page on Modrinth, when neither its files nor its wiki say how.
+  modPage?: WikiLookup
+  // The name the player most likely means, when they wrote it differently.
+  meant?: string
+  // What the question is about in the player's words, the names in it nothing in the pack has,
+  // and names that come close (when nothing fits).
+  topic?: string
+  unknown?: string[]
+  closest?: string[]
+  // Where GameMate looked.
+  looked?: ('pack' | 'modWikis' | 'modrinth')[]
   // What the pack changes on top of its mods (KubeJS, CraftTweaker, datapacks).
   overrides: string[]
   ms: number
@@ -95,7 +108,7 @@ export async function ensureIndex(instance: string): Promise<void> {
   checkedAt.set(instance, Date.now())
   // The small list of jars the index was built from, not the index itself.
   const manifest = await loadPackManifest(cacheDir(), instance)
-  if (manifest && manifest.language === language() && (await isCurrent(manifest, cacheDir()))) {
+  if (manifest && manifest.language === language() && (await isCurrent(manifest))) {
     return
   }
   await startBuild(instance)
@@ -260,32 +273,21 @@ export async function searchModpack(
   if (!indexAllowed()) return empty('off')
   void ensureIndex(instance)
   const pack = await load(instance)
-  if (!pack) return empty(building.has(instance) ? 'building' : 'nothing')
+  if (!pack) return empty(failed.has(instance) ? 'failed' : 'building')
   idle.touch()
-  const hits = pack.search.search(question, 6)
-  // The best match, and a second one only when it is nearly as good and about something else.
-  const chosen = hits.slice(0, 1)
-  const second = hits[1]
-  if (
-    second &&
-    hits[0] &&
-    second.score > hits[0].score * 0.8 &&
-    second.doc.kind !== hits[0].doc.kind
-  ) {
-    chosen.push(second)
-  }
-  // A weak match (one word of several, say) isn't an answer.
-  const strong = chosen.filter((h) => h.coverage >= 0.5)
+  const found = pack.search.find(question)
   const findings: Finding[] = []
-  for (const hit of strong.slice(0, options.limit ?? 2)) {
+  for (const hit of found.chosen.slice(0, options.limit ?? 2)) {
     if (options.signal?.aborted) throw options.signal.reason
     findings.push(await pack.writer.write(hit, wikiFor))
   }
   for (const finding of findings) for (const link of finding.links) allowModPage(link.url)
   const wiki: PackAnswer['wiki'] = []
+  const looked: PackAnswer['looked'] = ['pack']
+  let modPage: WikiLookup | undefined
   if (options.webLookup && findings[0]) {
     const first = findings[0]
-    const own = wikiSiteOf(first.mod)
+    const own = first.packsOwnWay ? null : wikiSiteOf(first.mod)
     const query = first.title.replace(/^Ritual:\s*/i, '')
     // The mod's own wiki first; the general modded wiki only when the pack's files hold no
     // steps and the mod has no wiki of its own.
@@ -301,11 +303,44 @@ export async function searchModpack(
         wiki.push({ finding: 0, lookup, site, general: !own })
       }
     }
+    // Something a mod adds that neither its files nor its wiki explain: the mod's own page.
+    if (first.mod && first.mod.id !== 'minecraft' && !first.hasSteps && !wiki.length) {
+      const page = await within(modInfo(first.mod.name), 3_500)
+      if (options.signal?.aborted) throw options.signal.reason
+      if (page?.source) modPage = page
+    }
+  } else if (
+    options.webLookup &&
+    found.topic &&
+    words(found.topic).length <= 5 &&
+    isLookup(question)
+  ) {
+    // Nothing in the pack's files: a wiki for mods, and a mod by that name.
+    const site = asWikiSite(GENERAL_MOD_WIKI)
+    const [lookup, page] = await Promise.all([
+      site ? within(lookupWiki(site, found.topic), 3_500) : null,
+      within(modInfo(found.topic), 3_500)
+    ])
+    if (options.signal?.aborted) throw options.signal.reason
+    if (lookup) looked.push('modWikis')
+    if (page) looked.push('modrinth')
+    if (site && lookup?.source && pageFits(lookup.source.title, found.topic)) {
+      allowWiki(site)
+      wiki.push({ finding: -1, lookup, site, general: true })
+    }
+    if (page?.source) modPage = page
   }
+  if (modPage?.source) allowModPage(modPage.source.url)
   return {
-    status: findings.length ? 'ok' : 'nothing',
+    status: findings.length || wiki.length || modPage ? 'ok' : 'nothing',
     findings,
     wiki,
+    ...(modPage ? { modPage } : {}),
+    ...(found.meant ? { meant: found.meant } : {}),
+    topic: found.topic,
+    unknown: found.unknown,
+    closest: found.closest,
+    looked,
     overrides: pack.summary.overrides.kinds,
     ms: Date.now() - started
   }

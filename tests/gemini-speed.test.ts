@@ -2,6 +2,7 @@ import { mkdtempSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cloudEngine } from './helpers/engines'
 
 const userData = mkdtempSync(join(tmpdir(), 'gamemate-gemini-speed-'))
 vi.mock('electron', () => ({
@@ -38,7 +39,7 @@ function sse(chunks: object[], { stallAfter }: { stallAfter?: number } = {}): Re
 const chunk = (parts: object[], extra: object = {}): object => ({
   candidates: [{ content: { role: 'model', parts }, ...extra }]
 })
-const engine = { provider: 'gemini' as const, model: 'gemini-3.5-flash-lite', apiKey: 'key' }
+const engine = cloudEngine('gemini', 'gemini-3.5-flash-lite')
 const ask = [{ role: 'user' as const, content: 'How do I beat the Ender Dragon?' }]
 
 describe('Gemini answers', () => {

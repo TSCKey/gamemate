@@ -4,6 +4,7 @@
 
 import type { LanguageCode } from './languages'
 import type { FreeModelsAfter } from './idle'
+import { CLOUD_PROVIDERS, type CloudProvider, type ProviderSettings } from './providers'
 
 // ── Settings ────────────────────────────────────────────────────────────────────────────────
 
@@ -41,7 +42,7 @@ export type SpeakAnswers = (typeof SPEAK_ANSWERS)[number]
 export const VOICE_ENGINES = ['kokoro', 'supertonic'] as const
 export type VoiceEngine = (typeof VOICE_ENGINES)[number]
 
-export const ENGINES = ['local', 'gemini'] as const
+export const ENGINES = ['local', ...CLOUD_PROVIDERS] as const
 export type Engine = (typeof ENGINES)[number]
 // Where "on this PC" models run: GameMate's built-in engine, or the player's Ollama install.
 export const LOCAL_BACKENDS = ['builtin', 'ollama'] as const
@@ -67,14 +68,17 @@ export type FeatureChoices = {
 
 // The current Terms of Use and Privacy Policy (docs/TERMS.md and docs/PRIVACY.md). Bump it when
 // either changes in a way players must accept again.
-export const TERMS_VERSION = 3
+export const TERMS_VERSION = 5
 
 // When the player gave each optional consent (ISO date, '' if given before GameMate kept dates).
 export interface ConsentDates {
   games?: string
   lookups?: string
   gemini?: string
+  openai?: string
+  openrouter?: string
   search?: string
+  keyless?: string
 }
 
 // Speech recognition models ('listen') and GameMate's natural voice ('speak').
@@ -135,20 +139,24 @@ export interface Settings {
   // version, so nothing shows until the next update).
   lastSeenVersion: string
   // Which AI answers questions (or 'auto' to decide per question), and which watches the game:
-  // the local model or Gemini (opt-in).
+  // the local model or an online AI (opt-in).
   answersEngine: AnswerEngine
   commentaryEngine: Engine
   // Write the companion's comments with the fine-tuned comment writer (localModels.ts) when it is
   // downloaded and comments are in English; the main model still watches the screen.
   commentaryModel: boolean
-  // Gemini model id, e.g. from the list GameMate fetches with the player's key.
-  geminiModel: string
+  // The online AIs: the player's consent to each, whether it is in use, and its model.
+  providers: Record<CloudProvider, ProviderSettings>
+  // The order they are asked in when one can't answer. The AI on this PC always comes last.
+  providerOrder: CloudProvider[]
   // Let the AI look things up on game wikis and Modrinth.
   webLookup: boolean
   // With webLookup: also read games' official news and patch notes (their sites and Steam).
   officialLookups: boolean
   // Let the AI search the web with Google, through Gemini (needs Gemini).
   webSearch: boolean
+  // With webLookup: search the web without Gemini (DuckDuckGo) and read reviewed pages.
+  keylessSearch: boolean
   // Long, detailed answers instead of short, direct ones.
   detailedAnswers: boolean
   // The Terms of Use version the player accepted (0 = not accepted), and when. Without the
@@ -157,8 +165,6 @@ export interface Settings {
   termsAcceptedAt: string
   // When each optional consent was given, kept on this PC as the record of it.
   consents: ConsentDates
-  // The player agreed to send data to Google to use Gemini (required before a key is saved).
-  geminiConsent: boolean
   // Closing the window keeps GameMate in the tray (for the shortcuts and companion) instead
   // of quitting.
   closeToTray: boolean
@@ -188,6 +194,11 @@ export interface Settings {
   minecraftModpack: string
   // Read the modpack's mod files (names, recipes, guide books) on this PC for exact answers.
   modpackIndex: boolean
+}
+
+// A change to the settings: any of them, and for an online AI only what changes about it.
+export type SettingsPatch = Omit<Partial<Settings>, 'providers'> & {
+  providers?: Partial<Record<CloudProvider, Partial<ProviderSettings>>>
 }
 
 // ── Games and wikis ─────────────────────────────────────────────────────────────────────────
@@ -283,7 +294,9 @@ export interface WikiSource {
   version?: string
   // Found in the player's own modpack (its mod files): the mod, its installed version and what
   // the thing is ('item', 'ritual', 'multiblock', …). The link is the mod's wiki or page, or ''.
-  pack?: { mod: string; version: string; kind: string }
+  // `origin`: from the pack's own files, and which: 'quests', 'lang', 'data', 'scripts', 'config',
+  // 'guide'; `file` is where in the pack's folder.
+  pack?: { mod: string; version: string; kind: string; origin?: string; file?: string }
 }
 
 // A crafting recipe as a grid of ingredient labels (null = empty slot).

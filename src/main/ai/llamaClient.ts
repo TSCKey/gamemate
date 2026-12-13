@@ -5,6 +5,15 @@ import { forEachLine } from './lines'
 import { t } from '../system/i18n'
 import { UnreachableError } from './errors'
 import { requestSignal, throwIfStopped } from './stop'
+import {
+  parseArguments,
+  ToolCallCollector,
+  toOpenAiMessages,
+  toOpenAiTools,
+  type OpenAiToolCall,
+  type ToolCallDelta
+} from './openAiFormat'
+export { toOpenAiMessages }
 
 const TIMEOUT_MS = 180_000
 // Room for thinking plus the answer; quick background checks get much less.
@@ -21,23 +30,6 @@ export interface EngineServer {
   apiKey: string
 }
 
-type ContentPart =
-  { type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } }
-
-interface OpenAiToolCall {
-  id: string
-  type: 'function'
-  function: { name: string; arguments: string }
-}
-
-interface OpenAiMessage {
-  role: 'system' | 'user' | 'assistant' | 'tool'
-  content: string | ContentPart[] | null
-  tool_calls?: OpenAiToolCall[]
-  tool_call_id?: string
-  reasoning_content?: string
-}
-
 interface CompletionResponse {
   choices?: {
     message?: {
@@ -47,69 +39,6 @@ interface CompletionResponse {
     }
   }[]
   error?: { message?: string }
-}
-
-export function toOpenAiMessages(messages: LlmMessage[]): OpenAiMessage[] {
-  // Chat templates such as Qwen's only accept one system message, at the start. The opening
-  // instructions go there; context added later (like a looked-up recipe) is attached to the
-  // question that follows it, so it stays right next to it.
-  const firstOther = messages.findIndex((m) => m.role !== 'system')
-  const leading = firstOther === -1 ? messages : messages.slice(0, firstOther)
-  const system = leading.map((m) => m.content)
-  const out: OpenAiMessage[] = []
-  let context: string[] = []
-  messages.slice(leading.length).forEach((m, i) => {
-    if (m.role === 'system') {
-      context.push(m.content)
-    } else if (m.role === 'user' && context.length) {
-      out.push(convert({ ...m, content: `${context.join('\n\n')}\n\n${m.content}` }, i))
-      context = []
-    } else {
-      out.push(convert(m, i))
-    }
-  })
-  system.push(...context)
-  return system.length ? [{ role: 'system', content: system.join('\n\n') }, ...out] : out
-}
-
-function convert(m: LlmMessage, i: number): OpenAiMessage {
-  switch (m.role) {
-    case 'system':
-      return { role: 'system', content: m.content }
-    case 'user':
-      return m.images?.length
-        ? {
-            role: 'user',
-            content: [
-              ...m.images.map((data): ContentPart => ({
-                type: 'image_url',
-                image_url: { url: `data:image/jpeg;base64,${data}` }
-              })),
-              { type: 'text', text: m.content }
-            ]
-          }
-        : { role: 'user', content: m.content }
-    case 'assistant': {
-      // The model's own thinking from this turn, sent back so it can continue after a tool call.
-      const reasoning = (m.raw as { reasoning_content?: unknown } | undefined)?.reasoning_content
-      return {
-        role: 'assistant',
-        content: m.content || null,
-        ...(typeof reasoning === 'string' && reasoning ? { reasoning_content: reasoning } : {}),
-        ...(m.toolCalls?.length
-          ? {
-              tool_calls: m.toolCalls.map((c, j) => ({
-                id: c.id ?? `call_${i}_${j}`,
-                type: 'function' as const,
-                function: { name: c.name, arguments: JSON.stringify(c.arguments) }
-              }))
-            }
-          : {})
-      }
-    }
-    case 'tool':
-      return { role: 'tool', content: m.content, tool_call_id: m.callId ?? '' }
-  }
 }
 
 // Adds a maximum length to every free-text string in a JSON schema.
@@ -124,25 +53,12 @@ function boundStrings(schema: unknown): unknown {
   return out
 }
 
-function parseArguments(text: string): Record<string, unknown> {
-  try {
-    const value: unknown = JSON.parse(text || '{}')
-    return typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : {}
-  } catch {
-    return {}
-  }
-}
-
 interface StreamChunk {
   choices?: {
     delta?: {
       content?: string | null
       reasoning_content?: string | null
-      tool_calls?: {
-        index: number
-        id?: string
-        function?: { name?: string; arguments?: string }
-      }[]
+      tool_calls?: ToolCallDelta[]
     }
   }[]
   error?: { message?: string }
@@ -155,7 +71,7 @@ async function readStream(
 ): Promise<LlmReply> {
   let content = ''
   let reasoning = ''
-  const calls: { id?: string; name: string; args: string }[] = []
+  const calls = new ToolCallCollector()
   await forEachLine(body, (line) => {
     if (!line.startsWith('data:')) return
     const data = line.slice(5).trim()
@@ -171,19 +87,11 @@ async function readStream(
       onText(delta.content)
     }
     if (delta.reasoning_content) reasoning += delta.reasoning_content
-    for (const call of delta.tool_calls ?? []) {
-      // A tool call arrives in pieces: name first, then its arguments bit by bit.
-      const slot = (calls[call.index] ??= { name: '', args: '' })
-      if (call.id) slot.id = call.id
-      if (call.function?.name) slot.name += call.function.name
-      if (call.function?.arguments) slot.args += call.function.arguments
-    }
+    calls.add(delta.tool_calls)
   })
   return {
     content,
-    toolCalls: calls
-      .filter(Boolean)
-      .map((c) => ({ id: c.id, name: c.name, arguments: parseArguments(c.args) })),
+    toolCalls: calls.done(),
     raw: reasoning ? { reasoning_content: reasoning } : undefined
   }
 }
@@ -258,14 +166,7 @@ export async function chatCompletion(
     stream: false,
     max_tokens: options.fast ? MAX_TOKENS_FAST : MAX_TOKENS,
     ...(options.fast ? SAMPLING_FAST : SAMPLING),
-    ...(options.tools?.length
-      ? {
-          tools: options.tools.map((t) => ({
-            type: 'function',
-            function: { name: t.name, description: t.description, parameters: t.parameters }
-          }))
-        }
-      : {}),
+    ...(options.tools?.length ? { tools: toOpenAiTools(options.tools) } : {}),
     ...(options.jsonSchema
       ? {
           response_format: {

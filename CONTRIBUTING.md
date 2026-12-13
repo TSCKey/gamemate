@@ -4,9 +4,9 @@ Thanks for helping make GameMate better. Bug reports, ideas, translation fixes a
 
 ## Reporting a problem or an idea
 
-Open an [issue](https://github.com/TSCKey/gamemate/issues/new/choose) and pick the form that fits: a bug report, a feature request or a translation fix. A good bug report says which GameMate version you use (**⚙ Settings → General**), which AI answered (built-in, Ollama or Gemini) and what you did.
+Open an [issue](https://github.com/TSCKey/gamemate/issues/new/choose) and pick the form that fits: a bug report, a feature request or a translation fix. A good bug report says which GameMate version you use (**⚙ Settings → General**), which AI answered (built-in, Ollama, Gemini, OpenAI or OpenRouter) and what you did.
 
-GameMate's log is at `%APPDATA%\gamemate\logs\main.log`. It never contains your questions or answers, but check before you paste it, and **never post your Gemini API key**.
+GameMate's log is at `%APPDATA%\gamemate\logs\main.log`. It never contains your questions or answers, but check before you paste it, and **never post an API key**.
 
 Security problems go privately to the maintainer, not into an issue: see [SECURITY.md](SECURITY.md).
 

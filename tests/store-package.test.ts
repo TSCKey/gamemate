@@ -29,6 +29,13 @@ describe('the Microsoft Store package', () => {
     ).toHaveLength(1)
   })
 
+  it('carries the Store’s identity and the name reserved there', () => {
+    const saved = JSON.parse(readFileSync(join(root, 'build', 'store-identity.json'), 'utf8'))
+    expect(identityProblems(saved)).toEqual([])
+    expect(saved.identityName).toBe('TSCKey.GameMate')
+    expect(appx).toMatch(/^ {2}displayName: Game Mate$/m)
+  })
+
   it('asks only for what GameMate uses: running as a desktop app, and the microphone', () => {
     const capabilities = [...appx.matchAll(/^\s+- (\w+)$/gm)].map((m) => m[1])
     expect(capabilities).toContain('runFullTrust')

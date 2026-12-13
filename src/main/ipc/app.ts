@@ -10,7 +10,7 @@ import { allowedLink } from '../system/links'
 import { deleteLogs, logFolder } from '../system/log'
 import { clearEvents, getObserverState, setPaused } from '../companion/observer'
 import { hideOverlay, setOverlayHeight, takePendingScreenshot } from '../windows/overlay'
-import { clearGeminiKey } from '../system/secrets'
+import { clearAllKeys } from '../system/secrets'
 import { handle } from '../system/security'
 import { getSettings, resetSettings, updateSettings } from '../system/settings'
 import {
@@ -77,7 +77,7 @@ export function registerAppHandlers(
     clearOfficialCache()
     clearSearchCache()
     await clearModIndex()
-    clearGeminiKey()
+    clearAllKeys()
     clearEvents()
     clearSession()
     await Promise.all([stopEngine(), stopPaddle()])

@@ -10,6 +10,12 @@ const EXTERNAL_LINKS = [
   'https://aistudio.google.com/apikey',
   'https://ai.google.dev/gemini-api/terms',
   'https://policies.google.com/privacy',
+  'https://openai.com/policies/services-agreement/',
+  'https://openai.com/policies/privacy-policy/',
+  'https://platform.openai.com/api-keys',
+  'https://openrouter.ai/terms',
+  'https://openrouter.ai/privacy',
+  'https://openrouter.ai/settings/keys',
   'https://minecraft.wiki/w/Minecraft_Wiki:General_disclaimer',
   // In the Terms of Use and Privacy Policy.
   'mailto:TSCKey1@outlook.com',

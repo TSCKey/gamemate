@@ -85,11 +85,14 @@ describe('web search consent', () => {
     const settings = await import('../src/main/system/settings')
     settings.resetSettings()
     expect(settings.updateSettings({ webSearch: true }).webSearch).toBe(false)
-    const on = settings.updateSettings({ geminiConsent: true, webSearch: true })
+    const on = settings.updateSettings({
+      providers: { gemini: { consent: true } },
+      webSearch: true
+    })
     expect(on.webSearch).toBe(true)
     expect(Date.parse(on.consents.search ?? '')).not.toBeNaN()
     // Withdrawing Gemini also stops web search.
-    const off = settings.updateSettings({ geminiConsent: false })
+    const off = settings.updateSettings({ providers: { gemini: { consent: false } } })
     expect(off.webSearch).toBe(false)
     expect(off.consents.search).toBeUndefined()
   })

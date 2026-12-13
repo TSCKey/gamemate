@@ -2,6 +2,7 @@ import { mkdtempSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { localEngine } from './helpers/engines'
 import type { LlmReply } from '../src/main/ai/llm'
 
 const userData = mkdtempSync(join(tmpdir(), 'gamemate-answers-'))
@@ -47,7 +48,7 @@ const { answerLanguageRule, ask, isNonAnswer, noAnswer, webSearchQuery } =
   await import('../src/main/ai/assistant')
 
 const ctx = {
-  engine: { provider: 'builtin' as const, model: 'test' },
+  engine: localEngine(),
   game: { name: 'Hollow Knight: Silksong' },
   webLookup: false
 }

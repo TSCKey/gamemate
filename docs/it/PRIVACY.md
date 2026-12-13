@@ -2,7 +2,7 @@
 
 Questa è una traduzione per tua comodità. Fa fede la [versione inglese](../PRIVACY.md).
 
-Versione 3 · Ultimo aggiornamento: 4 dicembre 2026
+Versione 5 · Ultimo aggiornamento: 13 dicembre 2026
 
 Questa informativa spiega che cosa succede ai tuoi dati personali quando usi GameMate. È scritta per rispettare il Regolamento generale sulla protezione dei dati dell'UE (GDPR), la legge tedesca sulla protezione dei dati nelle telecomunicazioni e nei servizi digitali (TDDDG) e la Legge sulla protezione dei dati personali del Regno dell'Arabia Saudita (PDPL).
 
@@ -15,7 +15,7 @@ E-mail: [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com)
 
 - GameMate funziona sul tuo PC. **Non riceviamo, raccogliamo né conserviamo nessuno dei tuoi dati.** Non ci sono server di GameMate, account, pubblicità, statistiche né tracciamento.
 - Tutto ciò che GameMate conserva resta sul tuo PC, nella tua cartella utente di Windows.
-- GameMate si collega ai servizi di altre aziende solo quando usi una funzione che ne ha bisogno. Le funzioni che inviano i tuoi dati altrove (Google Gemini, ricerca sul web, ricerche online, ricerca delle wiki dei tuoi giochi) sono **disattivate finché non le attivi**, e puoi disattivarle in qualsiasi momento. Puoi attivare la ricerca dei tuoi giochi e le ricerche online nella schermata che GameMate mostra dopo che hai accettato i Termini di utilizzo, oppure una qualsiasi di queste funzioni più tardi in **Impostazioni**.
+- GameMate si collega ai servizi di altre aziende solo quando usi una funzione che ne ha bisogno. Le funzioni che inviano i tuoi dati altrove (Google Gemini, OpenAI, OpenRouter, ricerca sul web, ricerche online, ricerca delle wiki dei tuoi giochi) sono **disattivate finché non le attivi**, e puoi disattivarle in qualsiasi momento. Puoi attivare la ricerca dei tuoi giochi e le ricerche online nella schermata che GameMate mostra dopo che hai accettato i Termini di utilizzo, oppure una qualsiasi di queste funzioni più tardi in **Impostazioni**.
 - **Cancella i miei dati** in **Impostazioni → Privacy e note legali** rimuove tutto ciò che GameMate ha salvato sul tuo PC.
 
 ## 3. Che cosa conserva GameMate sul tuo PC
@@ -25,7 +25,7 @@ GameMate salva quanto segue nella sua cartella del tuo profilo utente di Windows
 | Cosa                                                                                                                                                                       | Perché                                                                    | Per quanto tempo                                                                                                     |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | Le tue impostazioni, compreso quando hai accettato questi documenti e dato ciascun consenso                                                                                | Per ricordare le tue scelte e come registro dei tuoi consensi             | Finché non le modifichi o cancelli i tuoi dati                                                                       |
-| La tua chiave API di Gemini, se ne aggiungi una, cifrata da Windows                                                                                                        | Per usare Gemini                                                          | Finché non la rimuovi, revochi il consenso a Gemini o cancelli i tuoi dati                                           |
+| Le tue chiavi API per le IA online (Gemini, OpenAI, OpenRouter), se ne aggiungi, cifrate da Windows                                                                        | Per usare queste IA                                                       | Finché non le rimuovi, revochi il consenso per quella IA o cancelli i tuoi dati                                      |
 | Modelli di IA, modelli vocali e voci che hai scaricato                                                                                                                     | Per eseguire l'IA sul tuo PC                                              | Finché non li rimuovi o cancelli i tuoi dati                                                                         |
 | Giochi trovati o aggiunti: nome, cartella o programma, indirizzo della wiki                                                                                                | Per aiutarti con il gioco a cui stai giocando                             | Finché non revochi quel consenso o cancelli i tuoi dati                                                              |
 | Notizie e note della patch ufficiali lette da GameMate (pagine di siti di giochi, niente su di te)                                                                         | Per rispondere alle domande sul gioco, come l’ultima patch, anche offline | Fino a 60 giorni; cancellate in Impostazioni → IA e online o con i tuoi dati                                         |
@@ -53,23 +53,39 @@ Queste funzioni sono disattivate finché non le attivi. Attivarne una equivale a
 
 GameMate legge gli elenchi dei giochi di Steam, Epic Games, Battle.net e Riot sul tuo PC, le tue cartelle dei modpack di CurseForge e il nome del programma in primo piano. Tutto questo resta sul tuo PC. Per trovare la wiki di ogni gioco, **viene inviato solo il nome del gioco** a wiki.gg e Fandom. Revocare questo consenso cancella anche l'elenco dei giochi trovati da GameMate.
 
-Per il modpack di Minecraft che usi, GameMate legge anche i file delle sue mod (i nomi, le ricette e i libri guida che contengono) e i suoi script di ricette e datapack, così che le risposte siano esatte per il tuo pack. Anche questo resta sul tuo PC; puoi disattivarlo in **Impostazioni → Giochi**.
+Per il modpack di Minecraft che usi, GameMate legge anche i file delle sue mod (i nomi, le ricette e i libri guida che contengono) e i suoi script di ricette e datapack, così che le risposte siano esatte per il tuo pack. Anche questo resta sul tuo PC; puoi disattivarlo in **Impostazioni → Giochi**. Legge anche i file del pack stesso: le sue missioni, i testi, le pagine di guida e le definizioni (per esempio dei personaggi), i nomi dati dai suoi script e i nomi nei suoi file di impostazioni, ma mai il valore di un'impostazione. Gli script vengono solo letti come testo, mai eseguiti.
 
 ### Ricerche online (Impostazioni → IA e online)
 
 Quando una domanda riguarda qualcosa in un gioco, GameMate invia **l'argomento** (per esempio "Ender Dragon") alla wiki di quel gioco (come minecraft.wiki, una wiki di Fandom o una wiki di wiki.gg) e, per le mod di Minecraft, il nome della mod a Modrinth, e scarica il testo della pagina e le immagini che ti mostra. La tua domanda in sé non viene inviata. Per Hollow Knight: Silksong, GameMate chiede anche alla wiki del gioco i suoi elenchi di boss e aree, per poterne riconoscere i nomi sul tuo schermo; non viene inviato nulla su di te.
 
-Per una domanda su qualcosa di una mod di Minecraft, GameMate invia l'argomento anche alla wiki propria di quella mod, se ne ha una (per esempio la Create Wiki su Fandom), altrimenti alla Feed The Beast Wiki (ftbwiki.org). Per collegare le mod del tuo pack alle loro pagine su Modrinth, invia a Modrinth, una volta per pack, le impronte (checksum SHA-1) dei tuoi file delle mod: dicono solo quali file di mod hai.
+Per una domanda su qualcosa di una mod di Minecraft, GameMate invia l'argomento anche alla wiki propria di quella mod, se ne ha una (per esempio la Create Wiki su Fandom), altrimenti alla Feed The Beast Wiki (ftbwiki.org). Per collegare le mod del tuo pack alle loro pagine su Modrinth, invia a Modrinth, una volta per pack, le impronte (checksum SHA-1) dei tuoi file delle mod: dicono solo quali file di mod hai. Quando nei file del pack non c'è nulla che corrisponda a una domanda che cerca qualcosa, il nome cercato viene inviato anche alla Feed The Beast Wiki e a Modrinth.
 
 Quando fai una domanda su un gioco, GameMate scarica anche, oltre alla sua wiki, le pagine di notizie ufficiali del gioco: il sito, il blog o il registro delle modifiche dello studio e gli annunci del gioco su Steam (store.steampowered.com). Viene richiesta solo la pagina; non viene inviato nulla della tua domanda. Come qualsiasi sito web, questi siti vedono il tuo indirizzo IP e lo trattano secondo le proprie informative sulla privacy. Puoi disattivare questa parte da sola in **Impostazioni → IA e online**.
 
+### Ricerca sul web senza Gemini (Impostazioni → IA e online)
+
+Se attivi **Cerca sul web senza Gemini**, GameMate invia a DuckDuckGo (html.duckduckgo.com), senza account, una breve ricerca fatta con le parole chiave della tua domanda e il nome del gioco, e legge alcune delle pagine trovate: solo da siti esaminati per questo (come le wiki dei giochi e i siti ufficiali dei giochi) e solo le pagine che il loro robots.txt consente. Questi siti ricevono solo l'indirizzo della pagina. Risultati e pagine restano in memoria per alcune ore e non vengono salvati. DuckDuckGo e questi siti vedono il tuo indirizzo IP e lo trattano secondo le proprie informative sulla privacy. È disattivata finché non la attivi. Con un modpack di Minecraft, le ricerche, con o senza Gemini, indicano il pack invece del gioco. Il nome di un pack che hai composto tu con CurseForge non viene inviato. Se usi anche la ricerca sul web con Google descritta più sotto, DuckDuckGo viene interrogato solo quando Google non può rispondere.
+
 ### Ricerca sul web (Impostazioni → IA e online)
 
-Disponibile solo mentre Gemini è attivo. Per domande su ciò che è attuale (il meta, le patch, le stagioni) o su ciò che consigliano i giocatori, e quando la wiki non ha una risposta, GameMate o l'IA crea una breve **query di ricerca** con le parole chiave della tua domanda e il nome del gioco (per esempio "Overwatch characters currently meta"), e GameMate invia solo quella query a Google tramite l'API di Gemini con la tua chiave API. La tua conversazione, gli screenshot e le altre domande non vengono inviati insieme. Google cerca sul web (anche nei forum come Reddit) e restituisce un riassunto, le pagine usate e i suoi suggerimenti di ricerca, che GameMate mostra con la risposta. Google tratta la query secondo i termini dell'API di Gemini e le sue norme sulla privacy (vedi Google Gemini più sotto). Le ricerche rientrano nella quota gratuita di Google Search della tua chiave API; se per la tua chiave è attiva la fatturazione, Google può addebitare le ricerche oltre la quota.
+Disponibile solo mentre Gemini è attivo, e in quel caso anche per le risposte di un'altra IA. Per domande su ciò che è attuale (il meta, le patch, le stagioni) o su ciò che consigliano i giocatori, e quando la wiki non ha una risposta, GameMate o l'IA crea una breve **query di ricerca** con le parole chiave della tua domanda e il nome del gioco (per esempio "Overwatch characters currently meta"), e GameMate invia solo quella query a Google tramite l'API di Gemini con la tua chiave API. La tua conversazione, gli screenshot e le altre domande non vengono inviati insieme. Google cerca sul web (anche nei forum come Reddit) e restituisce un riassunto, le pagine usate e i suoi suggerimenti di ricerca, che GameMate mostra con la risposta. Google tratta la query secondo i termini dell'API di Gemini e le sue norme sulla privacy (vedi Google Gemini più sotto). Le ricerche rientrano nella quota gratuita di Google Search della tua chiave API; se per la tua chiave è attiva la fatturazione, Google può addebitare le ricerche oltre la quota.
+
+### IA online (Impostazioni → IA e online)
+
+Google Gemini, OpenAI e OpenRouter hanno ciascuno il proprio consenso e la propria chiave API, e puoi usarne uno qualsiasi o nessuno. Le tue domande vanno all'IA che hai scelto. Se non è raggiungibile o ha esaurito il limite, GameMate chiede alla successiva IA online **che hai attivato anch'essa**, nell'ordine che hai impostato, e per ultima all'IA sul tuo PC. I compiti impostati su «Su questo PC» non vanno mai online. L'IA che risponde riceve anche il nome del tuo gioco o modpack e ciò che GameMate ha cercato per la tua domanda.
 
 ### Google Gemini (Impostazioni → IA e online)
 
-Se scegli Gemini per le risposte o per il compagno, GameMate invia a Google: le tue domande, la conversazione fino a quel momento, gli screenshot che alleghi o che il compagno cattura, ciò che il compagno ha notato di recente e la tua chiave API. Google tratta questi dati secondo i [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) e le [Norme sulla privacy di Google](https://policies.google.com/privacy), come titolare autonomo. A seconda del tuo account Google, Google può usare questi dati per migliorare i propri servizi. Google richiede che tu abbia almeno 18 anni.
+Quando Gemini risponde alle tue domande o segue la tua partita, GameMate invia a Google: le tue domande, la conversazione fino a quel momento, gli screenshot che alleghi o che il compagno cattura, ciò che il compagno ha notato di recente e la tua chiave API. Google tratta questi dati secondo i [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) e le [Norme sulla privacy di Google](https://policies.google.com/privacy), come titolare autonomo. A seconda del tuo account Google, Google può usare questi dati per migliorare i propri servizi. Google richiede che tu abbia almeno 18 anni.
+
+### OpenAI (Impostazioni → IA e online)
+
+Quando OpenAI risponde alle tue domande o segue la tua partita, GameMate le invia gli stessi tipi di dati descritti per Gemini, con la tua chiave API di OpenAI. OpenAI (OpenAI Ireland Ltd se vivi nello Spazio economico europeo o in Svizzera, altrimenti OpenAI OpCo, LLC) li tratta secondo il suo [Contratto di servizio](https://openai.com/policies/services-agreement/) e la sua [Informativa sulla privacy](https://openai.com/policies/privacy-policy/). Secondo OpenAI, i dati inviati con una chiave API non vengono usati per addestrare i suoi modelli, a meno che tu non lo consenta, e sono conservati fino a 30 giorni per individuare abusi. OpenAI richiede che tu abbia almeno 13 anni e, se ne hai meno di 18, il permesso di un genitore o tutore.
+
+### OpenRouter (Impostazioni → IA e online)
+
+Quando OpenRouter risponde alle tue domande o segue la tua partita, GameMate invia a OpenRouter, Inc. (USA) gli stessi tipi di dati descritti per Gemini, con la tua chiave API di OpenRouter. OpenRouter li passa all'azienda che esegue il modello che hai scelto, che può trovarsi in qualsiasi Paese e li tratta secondo le proprie condizioni. GameMate chiede a OpenRouter di usare solo aziende che non raccolgono i tuoi dati. OpenRouter tratta i dati secondo i suoi [Termini di servizio](https://openrouter.ai/terms) e la sua [Informativa sulla privacy](https://openrouter.ai/privacy) e dichiara di non conservare le tue domande e risposte, a meno che tu non lo attivi nel tuo account OpenRouter. OpenRouter richiede che tu abbia almeno 18 anni.
 
 ## 6. Connessioni che non sono consensi facoltativi
 
@@ -80,7 +96,7 @@ Come ogni connessione su internet, queste richieste mostrano al servizio il tuo 
 
 ## 7. Chi riceve i dati
 
-Solo i servizi che usi tramite GameMate, ciascuno come titolare autonomo secondo la propria informativa sulla privacy: Google (Gemini), le wiki dei giochi che consulti (per esempio Fandom, wiki.gg, minecraft.wiki), Modrinth, i siti di notizie ufficiali dei giochi (come Steam, di Valve), Hugging Face e GitHub (che appartiene a Microsoft). Non vendiamo né condividiamo i tuoi dati con nessuno, perché non li abbiamo mai.
+Solo i servizi che usi tramite GameMate, ciascuno come titolare autonomo secondo la propria informativa sulla privacy: Google (Gemini), OpenAI, OpenRouter e l'azienda che esegue il modello che scegli lì, le wiki dei giochi che consulti (per esempio Fandom, wiki.gg, minecraft.wiki), Modrinth, DuckDuckGo (se attivi la ricerca sul web senza Gemini), i siti di notizie ufficiali dei giochi (come Steam, di Valve), Hugging Face e GitHub (che appartiene a Microsoft). Non vendiamo né condividiamo i tuoi dati con nessuno, perché non li abbiamo mai.
 
 ## 8. Trasferimenti verso altri paesi
 
@@ -90,7 +106,7 @@ Alcuni di questi servizi hanno sede, o trattano dati, negli Stati Uniti o in alt
 
 In base al GDPR hai il diritto di accedere ai tuoi dati (art. 15), di rettificarli (art. 16), di farli cancellare (art. 17), di limitarne il trattamento (art. 18), di riceverli in un formato portabile (art. 20), di opporti al trattamento basato su interessi legittimi (art. 21) e di revocare qualsiasi consenso in qualsiasi momento (art. 7 (3)). In base alla PDPL hai il diritto di essere informato, di accedere ai tuoi dati e ottenerne una copia, di farli correggere, completare o aggiornare, di farli distruggere e di revocare il tuo consenso.
 
-Poiché tutto ciò che GameMate conserva si trova sul tuo PC, puoi esercitare la maggior parte di questi diritti direttamente in GameMate: vedere e modificare le tue scelte nelle Impostazioni, disattivare le funzioni facoltative e usare **Cancella i miei dati**. Per i dati detenuti da Google, dalle wiki, da Hugging Face o da GitHub, contatta questi servizi. Per tutto il resto, scrivici a [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
+Poiché tutto ciò che GameMate conserva si trova sul tuo PC, puoi esercitare la maggior parte di questi diritti direttamente in GameMate: vedere e modificare le tue scelte nelle Impostazioni, disattivare le funzioni facoltative e usare **Cancella i miei dati**. Per i dati detenuti da Google, da OpenAI, da OpenRouter, dalle wiki, da Hugging Face o da GitHub, contatta questi servizi. Per tutto il resto, scrivici a [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
 
 Disinstallare GameMate rimuove il programma ma conserva i tuoi dati, così li ritrovi se reinstalli GameMate. Per rimuovere anche i tuoi dati, usa **Cancella i miei dati** prima di disinstallare, oppure elimina la cartella %APPDATA%\gamemate. Disinstallare la versione del Microsoft Store rimuove anche i dati che ha salvato.
 
@@ -103,7 +119,7 @@ Puoi presentare un reclamo a un'autorità di protezione dei dati, in particolare
 
 ## 11. Minori
 
-GameMate è pensato per persone dai 16 anni in su, o più giovani con il permesso di un genitore o di un tutore legale. Gemini è solo per persone dai 18 anni in su, come richiede Google. GameMate non ci invia nulla, quindi non riceviamo dati da nessuno, bambini compresi.
+GameMate è pensato per persone dai 16 anni in su, o più giovani con il permesso di un genitore o di un tutore legale. Gemini e OpenRouter sono solo per persone dai 18 anni in su, come richiedono Google e OpenRouter. OpenAI è per persone dai 13 anni in su, con il permesso di un genitore o tutore se hanno meno di 18 anni. GameMate non ci invia nulla, quindi non riceviamo dati da nessuno, bambini compresi.
 
 ## 12. Nessuna decisione automatizzata
 

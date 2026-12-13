@@ -3,9 +3,11 @@ import type { LocalModelStatus, ModelInfo, Settings } from '../../../preload/ind
 import { Trans } from 'react-i18next'
 import { formatSize, useHelperModel } from '../hooks/useLocalModels'
 import { LINKS } from '../constants'
+import { providerTitle } from '../cloudProviders'
 import { ExternalLink, Field, Section, Toggle } from './ui'
 import { t } from '../i18n'
 import { FREE_MODELS_AFTER, type FreeModelsAfter } from '../../../shared/idle'
+import { CLOUD_PROVIDERS, isCloudProvider } from '../../../shared/providers'
 
 export function Progress({ value }: { value: number }): React.JSX.Element {
   return (
@@ -127,7 +129,7 @@ function CommentaryWriter({
   // Why it isn't writing right now, when it is turned on.
   const notNow =
     settings.commentaryEngine !== 'local'
-      ? t('modelsPanel.commentaryGemini')
+      ? t('modelsPanel.commentaryOnline')
       : (settings.language || 'en') !== 'en'
         ? t('modelsPanel.commentaryEnglishOnly')
         : null
@@ -198,7 +200,7 @@ function ModelsPanel({
       localBackend: 'builtin',
       builtinModel: id,
       // Choosing a model to use also means using it for questions (Auto keeps deciding).
-      ...(settings.answersEngine === 'gemini' ? { answersEngine: 'local' as const } : {})
+      ...(isCloudProvider(settings.answersEngine) ? { answersEngine: 'local' as const } : {})
     })
 
   return (
@@ -369,7 +371,10 @@ function ModelsPanel({
         title={t('modelsPanel.cloudModels')}
         description={t('modelsPanel.runOnAnotherCompanyS')}
       >
-        <Field label="Google Gemini" help={t('modelsPanel.smarterAnswersAndBetterScreen')}>
+        <Field
+          label={CLOUD_PROVIDERS.map(providerTitle).join(', ')}
+          help={t('modelsPanel.smarterAnswersAndBetterScreen')}
+        >
           <button type="button" onClick={onOpenAi}>
             {t('modelsPanel.setUp')}
           </button>

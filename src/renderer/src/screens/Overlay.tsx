@@ -5,6 +5,9 @@ import Pictures from '../components/Pictures'
 import SearchSuggestions from '../components/SearchSuggestions'
 import Sources from '../components/Sources'
 import { errorMessage, useSettings } from '../hooks/useSettings'
+import AnsweredByLabel from '../components/AnsweredByLabel'
+import { answering } from '../hooks/answering'
+import { isCloudProvider, PROVIDERS } from '../../../shared/providers'
 import { localModelInfo, useLocalModels } from '../hooks/useLocalModels'
 import { useGames } from '../hooks/useGames'
 import { speakOrNotice, stopSpeaking } from '../voice/speak'
@@ -45,22 +48,16 @@ function Overlay(): React.JSX.Element {
   }
 
   const engine = settings?.answersEngine ?? 'local'
-  const cloud = engine !== 'local'
   const local = settings ? localModelInfo(settings, localModels, models) : null
-  // Whether some AI is set up to answer (Gemini or Auto can work without a local model).
-  const model =
-    engine === 'gemini'
-      ? (settings?.geminiModel ?? '')
-      : local?.ready
-        ? local.name
-        : engine === 'auto'
-          ? (settings?.geminiModel ?? '')
-          : ''
+  // Whether some AI is set up to answer (an online AI or Auto can work without a local model).
+  const ai = settings && local ? answering(settings, local) : null
+  const model = ai?.ready ? ai.name : ''
   // In "Disabled" mode GameMate doesn't look at the screen at all.
-  const vision = (cloud || (local?.vision ?? false)) && settings?.companionMode !== 'disabled'
+  const vision = (ai?.vision ?? false) && settings?.companionMode !== 'disabled'
   const useScreenshot = vision && (settings?.overlayScreenshot ?? false)
   const lastQuestion = [...history].reverse().find((m) => m.role === 'user')
   const lastAnswer = history.at(-1)?.role === 'assistant' ? history.at(-1) : undefined
+  const answeredBy = lastAnswer?.answeredBy
   const listenRef = useRef<() => void>(() => {})
 
   useEffect(
@@ -287,6 +284,10 @@ function Overlay(): React.JSX.Element {
                 <Pictures pictures={lastAnswer.pictures} />
                 <Sources sources={lastAnswer.sources} />
                 <SearchSuggestions html={lastAnswer.searchSuggestions} />
+                {/* Another AI than the chosen one answered: which, and why. */}
+                {engine !== 'auto' && lastAnswer.answeredBy?.reason && (
+                  <AnsweredByLabel by={lastAnswer.answeredBy} />
+                )}
               </div>
             )}
             {!thinking && voiceNotice && (
@@ -296,16 +297,19 @@ function Overlay(): React.JSX.Element {
           </div>
         )}
         <div className="overlay-footer">
-          {engine === 'gemini' && (
-            <span className="overlay-cloud" title={t('overlay.answersComeFromGeminiGoogle')}>
-              ☁ Gemini ·{' '}
+          {isCloudProvider(engine) && (
+            <span
+              className="overlay-cloud"
+              title={t('overlay.answersComeFrom', { provider: PROVIDERS[engine].name })}
+            >
+              ☁ {PROVIDERS[engine].name} ·{' '}
             </span>
           )}
           {engine === 'auto' && (
-            <span className="overlay-cloud" title={t('overlay.gamematePicksTheLocalAi')}>
-              {lastAnswer?.answeredBy
-                ? lastAnswer.answeredBy.provider === 'gemini'
-                  ? t('overlay.autoGemini')
+            <span className="overlay-cloud" title={t('overlay.picksForEachQuestion')}>
+              {answeredBy
+                ? isCloudProvider(answeredBy.provider)
+                  ? t('overlay.autoOnline', { provider: PROVIDERS[answeredBy.provider].name })
                   : t('overlay.autoThisPc')
                 : t('overlay.auto')}{' '}
               ·{' '}

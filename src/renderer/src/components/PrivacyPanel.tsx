@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import type { Settings } from '../../../preload/index.d'
+import type { Settings, SettingsPatch } from '../../../preload/index.d'
+import { CLOUD_PROVIDERS } from '../../../shared/providers'
 import { LINKS } from '../constants'
 import { LegalReader, type LegalDoc } from '../legal/LegalReader'
+import { providerTitle } from '../cloudProviders'
 import { ExternalLink, Field, Section } from './ui'
 import { Trans } from 'react-i18next'
 import { t } from '../i18n'
@@ -84,7 +86,7 @@ function PrivacyPanel({
   update
 }: {
   settings: Settings
-  update: (patch: Partial<Settings>) => void
+  update: (patch: SettingsPatch) => void
 }): React.JSX.Element {
   const [confirming, setConfirming] = useState(false)
   const [deleted, setDeleted] = useState(false)
@@ -152,12 +154,22 @@ function PrivacyPanel({
           onWithdraw={() => update({ webSearch: false })}
         />
         <ConsentRow
-          label="Google Gemini"
-          given={settings.geminiConsent}
-          since={settings.consents.gemini}
+          label={t('privacyPanel.webSearchKeyless')}
+          given={settings.webLookup && settings.keylessSearch}
+          since={settings.consents.keyless}
           where={t('privacyPanel.settingsAiOnline')}
-          onWithdraw={() => update({ geminiConsent: false })}
+          onWithdraw={() => update({ keylessSearch: false })}
         />
+        {CLOUD_PROVIDERS.map((id) => (
+          <ConsentRow
+            key={id}
+            label={providerTitle(id)}
+            given={settings.providers[id].consent}
+            since={settings.consents[id]}
+            where={t('privacyPanel.settingsAiOnline')}
+            onWithdraw={() => update({ providers: { [id]: { consent: false } } })}
+          />
+        ))}
       </Section>
 
       <Section title={t('privacyPanel.howGamemateHandlesYourData')}>
@@ -170,7 +182,7 @@ function PrivacyPanel({
       >
         <ul className="privacy-list">
           <li>{t('privacyPanel.yourSettings')}</li>
-          <li>{t('privacyPanel.yourGeminiApiKeyIf')}</li>
+          <li>{t('privacyPanel.yourApiKeys')}</li>
           <li>{t('privacyPanel.aiModelsGamemateSAi')}</li>
           <li>{t('privacyPanel.gamesFoundOrAddedTheir')}</li>
           <li>
@@ -194,6 +206,26 @@ function PrivacyPanel({
                 b: <strong />,
                 terms: <ExternalLink href={LINKS.geminiTerms} />,
                 privacy: <ExternalLink href={LINKS.googlePrivacy} />
+              }}
+            />
+          </li>
+          <li>
+            <Trans
+              i18nKey="privacyPanel.openaiTerms"
+              components={{
+                b: <strong />,
+                terms: <ExternalLink href={LINKS.openaiTerms} />,
+                privacy: <ExternalLink href={LINKS.openaiPrivacy} />
+              }}
+            />
+          </li>
+          <li>
+            <Trans
+              i18nKey="privacyPanel.openrouterTerms"
+              components={{
+                b: <strong />,
+                terms: <ExternalLink href={LINKS.openrouterTerms} />,
+                privacy: <ExternalLink href={LINKS.openrouterPrivacy} />
               }}
             />
           </li>

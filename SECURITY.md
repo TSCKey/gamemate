@@ -16,7 +16,7 @@ Please **don't open a public issue** for a security problem. Report it privately
 1. On GitHub: **Security → Report a vulnerability** ([open a private report](https://github.com/TSCKey/gamemate/security/advisories/new)), or
 2. by email to [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com).
 
-Please include what you found, how to reproduce it, and which GameMate version and Windows version you used. Never include a real Gemini API key.
+Please include what you found, how to reproduce it, and which GameMate version and Windows version you used. Never include a real API key.
 
 You'll get a reply within 7 days. Once the problem is confirmed, the fix ships in the next release, and you'll be credited in the release notes unless you'd rather not be.
 
@@ -24,7 +24,7 @@ You'll get a reply within 7 days. Once the problem is confirmed, the fix ships i
 
 For example:
 
-- the Gemini API key leaving the PC other than to Google, or being readable by other Windows users;
+- an API key (Gemini, OpenAI, OpenRouter) leaving the PC other than to its own provider, or being readable by other Windows users;
 - a web page, wiki or download making GameMate run code or open files or programs;
 - GameMate's built-in AI engine being reachable from other devices or other programs;
 - downloads (AI models, voices, the AI engine, updates) being accepted without matching their checksums;

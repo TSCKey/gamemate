@@ -2,6 +2,7 @@ import { mkdtempSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { localEngine } from './helpers/engines'
 
 // Stopping an answer with ■: without Electron, with a stand-in AI that only ends when stopped.
 const userData = mkdtempSync(join(tmpdir(), 'gamemate-stop-'))
@@ -37,7 +38,7 @@ describe('stopping an answer', () => {
     const signal = startAnswer('window-1:1')
     const answer = ask(
       {
-        engine: { provider: 'builtin', model: 'test' },
+        engine: localEngine(),
         game: { name: 'Silksong' },
         webLookup: false,
         signal
@@ -73,7 +74,7 @@ describe('stopping an answer', () => {
     stopAnswer('window-1:3')
     const error = await ask(
       {
-        engine: { provider: 'builtin', model: 'test' },
+        engine: localEngine(),
         game: { name: 'Silksong' },
         webLookup: false,
         signal

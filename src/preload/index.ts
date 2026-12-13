@@ -51,11 +51,11 @@ const api: Api = {
     clearEvents: () => ipcRenderer.invoke('companion:clear-events'),
     onState: (callback) => listen<[CompanionState]>('companion:state', callback)
   },
-  gemini: {
-    status: () => ipcRenderer.invoke('gemini:status'),
-    setKey: (key) => ipcRenderer.invoke('gemini:set-key', key),
-    clearKey: () => ipcRenderer.invoke('gemini:clear-key'),
-    models: () => ipcRenderer.invoke('gemini:models')
+  providers: {
+    status: (id) => ipcRenderer.invoke('providers:status', id),
+    setKey: (id, key) => ipcRenderer.invoke('providers:set-key', id, key),
+    clearKey: (id) => ipcRenderer.invoke('providers:clear-key', id),
+    models: (id) => ipcRenderer.invoke('providers:models', id)
   },
   openSource: (url) => ipcRenderer.invoke('app:open-source', url),
   deleteData: () => ipcRenderer.invoke('app:delete-data'),

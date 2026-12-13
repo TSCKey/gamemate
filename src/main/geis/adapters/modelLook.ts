@@ -108,7 +108,7 @@ export async function readLook(
       : JSON.parse(
           (
             await complete(
-              engineFor('commentary'),
+              engineFor('commentary', { vision: true }),
               [
                 {
                   role: 'user',

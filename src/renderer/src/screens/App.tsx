@@ -19,6 +19,8 @@ import { showsUpdateNotice, useUpdateState } from '../updates'
 import { speakOrNotice } from '../voice/speak'
 import { useVoiceInput } from '../voice/useVoiceInput'
 import { errorMessage, useSettings } from '../hooks/useSettings'
+import { answering } from '../hooks/answering'
+import { isCloudProvider } from '../../../shared/providers'
 import { localModelInfo, useLocalModels } from '../hooks/useLocalModels'
 import { useGames, useModpack } from '../hooks/useGames'
 import logo from '../assets/logo.png'
@@ -96,17 +98,15 @@ function App(): React.JSX.Element {
   const bottomRef = useRef<HTMLDivElement>(null)
 
   const loading = status !== 'idle'
-  const onGemini = settings?.answersEngine === 'gemini'
   const onAuto = settings?.answersEngine === 'auto'
   const local = settings
     ? localModelInfo(settings, localModels, models)
     : { ready: false, name: '', vision: false }
-  const ready = onGemini
-    ? Boolean(settings?.geminiModel)
-    : local.ready || (onAuto && Boolean(settings?.geminiModel))
+  const ai = settings ? answering(settings, local) : local
+  const ready = ai.ready
   // In "Disabled" mode GameMate doesn't look at the screen at all.
   const screenAllowed = settings?.companionMode !== 'disabled'
-  const visionModel = (onGemini || onAuto || local.vision) && screenAllowed
+  const visionModel = ai.vision && screenAllowed
   const willAttach = attachScreenshot && visionModel && sourceId !== ''
   const screenCount = sources.filter((s) => s.type === 'screen').length
   const game = games?.games.find((g) => g.id === settings?.currentGame)
@@ -119,7 +119,7 @@ function App(): React.JSX.Element {
       : [])
   ].map((key) => t(key))
   // Ollama problems only matter to players who use Ollama.
-  const usesOllama = settings?.localBackend === 'ollama' && !onGemini
+  const usesOllama = settings?.localBackend === 'ollama' && !isCloudProvider(settings.answersEngine)
   const shownError = error ?? (usesOllama ? modelError : null)
   // First start: nothing can answer until GameMate's own AI is downloaded.
   const needsSetup =

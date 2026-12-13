@@ -23,7 +23,8 @@ import {
 } from './ai/llamaEngine'
 import { stopPaddle } from './ocr/paddle'
 import { startUpdater } from './system/updater'
-import { clearGeminiKey } from './system/secrets'
+import { clearKey } from './system/secrets'
+import { CLOUD_PROVIDERS } from '../shared/providers'
 import { followForegroundGame } from './games/current'
 import { hardenWindows, mediaAllowed } from './system/security'
 import { allowedLink } from './system/links'
@@ -348,11 +349,13 @@ if (!app.requestSingleInstanceLock()) {
         void stopCommentaryEngine()
       }
     })
-    // Withdrawing consent for Gemini also forgets the key.
-    let geminiConsent = getSettings().geminiConsent
-    onSettingsChanged((settings) => {
-      if (geminiConsent && !settings.geminiConsent) clearGeminiKey()
-      geminiConsent = settings.geminiConsent
+    // Withdrawing consent for an online AI also forgets its key.
+    let agreed = getSettings().providers
+    onSettingsChanged(({ providers }) => {
+      for (const id of CLOUD_PROVIDERS) {
+        if (agreed[id].consent && !providers[id].consent) clearKey(id)
+      }
+      agreed = providers
     })
 
     app.on('activate', function () {

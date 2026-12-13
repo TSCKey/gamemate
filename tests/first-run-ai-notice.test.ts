@@ -33,7 +33,7 @@ describe('the AI notice', () => {
   it('is on the first-run screen, before the Terms can be accepted', async () => {
     const page = plain(await firstRun('en'))
     expect(page).toContain('Answers and comments are written by AI models')
-    expect(page).toContain('Google Gemini if you turn it on')
+    expect(page).toContain('an online AI if you turn one on')
     expect(page).toContain('They can be wrong')
     expect(page).toContain("don't come from the makers of your games")
     // The notice comes before the boxes to tick.
@@ -45,7 +45,7 @@ describe('the AI notice', () => {
     for (const { code } of LANGUAGES) {
       const text = locale(code).aiNotice?.text
       expect(text, code).toBeTruthy()
-      expect(text, code).toContain('Gemini')
+      expect(text, code).toMatch(/AI|KI|IA|ذكاء/)
       expect(plain(await firstRun(code))).toContain(text!.slice(0, 20))
     }
   })

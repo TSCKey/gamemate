@@ -2,7 +2,7 @@
 
 Dies ist eine Übersetzung zu deiner Bequemlichkeit. Verbindlich ist die [englische Fassung](../TERMS.md).
 
-Version 3 · Zuletzt aktualisiert: 4. Dezember 2026
+Version 5 · Zuletzt aktualisiert: 13. Dezember 2026
 
 Diese Bedingungen sind eine Vereinbarung zwischen dir und dem Anbieter von GameMate. Bitte lies sie, bevor du GameMate nutzt. Du nimmst sie an, wenn du GameMate zum ersten Mal startest, und du kannst deine Zustimmung jederzeit unter **Einstellungen → Datenschutz & Rechtliches** widerrufen.
 
@@ -13,7 +13,7 @@ Kontakt: [TSCKey1@outlook.com](mailto:TSCKey1@outlook.com)
 
 ## 2. Was GameMate ist
 
-GameMate ist eine kostenlose Desktop-App für Windows, die dir beim Spielen von Videospielen hilft. Sie beantwortet Fragen mit einem KI-Modell, das auf deinem PC läuft, oder, wenn du es wählst, mit Google Gemini. Sie kann auf deinen Bildschirm schauen, wenn du darum bittest, Spiele-Wikis lesen, die auf deinem PC installierten Spiele finden, deine Stimme verstehen und Antworten vorlesen. Was jede Funktion mit deinen Daten macht, erklärt die [Datenschutzerklärung](PRIVACY.md).
+GameMate ist eine kostenlose Desktop-App für Windows, die dir beim Spielen von Videospielen hilft. Sie beantwortet Fragen mit einem KI-Modell, das auf deinem PC läuft, oder, wenn du es wählst, mit einer Online-KI (Google Gemini, OpenAI oder OpenRouter). Sie kann auf deinen Bildschirm schauen, wenn du darum bittest, Spiele-Wikis lesen, die auf deinem PC installierten Spiele finden, deine Stimme verstehen und Antworten vorlesen. Was jede Funktion mit deinen Daten macht, erklärt die [Datenschutzerklärung](PRIVACY.md).
 
 GameMate ist kostenlos. Es gibt kein Konto, kein Abonnement und keine In-App-Käufe.
 
@@ -21,7 +21,7 @@ GameMate ist kostenlos. Es gibt kein Konto, kein Abonnement und keine In-App-Kä
 
 Du musst mindestens **16 Jahre alt** sein, um GameMate zu nutzen, oder die Erlaubnis eines Elternteils oder Erziehungsberechtigten haben. Wenn du jünger als 16 bist, sollte dein Elternteil oder Erziehungsberechtigter diese Bedingungen und die Datenschutzerklärung mit dir lesen.
 
-Google verlangt, dass du mindestens **18 Jahre alt** bist, um Gemini zu nutzen. Schalte Gemini in GameMate nicht ein, wenn du jünger bist.
+Google verlangt, dass du mindestens **18 Jahre alt** bist, um Gemini zu nutzen. Auch OpenRouter verlangt, dass du mindestens **18 Jahre alt** bist. OpenAI verlangt, dass du mindestens **13 Jahre alt** bist und unter 18 die Erlaubnis eines Elternteils oder Erziehungsberechtigten hast. Schalte eine Online-KI in GameMate nicht ein, wenn du ihre Voraussetzung nicht erfüllst.
 
 ## 4. Dein Recht, GameMate zu nutzen
 
@@ -44,6 +44,7 @@ Manche Spiele, besonders kompetitive Onlinespiele, erlauben während Matches kei
 Manche Funktionen verbinden sich mit Diensten anderer Unternehmen. Jedes von ihnen hat eigene Bedingungen, die gelten, wenn du sie über GameMate nutzt:
 
 - **Google Gemini und Websuche** (nur wenn du sie einschaltest): [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) und [Google-Datenschutzerklärung](https://policies.google.com/privacy). Die Ergebnisse der Websuche stammen von Websites anderer, die GameMate nicht prüft.
+- **OpenAI und OpenRouter** (nur wenn du sie einschaltest): [OpenAI-Dienstleistungsvereinbarung](https://openai.com/policies/services-agreement/) und [OpenAI-Datenschutzerklärung](https://openai.com/policies/privacy-policy/); [OpenRouter-Nutzungsbedingungen](https://openrouter.ai/terms) und [OpenRouter-Datenschutzerklärung](https://openrouter.ai/privacy). Sie stellen deinem eigenen Konto die Nutzung in Rechnung; GameMate kann diese Kosten weder sehen noch begrenzen. OpenRouter gibt deine Fragen an das Unternehmen weiter, das das gewählte Modell betreibt und dessen Bedingungen ebenfalls gelten.
 - **Spiele-Wikis und Modrinth** (nur wenn du Online-Nachschlagen einschaltest): Texte und Bilder jedes Wikis werden von ihren Autorinnen und Autoren unter der eigenen Lizenz des Wikis geteilt, die GameMate bei jeder Antwort anzeigt, die sie verwendet.
 - **Hugging Face** (KI-Modelle, Sprachmodelle und die natürlichen Stimmen) und **GitHub** (Updates): nur wenn du etwas herunterlädst oder nach Updates suchst.
 - **Microsoft Store** (wenn du GameMate dort bekommen hast): Für die Lieferung und Aktualisierung von GameMate gelten die Bedingungen von Microsoft für den Store.

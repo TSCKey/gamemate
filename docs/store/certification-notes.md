@@ -37,9 +37,9 @@ IN-GAME WINDOW: Press Alt + Space to open the small question window over the act
 
 OPT-IN ONLY: The microphone (Alt + V) and screenshots are off until turned on in Settings or on the optional first-run screen. Nothing is sent online before the Terms are accepted.
 
-GEMINI IS OPTIONAL: Google Gemini (cloud AI) needs the user's own API key, an 18+ confirmation and consent in Settings > AI & online. No key is provided and none is needed to test; the local AI handles everything.
+ONLINE AIS ARE OPTIONAL: Google Gemini, OpenAI and OpenRouter need the user's own API key, an age confirmation and consent in Settings > AI & online. No key is provided or needed to test; the local AI handles everything.
 
-AI CONTENT: Answers come from AI models (local, or Gemini if enabled); a notice says they can be wrong and are not from game publishers. Each answer shows which AI wrote it.
+AI CONTENT: Answers come from AI models (local, or an online AI if enabled); a notice says they can be wrong and are not from game publishers. Each answer shows which AI wrote it.
 
 UPDATES: This version is updated by the Store only; it makes no update checks of its own (Settings > About GameMate says so).
 

@@ -1,17 +1,18 @@
 // Questions to GameMate's AI.
 import { ask, type AssistantReply } from '../ai/assistant'
-import { isUnreachable, routeQuestion } from '../ai/engines'
-import { allGames, gameContext } from '../games/current'
+import { askInOrder, routeQuestion } from '../ai/engines'
+import { allGames, currentGame, gameContext, mentionedGame } from '../games/current'
 import { indexAllowed, searchModpack } from '../games/mods/service'
 import type { LlmEngine } from '../ai/llm'
 import { listModels, type ChatMessage } from '../ai/ollamaClient'
 import { recentObservations } from '../companion/observer'
 import { handle } from '../system/security'
-import { getGeminiKey } from '../system/secrets'
+import { getKey } from '../system/secrets'
 import { getSettings } from '../system/settings'
-import { t } from '../system/i18n'
 import { endAnswer, startAnswer, stopAnswer } from '../ai/stop'
 import { withLatestScreenshotOnly } from '../../shared/chat'
+import { resolveFollowUp } from '../search/followUp'
+import { providerReady } from '../../shared/providers'
 
 const VALID_ROLES = new Set(['user', 'assistant'])
 const MAX_IMAGE_BASE64_LENGTH = 10 * 1024 * 1024
@@ -78,25 +79,25 @@ async function answerQuestion(
   onText: ((text: string) => void) | undefined,
   signal: AbortSignal
 ): Promise<AssistantReply> {
-  const {
-    webLookup,
-    officialLookups,
-    detailedAnswers,
-    webSearch,
-    geminiConsent,
-    geminiModel,
-    language
-  } = getSettings()
-  // Web search goes through Gemini: only with the player's consents, key and model.
-  const apiKey = webSearch && geminiConsent && geminiModel ? getGeminiKey() : null
-  const search = apiKey ? { apiKey, model: geminiModel } : undefined
-  const game = await gameContext(history.at(-1)?.content)
+  const settings = getSettings()
+  const { webLookup, officialLookups, detailedAnswers, webSearch, keylessSearch, language } =
+    settings
+  // Google searches go through Gemini, whichever AI answers: only with the player's consents, key
+  // and model.
+  const apiKey = webSearch && providerReady(settings, 'gemini') ? getKey('gemini') : null
+  const search = apiKey ? { apiKey, model: settings.providers.gemini.model } : undefined
+  // A follow-up ("and how do I craft it?") goes to the game and the AI its whole question would.
+  const { question } = resolveFollowUp(history, {
+    gameName: currentGame().name,
+    gameIn: (text) => mentionedGame(text)?.name ?? null
+  })
+  const game = await gameContext(question)
   const modpack = game.minecraft?.modpack ?? null
   const last = history.at(-1)
-  const route = routeQuestion(last?.content ?? '', Boolean(last?.images?.length), history.length)
+  const route = routeQuestion(question, Boolean(last?.images?.length), history.length)
   const askWith = async (engine: LlmEngine, reason?: string): Promise<AssistantReply> => {
     // Logs how it went, never what was asked.
-    const what = `${engine.provider} ${engine.model}`
+    const what = `${engine.providerId} ${engine.model}`
     const started = Date.now()
     const reply = await ask(
       {
@@ -104,6 +105,7 @@ async function answerQuestion(
         game,
         webLookup,
         officialLookups,
+        keylessSearch,
         language: language || 'en',
         detailed: detailedAnswers,
         search,
@@ -126,17 +128,5 @@ async function answerQuestion(
     console.info(`Answered by ${what} in ${((Date.now() - started) / 1000).toFixed(1)} s`)
     return reply.answeredBy ? { ...reply, answeredBy: { ...reply.answeredBy, reason } } : reply
   }
-  try {
-    return await askWith(route.engine, route.reason)
-  } catch (error) {
-    // Auto mode: if the chosen AI is offline or out of quota, the other one answers.
-    if (!route.fallback || signal.aborted || !isUnreachable(error)) throw error
-    onText?.('')
-    return askWith(
-      route.fallback,
-      route.engine.provider === 'gemini'
-        ? t('answers.reason.geminiUnreachable')
-        : t('answers.reason.localUnreachable')
-    )
-  }
+  return askInOrder(route, askWith, { signal, onNext: () => onText?.('') })
 }

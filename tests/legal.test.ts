@@ -111,7 +111,7 @@ describe('accepting the Terms of Use', () => {
   })
 })
 
-describe('version 3 of the legal documents', () => {
+describe('version 5 of the legal documents', () => {
   it('quote every use restriction of the Supertonic voice word for word', () => {
     const terms = flat(read('TERMS.md'))
     for (const restriction of SUPERTONIC_RESTRICTIONS) expect(terms).toContain(restriction)
@@ -120,7 +120,7 @@ describe('version 3 of the legal documents', () => {
   })
 
   it('give the version the app asks players to accept', () => {
-    expect(TERMS_VERSION).toBe(3)
+    expect(TERMS_VERSION).toBe(5)
     for (const doc of ['TERMS.md', 'PRIVACY.md'])
       expect(read(doc)).toContain(`Version ${TERMS_VERSION} ·`)
   })

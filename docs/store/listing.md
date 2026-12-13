@@ -6,17 +6,14 @@ the count as you type.
 
 ## App name
 
-**GameMate**
+**Game Mate** (reserved in December 2026, with the space). The package carries this name, so the
+Store and the Start menu show "Game Mate"; the app calls itself GameMate.
 
-Before reserving it (Partner Center → Apps and games → New product → MSI or EXE app):
-
-- Search the Store for "GameMate". A name that is already reserved or published can't be reserved
-  again, and a name confusingly close to another app's can be rejected.
+- A name confusingly close to another app's can be rejected in certification.
 - Check the trademark registers where you'll publish (for example EUIPO's eSearch and USPTO's
   search) for "GameMate" in class 9 (software). I couldn't check these.
 - The name has no game titles or trademarks in it. Keep it that way: no "for Minecraft" and no
   "AI" keyword-stuffing in the name.
-- If "GameMate" is taken, the fallback is "GameMate Companion".
 
 ## Short description
 
@@ -42,7 +39,7 @@ Talk to it
 Press Alt + V and ask out loud. Speech recognition and the natural voices run on your PC. The microphone is only used while you hold the shortcut, and only if you turn voice input on.
 
 Your choice of AI
-Use the AI that runs on your PC for everything, use models from your own Ollama installation, or turn on Google Gemini with your own API key for smarter answers and web search. Gemini is off until you turn it on, and every answer shows which AI wrote it.
+Use the AI that runs on your PC for everything, use models from your own Ollama installation, or turn on Google Gemini, OpenAI or OpenRouter with your own API key for smarter answers. Online AIs are off until you turn them on, and every answer shows which AI wrote it.
 
 Eight languages
 English, German, French, Arabic, Spanish, Portuguese (Brazil), Italian and Hindi. The AI answers in the language you ask in.
@@ -72,7 +69,7 @@ shortened to plain text without links.
 - Exact crafting recipes and modpack answers
 - Optional companion that reacts to your game
 - Voice questions and spoken answers, on your PC
-- Optional Google Gemini with your own API key
+- Optional Gemini, OpenAI or OpenRouter with your own API key
 - Eight languages
 - No account, no ads, no tracking
 
@@ -109,11 +106,11 @@ with "Add a game that's running…" and renamed), and questions that don't name 
    question and its answer, and the "On this PC" label.
 2. **Chat window.** A longer conversation with a step-by-step answer.
 3. **Models.** Settings → Models with the three models and one downloaded ("works offline").
-4. **Your choice of AI.** Settings → AI & online, with the AI notice at the top and Gemini off.
+4. **Your choice of AI.** Settings → AI & online, with the AI notice at the top and the online AIs off.
 5. **Companion.** Settings → Companion with the modes and how often it comments.
 6. **Privacy.** The first-run screen: the privacy summary, the AI notice and the Terms boxes.
 
-Don't show a Gemini API key, your Windows user name, other apps' windows, or the crafting grid
+Don't show an API key, your Windows user name, other apps' windows, or the crafting grid
 with real item icons (those pictures come from a game's wiki).
 
 ## Other listing fields

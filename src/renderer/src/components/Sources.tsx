@@ -39,12 +39,15 @@ function Sources({ sources }: { sources?: WikiSource[] }): React.JSX.Element | n
                 {s.title}
               </a>
             ) : (
-              <span>{s.title}</span>
+              <span title={pack?.file}>{s.title}</span>
             )}{' '}
             (
             {pack
               ? [
-                  [pack.mod, pack.version].filter(Boolean).join(' '),
+                  // The pack's own files ("your pack's quest files"), else the mod and version.
+                  pack.origin
+                    ? t(`sources.origin.${pack.origin}`, { defaultValue: '' })
+                    : [pack.mod, pack.version].filter(Boolean).join(' '),
                   t(`sources.kinds.${pack.kind}`, { defaultValue: '' })
                 ]
                   .filter(Boolean)
