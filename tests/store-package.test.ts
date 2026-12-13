@@ -57,6 +57,10 @@ describe('the Microsoft Store package', () => {
     }
   })
 
+  it('leaves a developer’s working folders out of the app', () => {
+    expect(builder).toContain("'!{.claude,.superpowers,.signpath}/**'")
+  })
+
   it('is built with the checked AI engine', () => {
     const scripts = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).scripts
     expect(scripts['build:store']).toMatch(/^npm run engine && npm run build && /)
