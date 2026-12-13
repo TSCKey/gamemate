@@ -1,7 +1,7 @@
 // Questions to GameMate's AI.
 import { ask, type AssistantReply } from '../ai/assistant'
 import { askInOrder, routeQuestion } from '../ai/engines'
-import { allGames, gameContext } from '../games/current'
+import { allGames, currentGame, gameContext, mentionedGame } from '../games/current'
 import { indexAllowed, searchModpack } from '../games/mods/service'
 import type { LlmEngine } from '../ai/llm'
 import { listModels, type ChatMessage } from '../ai/ollamaClient'
@@ -11,6 +11,7 @@ import { getKey } from '../system/secrets'
 import { getSettings } from '../system/settings'
 import { endAnswer, startAnswer, stopAnswer } from '../ai/stop'
 import { withLatestScreenshotOnly } from '../../shared/chat'
+import { resolveFollowUp } from '../search/followUp'
 import { providerReady } from '../../shared/providers'
 
 const VALID_ROLES = new Set(['user', 'assistant'])
@@ -85,10 +86,15 @@ async function answerQuestion(
   // and model.
   const apiKey = webSearch && providerReady(settings, 'gemini') ? getKey('gemini') : null
   const search = apiKey ? { apiKey, model: settings.providers.gemini.model } : undefined
-  const game = await gameContext(history.at(-1)?.content)
+  // A follow-up ("and how do I craft it?") goes to the game and the AI its whole question would.
+  const { question } = resolveFollowUp(history, {
+    gameName: currentGame().name,
+    gameIn: (text) => mentionedGame(text)?.name ?? null
+  })
+  const game = await gameContext(question)
   const modpack = game.minecraft?.modpack ?? null
   const last = history.at(-1)
-  const route = routeQuestion(last?.content ?? '', Boolean(last?.images?.length), history.length)
+  const route = routeQuestion(question, Boolean(last?.images?.length), history.length)
   const askWith = async (engine: LlmEngine, reason?: string): Promise<AssistantReply> => {
     // Logs how it went, never what was asked.
     const what = `${engine.providerId} ${engine.model}`

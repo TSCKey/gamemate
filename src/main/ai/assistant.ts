@@ -14,7 +14,7 @@ import {
   type WikiSource
 } from '../games/wiki'
 import { search, type SearchResult, type SearchSources } from '../search/pipeline'
-import { knownGames, type KnownGame } from '../search/games'
+import { knownGames, resolveGame, type KnownGame } from '../search/games'
 import { minecraftIcons, pagePicture } from '../games/pictures'
 import { allowWiki } from '../system/links'
 import type { AnsweredBy, WikiPicture } from '../../shared/types'
@@ -49,6 +49,7 @@ import {
   withoutMeant
 } from './honest'
 import { isLookup } from '../search/lookup'
+import { resolveFollowUp } from '../search/followUp'
 import { words } from '../search/text'
 import {
   duckDuckGoBackend,
@@ -946,7 +947,15 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
     )
   ]
 
-  const question = history[lastIndex]?.content ?? ''
+  // What to look up: the question, with what a follow-up leaves out ("what does it drop?").
+  const { current: playing, games } = gamesFor(ctx)
+  const { question, subject } = resolveFollowUp(history, {
+    gameName: ctx.game.name,
+    gameIn: (text) => {
+      const named = resolveGame(text, playing, games)
+      return named.other ? (named.game?.name ?? null) : null
+    }
+  })
   const out: Collected = {
     recipes: [],
     sources: [],
@@ -1067,6 +1076,8 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
   }
   // Every source came back empty: the AI isn't asked, it could only guess.
   const nothing =
+    // A follow-up may be answered by what was said before.
+    subject === null &&
     inPack?.status === 'nothing' &&
     Boolean(inPack.topic) &&
     (unknown.length > 0 || words(inPack.topic ?? '').length <= 3) &&
@@ -1098,6 +1109,11 @@ async function answer(ctx: AssistantContext, full: ChatMessage[]): Promise<Assis
       ? "The pack's files only name this, and web search is off. Say what they do tell, and that turning on web search in Settings lets GameMate look further."
       : null
   ]
+  // Small models lose track of what a follow-up is about unless it is said with the question.
+  if (subject !== null) {
+    const last = messages[messages.length - 1]
+    last.content = `${last.content}\n\n(A follow-up. GameMate reads it as: "${question}")`
+  }
   for (const text of known) {
     if (text) messages.splice(messages.length - 1, 0, { role: 'system', content: text })
   }

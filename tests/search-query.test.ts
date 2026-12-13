@@ -20,6 +20,7 @@ describe('search words from a question', () => {
     const q = build('how do I beat the ender dragon')
     expect(q.topic).toBe('ender dragon')
     expect(q.titles.slice(0, 2)).toEqual(['Ender Dragon', 'Ender dragon'])
+    expect(build('who is the Echo of the Machinist').titles[0]).toBe('Echo of the Machinist')
     expect(q.titles).toContain('Dragon')
     expect(q.hints).toContain('strat')
   })
