@@ -22,16 +22,16 @@ Terms to match the rating.
 
 ## Content the app contains
 
-| Topic                                    | Answer                                                                                                                                                                                             |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Violence, blood, gore                    | **No** in GameMate's own content. AI answers can describe in-game combat in words ("the boss hits hard, dodge left"), as a game guide would. No images or videos of violence are made by GameMate. |
-| Fear / horror                            | No                                                                                                                                                                                                 |
-| Sexual content, nudity                   | No                                                                                                                                                                                                 |
-| Strong language / profanity              | No in GameMate's own content. AI output isn't filtered for words (see "Generative AI" below), and text from wikis is shown as written by their authors.                                            |
-| Crude humour                             | No. The companion's "Humor" setting is light, kind teasing about game moments, never crude.                                                                                                        |
-| Drugs, alcohol, tobacco                  | No                                                                                                                                                                                                 |
-| Gambling, simulated gambling, loot boxes | No                                                                                                                                                                                                 |
-| Discrimination / hate                    | No                                                                                                                                                                                                 |
+| Topic                                    | Answer                                                                                                                                                                                                                                            |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Violence, blood, gore                    | **Yes, in text only** (the form asks whether violence can be "referred to through text"): answers say how to beat a boss or aim a weapon. Not the purpose of the app, never shown as pictures, and graphic gore is blocked by the content filter. |
+| Fear / horror                            | No                                                                                                                                                                                                                                                |
+| Sexual content, nudity                   | **No.** The content filter blocks it in everything an AI writes.                                                                                                                                                                                  |
+| Strong language / profanity              | **No.** The content filter masks swear words in answers and drops comments that have any.                                                                                                                                                         |
+| Crude humour                             | No. The companion's "Humor" setting is light, kind teasing about game moments, never crude.                                                                                                                                                       |
+| Drugs, alcohol, tobacco                  | **No.** The content filter blocks illegal and recreational drugs, also in questions about games that have them.                                                                                                                                   |
+| Gambling, simulated gambling, loot boxes | No                                                                                                                                                                                                                                                |
+| Discrimination / hate                    | **No.** The content filter blocks slurs.                                                                                                                                                                                                          |
 
 ## Interactivity
 
@@ -50,15 +50,18 @@ Terms to match the rating.
 
 Disclose this as it is; don't claim more (from a review of the code in December 2026):
 
-- **Local model** (Qwen3.5, and the comment writer LFM2.5): GameMate's system prompt makes it a
-  friendly game helper that keeps to game facts and doesn't invent them. The models have their
-  makers' own safety training. **GameMate doesn't filter or moderate their output**, so a user who
-  pushes can get answers outside games.
-- **Google Gemini:** GameMate sends **no `safetySettings`**, so Google's default safety settings
-  for the chosen model apply. Google documents that the defaults of recent models block less than
-  older ones; GameMate adds nothing on top.
-- **OpenAI and OpenRouter:** the model's own safety behaviour applies; GameMate adds nothing on top.
-  With OpenRouter the player picks any model on offer, and some are less restricted than others.
+- **Content filter** (`src/main/ai/contentFilter.ts`): everything an AI writes passes through it
+  before it is shown or spoken, whichever AI wrote it, and it can't be turned off. Word lists in all
+  eight languages block sexual content, drugs, slurs, graphic gore and help with hurting people, and
+  mask swear words. Blocked questions don't reach an AI. **It can miss clever wording**, which is why
+  every answer also has a report link, and it doesn't look at pictures from wikis.
+- **Every AI is told the same rules** (suitable for teenagers). The local models (Qwen3.5, and the
+  comment writer LFM2.5) also have their makers' own safety training.
+- **Google Gemini:** GameMate asks for Google's strictest safety setting for sexual content, hate
+  speech and harassment, and the next one for dangerous content, so questions about fighting in a
+  game still get an answer.
+- **OpenAI and OpenRouter:** the model's own safety behaviour applies, then GameMate's filter. With
+  OpenRouter the player picks any model on offer, and some are less restricted than others.
 - **Text from the web** (wikis, patch notes, search results) is cleaned of hidden characters and
   of text that tries to instruct the AI, and passed to the AI as quoted material
   (`src/main/ai/untrusted.ts`). This guards against prompt injection, not against harmful topics.

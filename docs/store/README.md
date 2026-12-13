@@ -147,10 +147,8 @@ To try a test package on this PC (Developer Mode is on here):
   be removable from inside the package.
 - **The privacy summary on the first-run screen** says update checks ask GitHub, which the Store
   version doesn't do. The Privacy Policy is correct for both versions.
-- **AI safety:** GameMate filters nothing in the local model's output and sends no
-  `safetySettings` to Gemini (Google's defaults apply). Companion comments
-  have no report link of their own. Possible fixes, each a product decision and not done here: send
-  explicit Gemini safety settings; add a short safety rule to the system prompts.
+- **AI safety:** the content filter (see `iarc.md`) works with word lists, so clever wording can get
+  through, and pictures from wikis aren't checked. Companion comments have no report link of their own.
 - **Translations:** the new AI notice, "Updates come from the Microsoft Store." and the
   legal-text changes in German, French, Arabic, Spanish, Portuguese, Italian and Hindi were
   written without a native speaker's review.
